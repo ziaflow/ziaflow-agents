@@ -1,0 +1,1 @@
+User's accounts: jeremy@ziaflow.com (user-reported ChatGPT subscription), jeremy.a.sanchez89@gmail.com (user-reported Gemini/Google subscription), jeremys224@gmail.com (purpose unspecified).

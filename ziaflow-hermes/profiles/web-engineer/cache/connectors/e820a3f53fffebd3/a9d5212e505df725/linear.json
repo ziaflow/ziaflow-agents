@@ -1,0 +1,680 @@
+{
+  "etag": "W/\"e408ac3a395e1eeb\"",
+  "toolkit_version": "20261101_00",
+  "connector": "linear",
+  "tools": [
+    {
+      "slug": "LINEAR_ARCHIVE_ISSUE",
+      "name": "Archive issue",
+      "description": "Archives an existing Linear issue by its UUID or shorthand identifier, removing it from active views while preserving its data for future reference.",
+      "facet": "write",
+      "hints": [
+        "idempotentHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "issues"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_ARCHIVE_PROJECT",
+      "name": "Archive Project",
+      "description": "Archives an existing Linear project by its UUID, removing it from active views. Use this action when you need to mark a completed or obsolete project as archived. Archiving is reversible (projects can be unarchived later), but confirm the project name with the user before executing, especially in bulk operations.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_ARCHIVE_PROJECT_UPDATE",
+      "name": "Archive Project Update",
+      "description": "Archives a project update in Linear, hiding it from the default view while preserving its data. Use this action when you need to clean up old or obsolete project status updates without permanently deleting them. Archived updates can be unarchived later if needed. This action is irreversible only in the sense that the project update will be hidden from active views until explicitly unarchived.",
+      "facet": "write",
+      "hints": [
+        "idempotentHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_CREATE_ATTACHMENT",
+      "name": "Create attachment",
+      "description": "Creates a new attachment and associates it with a specific, existing Linear issue.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_CREATE_COMMENT_REACTION",
+      "name": "Add reaction to comment",
+      "description": "Tool to add a reaction to an existing Linear comment. Use when you want to programmatically react to a comment on an issue.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_CREATE_LINEAR_COMMENT",
+      "name": "Create a comment",
+      "description": "Creates a new comment on a specified Linear issue. This action modifies shared workspace data and is not reversible — confirm the target issue and comment content before executing.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_CREATE_LINEAR_ISSUE",
+      "name": "Create linear issue",
+      "description": "Creates an issue in a specified Linear team with a title and optional project, description, assignee, state, priority, cycle, due date, and other properties. Returns the created issue's ID and URL.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_CREATE_LINEAR_ISSUE_RELATION",
+      "name": "Create issue relation",
+      "description": "Create a relationship between two Linear issues using the issueRelationCreate mutation. Use this to establish connections like 'blocks', 'duplicate', or 'related' between issues.",
+      "facet": "write",
+      "hints": [
+        "idempotentHint",
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "issues"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_CREATE_LINEAR_LABEL",
+      "name": "Create a label",
+      "description": "Creates a label for a specified Linear team, or returns an existing exact-name match found in the team's initial label results. The response includes an execution message when an existing label is returned.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_CREATE_LINEAR_PROJECT",
+      "name": "Create Project",
+      "description": "Creates a new Linear project with specified name and team associations.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_CREATE_PROJECT_MILESTONE",
+      "name": "Create Project Milestone",
+      "description": "Tool to create a project milestone in Linear with a name and optional target date and sort order. Use when you need to add milestones to track progress within a project.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_CREATE_PROJECT_UPDATE",
+      "name": "Create Project Update",
+      "description": "Tool to create a project status update post for a Linear project. Use when you need to post progress updates, status reports, or announcements for a project.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_CREATE_TEAM",
+      "name": "Create Team",
+      "description": "Creates a new team in Linear with the specified name and key. Use this action when you need to create a new organizational unit or work group in a Linear workspace. Teams are fundamental organizational structures in Linear that group issues, projects, and members together. Once created, the team's key becomes the prefix for all issues created within that team (e.g., 'ENG-123'). IMPORTANT: The key must be unique across the workspace and cannot be changed after creation.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "teams"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_DELETE_LINEAR_ISSUE",
+      "name": "Delete issue",
+      "description": "Archives an existing Linear issue by its ID, which is Linear's standard way of deleting issues; the operation is idempotent. Archiving is permanent with no built-in undo — confirm the issue identifier and title with the user before executing, especially in bulk operations.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_GET_ALL_LINEAR_TEAMS",
+      "name": "Get all teams (Deprecated)",
+      "description": "DEPRECATED: Use ListLinearTeams instead (returns paginated payloads with members and projects); this tool returns simpler id/name-level data for all teams visible to the connected workspace with no server-side filtering. Match teams on stable team id, not display name, as names are not guaranteed unique. Partial results reflect workspace permission scope, not tool failure. Skip this call if team_id values are already known.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": true
+    },
+    {
+      "slug": "LINEAR_GET_ATTACHMENT",
+      "name": "Download issue files",
+      "description": "Downloads a Linear Attachment record or a private upload embedded in issue/comment Markdown; `file_name` must include the correct extension.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_GET_COMMENT",
+      "name": "Get a comment",
+      "description": "Retrieves a single Linear comment by its unique ID. Returns comprehensive details including the comment body, author, timestamps, associated issue, and thread information. Use this action when you need to fetch details about a specific comment, such as when displaying comment information, checking comment status, or retrieving comment content for processing. The comment ID can be obtained from issue queries, comment lists, or comment creation responses.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "comments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_GET_CURRENT_USER",
+      "name": "Get current user",
+      "description": "Gets the currently authenticated Linear user's ID, name, email, and other profile information. The account behind the token may be a bot or service account; the user ID is returned under user.id.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_GET_CYCLES_BY_TEAM_ID",
+      "name": "Get cycles by team ID",
+      "description": "Lists cycles for a specified Linear team ID, including progress, creation and end times, and history. Results are paginated; follow page_info cursors to retrieve subsequent pages.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_GET_ISSUE_DEFAULTS",
+      "name": "Get create issue default params",
+      "description": "Fetches a Linear team's default issue estimate and state, useful for pre-filling new issue forms.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_GET_LINEAR_ISSUE",
+      "name": "Get Linear issue",
+      "description": "Retrieves a Linear issue by UUID or shorthand identifier, including its details, parent, cycle, attachments, comments and subscribers. Optional related fields may be null; certain issue-not-found errors return a null issue with an explanatory message.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_GET_LINEAR_PROJECT",
+      "name": "Get Linear project",
+      "description": "Retrieves a single Linear project by its unique identifier. Use when verifying a newly created or updated project, or when fetching detailed project information by ID.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_GET_PROJECT_UPDATE",
+      "name": "Get Project Update",
+      "description": "Retrieves a specific project update by its unique identifier. Use when you need to fetch details about a specific project status update, including the update content, health status, timestamps, and associated project information. This action is useful when verifying a newly created project update or retrieving historical project update information.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_LIST_COMMENTS",
+      "name": "List comments",
+      "description": "Lists comments from Linear workspace accessible to the authenticated user. Use this action when you need to retrieve comments for analysis, reporting, or tracking discussions across issues. The response includes comment content, timestamps, author information, and associated issue details. Supports pagination for large result sets.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "idempotentHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "comments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_LIST_ISSUES_BY_TEAM_ID",
+      "name": "List issues by team ID",
+      "description": "Tool to list all issues for a specific Linear team, scoped by team ID. Use when you need to retrieve issues belonging to a particular team without fetching workspace-wide issues. This is more efficient than workspace-wide listing followed by client-side filtering.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_LIST_ISSUE_DRAFTS",
+      "name": "List issue drafts",
+      "description": "Lists the connected user's issue drafts for review or editing. Results are paginated; check page_info.hasNextPage for additional drafts.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_LIST_LINEAR_CYCLES",
+      "name": "Get all cycles",
+      "description": "Lists cycles across the Linear account without filters, including team IDs and scheduled end times. Results are paginated; use page_info.endCursor and hasNextPage to retrieve subsequent pages.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_LIST_LINEAR_ISSUES",
+      "name": "List Linear issues",
+      "description": "Lists non-archived Linear issues with optional project and assignee filters, returning a paginated issues array and page_info. Issues include due dates; optional transition history includes completion timestamps and may be truncated or report per-issue errors.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_LIST_LINEAR_LABELS",
+      "name": "Get labels",
+      "description": "Retrieves paginated Linear issue labels for a specified team or across the workspace. Use page_info.hasNextPage and page_info.endCursor to fetch further pages.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_LIST_LINEAR_PROJECTS",
+      "name": "List linear projects",
+      "description": "Retrieves all projects from the Linear account. Returns a flat array (not a GraphQL connection) with fields id and name; use LINEAR_RUN_QUERY_OR_MUTATION for progress, state, issues, or team linkage. No server-side filtering: all workspace projects are returned regardless of team or name — filter client-side. Multiple projects can share identical names; always confirm project_id before downstream use. Results are permission-scoped to the connected user. Pagination: loop while page_info.hasNextPage is true, passing page_info.endCursor as after, or results will be silently truncated. HTTP 429 may occur in large workspaces; apply exponential backoff between calls.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_LIST_LINEAR_STATES",
+      "name": "List Linear states",
+      "description": "Retrieves all workflow states for a specified team in Linear, representing the stages an issue progresses through in that team's workflow. Returned state IDs are team-scoped — never reuse a stateId across different teams, as this causes validation errors or 'Entity not found' failures in tools like LINEAR_UPDATE_ISSUE. State names (e.g., 'Done', 'In Progress') are non-unique across teams; always resolve names to IDs via this tool for the specific team_id before using them in filters or mutations. Uses cursor-based pagination via pageInfo.hasNextPage and endCursor; iterate until hasNextPage is false to avoid missing states in large workspaces. Always fetch fresh state IDs rather than hardcoding or reusing stale values.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_LIST_LINEAR_TEAMS",
+      "name": "Get teams",
+      "description": "Lists visible Linear teams with their members and project IDs, with pagination for teams but not nested members or projects. An optional project ID filters each team's projects rather than the teams themselves.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_LIST_LINEAR_USERS",
+      "name": "List Linear users",
+      "description": "Lists workspace users with IDs, names, emails, and active status. Results are paginated; use the returned cursor to retrieve subsequent pages.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_LIST_PROJECT_UPDATES",
+      "name": "List project updates",
+      "description": "Retrieves all project updates from the Linear workspace. Project updates are status posts written by team members to communicate project progress, blockers, and health. Use when you need to fetch project update history, track project health over time, or review team communication. Returns a paginated list with fields including id, body, health, createdAt, url, user, and project. Results are permission-scoped to the connected user — only updates from accessible projects are returned. Pagination: loop while page_info.hasNextPage is true, passing page_info.endCursor as after, or results will be silently truncated. HTTP 429 may occur in large workspaces; apply exponential backoff between calls.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_REMOVE_ISSUE_LABEL",
+      "name": "Remove label from Linear issue",
+      "description": "Removes a specified label from a Linear issue using the issue and label IDs, and returns the updated issue and labels. If the label is absent, the label set is unchanged. The operation replaces the fetched label set, so concurrent label changes may be overwritten.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_REMOVE_REACTION",
+      "name": "Remove reaction from comment",
+      "description": "Tool to remove a reaction on a comment. Use when you have a reaction ID and need to delete it.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_RESOLVE_COMMENT",
+      "name": "Resolve comment",
+      "description": "Marks a Linear comment as resolved. This action is used when a comment thread or discussion has been addressed and should be marked as complete. Use this action when you need to resolve a comment after addressing the feedback or discussion it represents. The comment remains visible but is marked as resolved with a timestamp and the resolving user's information.",
+      "facet": "write",
+      "hints": [
+        "idempotentHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "comments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_RUN_QUERY_OR_MUTATION",
+      "name": "Run Query or Mutation",
+      "description": "Execute a Linear GraphQL query or mutation to retrieve or change accessible data. Use it for custom filtering, schema introspection, or operations without a dedicated action. When an operation partially succeeds, the response can include both data and errors.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint",
+        "createHint",
+        "updateHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_SEARCH_ISSUES",
+      "name": "Search Linear issues",
+      "description": "Searches Linear issues by full-text query, with pagination and an option to include archived issues.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "issues"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_UNARCHIVE_PROJECT_UPDATE",
+      "name": "Unarchive Project Update",
+      "description": "Unarchive a previously archived project update in Linear. Use this action when you need to restore an archived project update to make it visible and active again. Archived project updates are hidden from normal views but can be restored using this action. Use when a project update was archived by mistake or needs to be brought back into active use.",
+      "facet": "write",
+      "hints": [
+        "idempotentHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_UNRESOLVE_COMMENT",
+      "name": "Unresolve a comment",
+      "description": "Unresolves a previously resolved Linear comment, marking it as requiring attention again. Use this action when you need to reopen a comment thread that was previously marked as resolved. This is useful when additional discussion is needed or the resolution was premature.",
+      "facet": "write",
+      "hints": [
+        "idempotentHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "comments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_UPDATE_ISSUE",
+      "name": "Update issue",
+      "description": "Updates an existing Linear issue by ID, requiring at least one field to modify; supplied fields overwrite existing values and labels replace the label set. A team move combined with a state, project, or cycle update runs in two phases, so an error may leave the first phase applied.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_UPDATE_LINEAR_COMMENT",
+      "name": "Update a comment",
+      "description": "Tool to update an existing Linear comment's body text. Use when you need to edit or modify the content of a previously created comment.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_UPDATE_LINEAR_PROJECT",
+      "name": "Update Project",
+      "description": "Tool to update an existing Linear project. Use when you need to modify project properties like name, description, state, dates, or lead. All fields except project_id are optional - only provide the fields you want to update.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_UPDATE_PROJECT_UPDATE",
+      "name": "Update Project Update",
+      "description": "Tool to update an existing Linear project update post. Use this action when you need to modify a project update's content, health status, or diff visibility settings. All fields except the update ID are optional - only provide the fields you want to update. Changes are immediately visible to all team members viewing the project.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_UPDATE_TEAM",
+      "name": "Update Team",
+      "description": "Updates an existing Linear team's settings, including its name, key, cycle settings, and workflow state configuration. At least one update field must be provided.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "teams"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_VALIDATE_CREDENTIAL",
+      "name": "Validate credential",
+      "description": "Validates the Linear API credentials by checking if the authentication token can successfully query the current user. Use this action when you need to verify that API credentials are valid before performing other operations, or to confirm that authentication is working correctly. This is particularly useful for connection testing, credential verification flows, or troubleshooting authentication issues.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "idempotentHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "authentication"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "LINEAR_WHO_AM_I",
+      "name": "Who Am I",
+      "description": "Return the identity (name, email) of the connected Linear account.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "idempotentHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    }
+  ],
+  "fetched_at": 1793933058.3467185
+}

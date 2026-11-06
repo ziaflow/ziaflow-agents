@@ -1,0 +1,36 @@
+{
+  "skills": [
+    {
+      "folderName": "browser-control",
+      "hash": "87d01f53fb1f9a2d8cae0c60f5e88b45700fe82e91d5d649967ba18be1c76b7a"
+    },
+    {
+      "folderName": "create-skill",
+      "hash": "0a79e8105146d910d2a7b26e6d94348c5a1ac7df691fdfa553ae8e8cbc1e906a"
+    },
+    {
+      "folderName": "documents-presentations-spreadsheets-and-graphics",
+      "hash": "b3cbfefc1281297cd00c81f029467acb4e21eb2d357ba4333a254e5d2321549a"
+    },
+    {
+      "folderName": "file-history",
+      "hash": "f9baf8a9c1c661077e6d5cead9d57c9e617c7b7ef632e03da25755f2363482e5"
+    },
+    {
+      "folderName": "install-skill",
+      "hash": "eda9682314df38948ff4d8f038823b4dfb02f9ce2dd6b915dfc05f196f35cf8b"
+    },
+    {
+      "folderName": "introspection",
+      "hash": "2742ca08ef0b78de64f6eeba28ec82b6df3dba1464e07368ae14a063cbbe4ce6"
+    },
+    {
+      "folderName": "session-control",
+      "hash": "4c8e80a4d3ccb3b2e5f8890b1bdfb3df00b43dedbed54de193581838ac0487a1"
+    },
+    {
+      "folderName": "skill-management",
+      "hash": "f0cda87fd11cb48c0cdee9a70cc5d21511f2f622c6e8f758cd49c37a983ce599"
+    }
+  ]
+}

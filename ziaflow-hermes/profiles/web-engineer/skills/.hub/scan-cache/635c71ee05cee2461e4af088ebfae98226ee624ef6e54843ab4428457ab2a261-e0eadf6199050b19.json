@@ -1,0 +1,13 @@
+{
+  "bundle_hash": "sha256:635c71ee05cee2461e4af088ebfae98226ee624ef6e54843ab4428457ab2a261",
+  "scanner_version": "skills-guard-v10",
+  "source": "skills-sh/affaan-m/ecc/frontend-a11y",
+  "source_url": "https://github.com/affaan-m/ecc/tree/b38be6a7f6350964d59328b52f0624e1d1d552d1/skills/frontend-a11y",
+  "verdict": "safe",
+  "trust_level": "community",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-11-06T00:55:23.856368+00:00",
+  "summary": "frontend-a11y: clean scan, no threats detected",
+  "fresh": true
+}

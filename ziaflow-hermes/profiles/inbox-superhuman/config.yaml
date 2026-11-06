@@ -1,0 +1,131 @@
+model:
+  provider: gemini
+  default: gemini-2.5-flash
+  aliases:
+    local-coder: ollama/qwen3-coder:latest
+    local-fast: ollama/qwen3.5:4b
+    local-heavy: ollama/gemma4:26b
+    gemini-flash: gemini/gemini-2.5-flash
+    claude-haiku: openrouter/anthropic/claude-3-haiku
+    perplexity: openrouter/perplexity/sonar
+fallback:
+- provider: openai
+  model: gpt-4o
+display:
+  interface: cli
+  reasoning: false
+skills:
+  external_dirs:
+  - C:/Users/jerem/AppData/Local/hermes/skills
+  auto_load:
+  - superhuman-triage
+  - superhuman-mail
+  - circuit-breaker
+  disabled:
+  - Agents Mail
+  - agent-seo-engine
+  - agentsmail
+  - airtable
+  - analytics
+  - analytics-growth-monitor
+  - antigravity
+  - apple-notes
+  - apple-reminders
+  - architecture-diagram
+  - arxiv
+  - ascii-video
+  - baoyu-infographic
+  - blocked-page-recovery
+  - box
+  - claude-code
+  - claude-design
+  - close-crm-sync
+  - codebase-inspection
+  - codex
+  - competitor-news-monitor
+  - computer-use
+  - conversion-optimization
+  - copy-editing
+  - copywriting
+  - cro
+  - customer-io-journeys
+  - deploy-to-vercel
+  - design-md
+  - docx
+  - dogfood
+  - email-sequence
+  - engineering-status-review
+  - findmy
+  - frontend-a11y
+  - gif-search
+  - github
+  - google-workspace
+  - grounded-citations
+  - hermes-agent-skill-authoring
+  - himalaya
+  - humanizer
+  - imessage
+  - impeccable
+  - inspecting-hermes-desktop-dom
+  - lead-pipeline-auditor
+  - linear
+  - llm-wiki
+  - manim-video
+  - maps
+  - microsoft-office
+  - node-inspect-debugger
+  - notion
+  - obsidian
+  - opencode
+  - orca-cli
+  - overnight-task-runner
+  - p5js
+  - pdf
+  - ponytail
+  - popular-web-designs
+  - powerpoint
+  - product-price-monitor
+  - project-coordinator
+  - python-debugpy
+  - requesting-code-review
+  - revenue-platform-operations
+  - sdlc-review
+  - seo
+  - seo-aeo-audit
+  - seo-audit
+  - seo-keyword-optimizer
+  - simplify-code
+  - songsee
+  - songwriting-and-ai-music
+  - spike
+  - superhuman-setup
+  - systematic-debugging
+  - teams-meeting-pipeline
+  - technical-seo-audit
+  - test-driven-development
+  - vercel-cli-with-tokens
+  - vercel-composition-patterns
+  - vercel-optimize
+  - vercel-react-best-practices
+  - vercel-react-native-skills
+  - vercel-react-view-transitions
+  - web-design-guidelines
+  - webapp-testing
+  - weekly-review-planning
+  - xlsx
+  - xurl
+  - youtube-content
+  - ziaflow-resources
+  - ziaflow-web-dev
+safety:
+  max_turns: 6
+  prohibit_direct_send: true
+agent:
+  disabled_toolsets:
+  - code_execution
+  - computer_use
+  - image_gen
+  - tts
+  - video
+  - video_gen
+_config_version: 52

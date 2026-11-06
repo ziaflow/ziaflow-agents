@@ -1,0 +1,8 @@
+# Declares the MCP server the bundled skills call into.
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "gsc-wizard"
+      description: "GSC Wizard: Google Search Console, Bing Webmaster and GA4 analytics tools, OAuth 2.1."
+      transport: "streamable_http"
+      url: "https://mcp.gscwizard.com/mcp"

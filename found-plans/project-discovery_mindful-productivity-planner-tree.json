@@ -1,0 +1,263 @@
+{
+  "sha": "e6ac55dd72af5ba660e76fcbf2a6755aae0bbf2f",
+  "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/trees/e6ac55dd72af5ba660e76fcbf2a6755aae0bbf2f",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ef6a520780202a1d6addd833d800ccb1ecac0bb",
+      "size": 480,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/5ef6a520780202a1d6addd833d800ccb1ecac0bb"
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af3b7c84114bafeee578bf1adff2ef74af2cc6a2",
+      "size": 679,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/af3b7c84114bafeee578bf1adff2ef74af2cc6a2"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9f45bf5b0912f7587f6b85376f7f1a85c2f92b7",
+      "size": 3273,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/b9f45bf5b0912f7587f6b85376f7f1a85c2f92b7"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05e726d1b4201bc8c7716d2b058279676582e8c0",
+      "size": 465,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/05e726d1b4201bc8c7716d2b058279676582e8c0"
+    },
+    {
+      "path": "next.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0cf0c7313a86b713eb9d9bcac6539bc5d0bd1a9",
+      "size": 318,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/a0cf0c7313a86b713eb9d9bcac6539bc5d0bd1a9"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01503182e4a0872e796372301c4423daac09266a",
+      "size": 235812,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/01503182e4a0872e796372301c4423daac09266a"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2db7398b8ea48d06234ef73c121d348901e2561c",
+      "size": 535,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/2db7398b8ea48d06234ef73c121d348901e2561c"
+    },
+    {
+      "path": "public",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "43a9276a44fb8f534f31909c028b199d059d4699",
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/trees/43a9276a44fb8f534f31909c028b199d059d4699"
+    },
+    {
+      "path": "public/file.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "004145cddf3f9db91b57b9cb596683c8eb420862",
+      "size": 391,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/004145cddf3f9db91b57b9cb596683c8eb420862"
+    },
+    {
+      "path": "public/globe.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "567f17b0d7c7fb662c16d4357dd74830caf2dccb",
+      "size": 1035,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/567f17b0d7c7fb662c16d4357dd74830caf2dccb"
+    },
+    {
+      "path": "public/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0bdcb09f2c2964201e4748935767972bef58e606",
+      "size": 493,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/0bdcb09f2c2964201e4748935767972bef58e606"
+    },
+    {
+      "path": "public/next.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5174b28c565c285e3e312ec5178be64fbeca8398",
+      "size": 1375,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/5174b28c565c285e3e312ec5178be64fbeca8398"
+    },
+    {
+      "path": "public/vercel.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77053960334e2e34dc584dea8019925c3b4ccca9",
+      "size": 128,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/77053960334e2e34dc584dea8019925c3b4ccca9"
+    },
+    {
+      "path": "public/window.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2b2a44f6ebc70c450043c05a002e7a93ba5d651",
+      "size": 385,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/b2b2a44f6ebc70c450043c05a002e7a93ba5d651"
+    },
+    {
+      "path": "src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "32da88e15fccb6313679fa4abdcb70fa14345f29",
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/trees/32da88e15fccb6313679fa4abdcb70fa14345f29"
+    },
+    {
+      "path": "src/app",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fabbd29ca27bcc4267835732869d5412117e8c59",
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/trees/fabbd29ca27bcc4267835732869d5412117e8c59"
+    },
+    {
+      "path": "src/app/api",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5cb4b2762108c0f9ec3cbbe06505f7125354d0c4",
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/trees/5cb4b2762108c0f9ec3cbbe06505f7125354d0c4"
+    },
+    {
+      "path": "src/app/api/coach",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a1bb20a7fe7ccf0eecfa4b3f5eb4d9bb70b93307",
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/trees/a1bb20a7fe7ccf0eecfa4b3f5eb4d9bb70b93307"
+    },
+    {
+      "path": "src/app/api/coach/route.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ca7d3149f1cf46592968857ace7ea112e0a0cde",
+      "size": 15210,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/6ca7d3149f1cf46592968857ace7ea112e0a0cde"
+    },
+    {
+      "path": "src/app/favicon.ico",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af98450595e8b8efd9e505cddc5ed705b665a4d8",
+      "size": 15086,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/af98450595e8b8efd9e505cddc5ed705b665a4d8"
+    },
+    {
+      "path": "src/app/globals.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bc273b6bdf18dae952e8b194f84b93b22fa8b7e",
+      "size": 1414,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/2bc273b6bdf18dae952e8b194f84b93b22fa8b7e"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "14b6ac1af201c8e418a8d4b42367c6410dcb9139",
+      "size": 1485,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/14b6ac1af201c8e418a8d4b42367c6410dcb9139"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bf0d26319c0fadb0b373be14bc214e9fbd85bff",
+      "size": 16800,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/3bf0d26319c0fadb0b373be14bc214e9fbd85bff"
+    },
+    {
+      "path": "src/components",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e0e8e7b19266b648bf71afecc93b32100adffa58",
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/trees/e0e8e7b19266b648bf71afecc93b32100adffa58"
+    },
+    {
+      "path": "src/components/DailyPlannerView.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be721ac296996b75f8d0feff85cfa2e3dd3c731c",
+      "size": 27443,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/be721ac296996b75f8d0feff85cfa2e3dd3c731c"
+    },
+    {
+      "path": "src/components/FocusAndCoachPanel.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd706077af34410d87529af9eefe23149d4860d3",
+      "size": 12362,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/bd706077af34410d87529af9eefe23149d4860d3"
+    },
+    {
+      "path": "src/components/WeeklyAndQuarterlyViews.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2b1386c08fec02149fd48d9bfd85da3aef8d312",
+      "size": 26074,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/c2b1386c08fec02149fd48d9bfd85da3aef8d312"
+    },
+    {
+      "path": "src/lib",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "110f15badb25bd3dd18b8175dbe171f3c74b6392",
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/trees/110f15badb25bd3dd18b8175dbe171f3c74b6392"
+    },
+    {
+      "path": "src/lib/planner-utils.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "609619b57e752215a6b024265966c9263c55861f",
+      "size": 7800,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/609619b57e752215a6b024265966c9263c55861f"
+    },
+    {
+      "path": "src/lib/quotes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d08963398fe62e63d246886fdccbc5b462ae6688",
+      "size": 4972,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/d08963398fe62e63d246886fdccbc5b462ae6688"
+    },
+    {
+      "path": "src/types",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d261c5eec8e0a1757c09b05599891971e50ad2c1",
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/trees/d261c5eec8e0a1757c09b05599891971e50ad2c1"
+    },
+    {
+      "path": "src/types/planner.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfdafee99325374eca4717d8a16546bf18679d10",
+      "size": 2785,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/dfdafee99325374eca4717d8a16546bf18679d10"
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf9c65d3e0676a0169374d827f7abb97497789ef",
+      "size": 670,
+      "url": "https://api.github.com/repos/ziaflow/mindful-productivity-planner/git/blobs/cf9c65d3e0676a0169374d827f7abb97497789ef"
+    }
+  ],
+  "truncated": false
+}

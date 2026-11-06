@@ -1,0 +1,15 @@
+{
+  "response_types": [
+    "code"
+  ],
+  "redirect_uris": [
+    "http://127.0.0.1:27891/callback"
+  ],
+  "token_endpoint_auth_method": "none",
+  "grant_types": [
+    "authorization_code"
+  ],
+  "client_id": "mcp-client-eyJhbGciOiJIUzI1NiIsImtpZCI6IjEifQ.eyJ0b2tlblR5cGUiOiJqd3RfY2xpZW50X2lkIiwidXJpX2hhc2hlcyI6WyJYR0N3ejhRQkI1ZVRlU0htamM4b0dBIl0sImlzcyI6ImNsaWNrdXAtbWNwLXNlcnZlciIsImlhdCI6MTc5MzkzMzA3M30.RqyPhdBX87cgV2iGhdIEC71UW25R18fTBLINODW-t8M",
+  "client_id_issued_at": 1793933073,
+  "issuer": "https://mcp.clickup.com"
+}

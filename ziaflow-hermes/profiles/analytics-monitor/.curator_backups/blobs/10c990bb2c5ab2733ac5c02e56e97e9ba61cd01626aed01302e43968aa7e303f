@@ -1,0 +1,7 @@
+# Read-only connection and deployment evidence
+
+1. Test GitHub authentication with `gh auth status`, then inspect the exact repository with `gh repo view OWNER/REPO --json nameWithOwner,url,defaultBranchRef`. Retrieve the intended branch SHA with `gh api repos/OWNER/REPO/commits/BRANCH --jq '{sha: .sha, date: .commit.committer.date, url: .html_url}'`. Authentication alone does not prove repository access.
+2. When a Vercel dashboard URL requires login, try an existing authenticated CLI: `vercel whoami`, `vercel project inspect PROJECT --scope TEAM`, then `vercel inspect https://DOMAIN --scope TEAM`. These read-only commands can verify project identity, deployment target, Ready status and aliases without changing deployments or reading environment secrets.
+3. Check each supplied hostname separately with `curl -sS -I --max-time 25 https://HOST/`. Record redirects and destinations; a redirecting hostname may not resolve as a deployment through the CLI even when its HTTP redirect works.
+4. Keep repository branch SHA, deployment identity and live behavior as separate evidence until exact deployment metadata links them. Similar timestamps do not prove a deployment used a particular commit; Ready does not prove database ingestion or analytics collection.
+5. Test connector access with a minimal non-secret read. Report connector-active state separately from successful resource access; do not turn a permission failure into a database-health conclusion or change credentials as part of a status check.

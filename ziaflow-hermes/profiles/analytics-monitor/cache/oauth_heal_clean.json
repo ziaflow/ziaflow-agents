@@ -1,0 +1,54 @@
+{
+  "nous": [
+    "C:\\Users\\jerem\\AppData\\Local\\hermes\\profiles\\analytics-monitor\\auth.json",
+    null,
+    null,
+    "C:\\Users\\jerem\\AppData\\Local\\hermes\\auth.json",
+    [
+      1793938072333147500,
+      17326,
+      4222124654357875,
+      1793938072333147500
+    ],
+    null
+  ],
+  "xai-oauth": [
+    "C:\\Users\\jerem\\AppData\\Local\\hermes\\profiles\\analytics-monitor\\auth.json",
+    null,
+    null,
+    "C:\\Users\\jerem\\AppData\\Local\\hermes\\auth.json",
+    [
+      1793938072333147500,
+      17326,
+      4222124654357875,
+      1793938072333147500
+    ],
+    null
+  ],
+  "openai-codex": [
+    "C:\\Users\\jerem\\AppData\\Local\\hermes\\profiles\\analytics-monitor\\auth.json",
+    null,
+    null,
+    "C:\\Users\\jerem\\AppData\\Local\\hermes\\auth.json",
+    [
+      1793938072333147500,
+      17326,
+      4222124654357875,
+      1793938072333147500
+    ],
+    null
+  ],
+  "anthropic": [
+    "C:\\Users\\jerem\\AppData\\Local\\hermes\\profiles\\analytics-monitor\\auth.json",
+    null,
+    null,
+    "C:\\Users\\jerem\\AppData\\Local\\hermes\\auth.json",
+    [
+      1793938072333147500,
+      17326,
+      4222124654357875,
+      1793938072333147500
+    ],
+    null
+  ]
+}

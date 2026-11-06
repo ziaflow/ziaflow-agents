@@ -1,0 +1,54 @@
+{
+  "xai-oauth": [
+    "C:\\Users\\jerem\\Agents\\ziaflow-hermes\\profiles\\triage\\auth.json",
+    null,
+    null,
+    "C:\\Users\\jerem\\AppData\\Local\\hermes\\auth.json",
+    [
+      1793900096334254700,
+      15577,
+      12947848928978560,
+      1793900096334254700
+    ],
+    null
+  ],
+  "nous": [
+    "C:\\Users\\jerem\\Agents\\ziaflow-hermes\\profiles\\triage\\auth.json",
+    null,
+    null,
+    "C:\\Users\\jerem\\AppData\\Local\\hermes\\auth.json",
+    [
+      1793900096334254700,
+      15577,
+      12947848928978560,
+      1793900096334254700
+    ],
+    null
+  ],
+  "openai-codex": [
+    "C:\\Users\\jerem\\Agents\\ziaflow-hermes\\profiles\\triage\\auth.json",
+    null,
+    null,
+    "C:\\Users\\jerem\\AppData\\Local\\hermes\\auth.json",
+    [
+      1793900096334254700,
+      15577,
+      12947848928978560,
+      1793900096334254700
+    ],
+    null
+  ],
+  "anthropic": [
+    "C:\\Users\\jerem\\Agents\\ziaflow-hermes\\profiles\\triage\\auth.json",
+    null,
+    null,
+    "C:\\Users\\jerem\\AppData\\Local\\hermes\\auth.json",
+    [
+      1793900096334254700,
+      15577,
+      12947848928978560,
+      1793900096334254700
+    ],
+    null
+  ]
+}

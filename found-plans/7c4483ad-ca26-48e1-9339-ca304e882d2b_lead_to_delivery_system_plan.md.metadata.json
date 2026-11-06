@@ -1,0 +1,6 @@
+{
+  "summary": "Detailed phased roadmap for Ziaflow's supervised lead-to-revenue operating system. \nIt establishes commercial boundaries, state decoupling, human-in-the-loop authorization gates, and durable event queues across Astro, Supabase, Sanity, and messaging providers.",
+  "updatedAt": "2026-10-14T16:53:32.630206900Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

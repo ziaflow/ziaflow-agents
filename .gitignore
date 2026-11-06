@@ -399,3 +399,9 @@ devTools/
 node_modules/
 *.tsbuildinfo
 
+
+# Projected Antigravity Skills (NTFS Junctions)
+skills/lead-pipeline-auditor/
+skills/overnight-task-runner/
+skills/seo-keyword-optimizer/
+skills/technical-seo-audit/

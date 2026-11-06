@@ -1,0 +1,850 @@
+{
+  "etag": "W/\"b4af0bf3e1af7431\"",
+  "toolkit_version": "20261101_00",
+  "connector": "calendly",
+  "tools": [
+    {
+      "slug": "CALENDLY_CANCEL_SCHEDULED_EVENT",
+      "name": "Cancel scheduled event",
+      "description": "Tool to cancel a scheduled Calendly event by creating a cancellation record. Use when you need to permanently cancel an existing, active event. The cancellation will trigger notifications to all invitees.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "idempotentHint",
+        "updateHint"
+      ],
+      "categories": [
+        "scheduled_events"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_CREATE_EVENT_INVITEE",
+      "name": "Create event invitee (Deprecated)",
+      "description": "DEPRECATED: Use CALENDLY_POST_INVITEE instead. Tool to programmatically schedule Calendly meetings without UI redirects. Use when you need to book a meeting on behalf of an invitee via API. Requires a paid Calendly plan.",
+      "facet": "write",
+      "hints": [
+        "createHint"
+      ],
+      "categories": [
+        "invitees",
+        "scheduling"
+      ],
+      "noAuth": false,
+      "deprecated": true
+    },
+    {
+      "slug": "CALENDLY_CREATE_EVENT_TYPE",
+      "name": "Create Event Type",
+      "description": "Tool to create a new one-on-one event type (kind: solo) in Calendly. Use when you need to programmatically create a new event type for scheduling meetings.",
+      "facet": "write",
+      "hints": [
+        "createHint"
+      ],
+      "categories": [
+        "event_types"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_CREATE_ONE_OFF_EVENT_TYPE",
+      "name": "Create One-Off Event Type",
+      "description": "Creates a temporary Calendly one-off event type for a host, with a duration and date setting for the meeting availability.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "event types"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_CREATE_SCHEDULING_LINK",
+      "name": "Create scheduling link",
+      "description": "Create a single-use scheduling link. Creates a scheduling link that can be used to book an event. The link allows invitees to schedule up to the specified maximum number of events. Once the limit is reached, the link becomes inactive.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "scheduling links"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_CREATE_SHARE",
+      "name": "Create share",
+      "description": "Creates a customizable, one-time share link for a Calendly event type, allowing specific overrides to its settings (e.g., duration, availability, location) without altering the original event type.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "shares"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_CREATE_SINGLE_USE_SCHEDULING_LINK",
+      "name": "Create single use scheduling link",
+      "description": "Creates a one-time, single-use scheduling link for an active Calendly event type, expiring after one booking.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "scheduling links"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_CREATE_WEBHOOKS",
+      "name": "Create webhook subscription",
+      "description": "Tool to create a webhook subscription for receiving Calendly event notifications. Use when you need to set up automated notifications for events like meeting bookings or cancellations. Organization scope triggers webhooks for all events organization-wide, while user/group scopes limit triggering to specific users or groups.",
+      "facet": "write",
+      "hints": [
+        "createHint"
+      ],
+      "categories": [
+        "webhooks"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_DELETE_INVITEE_DATA",
+      "name": "Delete invitee data",
+      "description": "Permanently removes all invitee data associated with the provided emails from past organization events, for data privacy compliance (requires Enterprise subscription; deletion may take up to one week).",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "data compliance"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_DELETE_INVITEE_NO_SHOW",
+      "name": "Delete invitee no show",
+      "description": "Deletes an Invitee No-Show record by its `uuid` to reverse an invitee's 'no-show' status; the `uuid` must refer to an existing record.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "scheduled events"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_DELETE_ORGANIZATION_MEMBERSHIP",
+      "name": "Delete organization membership",
+      "description": "Tool to remove a user from a Calendly organization by membership UUID. Use when you need to revoke a user's access to an organization. Requires admin rights; organization owners cannot be removed.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "idempotentHint"
+      ],
+      "categories": [
+        "organization_and_team"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_DELETE_SCHEDULED_EVENT_DATA",
+      "name": "Delete scheduled event data",
+      "description": "For Enterprise users, initiates deletion of an organization's scheduled event data between a `start_time` and `end_time` (inclusive, where `start_time` must be <= `end_time`); actual data deletion may take up to 7 days to complete.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "data compliance"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_DELETE_WEBHOOK_SUBSCRIPTION",
+      "name": "Delete webhook subscription",
+      "description": "Deletes an existing webhook subscription to stop Calendly sending event notifications to its registered callback URL; this operation is idempotent.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "idempotentHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "webhooks"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_GET_CURRENT_USER",
+      "name": "Get current user (Deprecated)",
+      "description": "DEPRECATED: Use CALENDLY_GET_USER instead. Retrieves detailed information about the currently authenticated Calendly user.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "users"
+      ],
+      "noAuth": false,
+      "deprecated": true
+    },
+    {
+      "slug": "CALENDLY_GET_EVENT",
+      "name": "Get event",
+      "description": "Use to retrieve a specific Calendly scheduled event by its UUID, provided the event exists in the user's Calendly account.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "scheduled events"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_GET_EVENT_INVITEE",
+      "name": "Get event invitee",
+      "description": "Retrieves detailed information about a specific invitee of a scheduled event, using their unique UUIDs.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "scheduled events"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_GET_EVENT_TYPE",
+      "name": "Get event type",
+      "description": "Retrieves details for a specific Calendly event type, identified by its UUID, which must be valid and correspond to an existing event type.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "event types"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_GET_EVENT_TYPE_AVAILABILITY",
+      "name": "Get event type availability",
+      "description": "Tool to retrieve availability schedules configured for a specific Calendly event type. Use when you need to get the availability rules including day-of-week schedules and date-specific overrides.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "event_types"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_GET_GROUP",
+      "name": "Get group",
+      "description": "Retrieves all attributes of a specific Calendly group by its UUID; the group must exist.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "groups"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_GET_GROUP_RELATIONSHIP",
+      "name": "Get group relationship",
+      "description": "Retrieves a specific Calendly group relationship by its valid and existing UUID, providing details on user-group associations and membership.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "groups"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_GET_INVITEE_NO_SHOW",
+      "name": "Get invitee no show",
+      "description": "Retrieves details for a specific Invitee No Show record by its UUID; an Invitee No Show is marked when an invitee does not attend a scheduled event.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "scheduled events"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_GET_ORGANIZATION",
+      "name": "Get organization",
+      "description": "Tool to retrieve information about a specific Calendly organization. Use when you need to get organization details such as name, slug, or timestamps.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "organization_and_team"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_GET_ORGANIZATION_INVITATION",
+      "name": "Get organization invitation",
+      "description": "Retrieves a specific Calendly organization invitation using its UUID and the parent organization's UUID.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "organizations"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_GET_ORGANIZATION_MEMBERSHIP",
+      "name": "Get organization membership",
+      "description": "Retrieves a specific Calendly organization membership by its UUID, returning all its attributes.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "organizations"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_GET_ROUTING_FORM",
+      "name": "Get routing form",
+      "description": "Retrieves a specific routing form by its UUID, including its questions and other configuration details.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "routing forms"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_GET_ROUTING_FORM_SUBMISSION",
+      "name": "Get routing form submission",
+      "description": "Tool to retrieve details about a specific routing form submission by its UUID. Use when you need submission details including questions, answers, and routing results.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "invitees_and_communications"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_GET_SAMPLE_WEBHOOK_DATA",
+      "name": "Get sample webhook data",
+      "description": "Tool to retrieve sample webhook payload data for testing webhook subscriptions. Use when you need to verify webhook setup and understand the data structure before creating actual webhook subscriptions.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "webhooks"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_GET_USER",
+      "name": "Get user",
+      "description": "Retrieves comprehensive details for an existing Calendly user.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "users"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_GET_USER_AVAILABILITY_SCHEDULE",
+      "name": "Get user availability schedule",
+      "description": "Retrieves a user availability schedule by its UUID, including its availability rules and whether it is the user's default schedule.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "availability"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_GET_WEBHOOK_SUBSCRIPTION",
+      "name": "Get webhook subscription",
+      "description": "Retrieves the details of an existing webhook subscription, identified by its UUID, including its callback URL, subscribed events, scope, and state.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "webhooks"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_INVITEE_NO_SHOW",
+      "name": "Mark invitee as no-show",
+      "description": "Tool to mark an invitee as a no-show for a scheduled event. Use when an invitee fails to attend their scheduled meeting and you need to record their absence in Calendly.",
+      "facet": "write",
+      "hints": [
+        "createHint"
+      ],
+      "categories": [
+        "invitees_and_communications"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_ACTIVITY_LOG_ENTRIES",
+      "name": "List activity log entries",
+      "description": "Retrieves a list of activity log entries for a specified Calendly organization (requires an active Enterprise subscription), supporting filtering, sorting, and pagination.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "activity log"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_EVENTS",
+      "name": "List events (Deprecated)",
+      "description": "DEPRECATED: Use CALENDLY_LIST_SCHEDULED_EVENTS instead. Retrieves a list of scheduled Calendly events. Exactly one of `user`, `organization`, or `group` must be provided to scope the query. The `invitee_email` parameter is a filter and cannot be used as a scope. Admin rights may be needed when filtering by `organization` or `group`.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "scheduled events"
+      ],
+      "noAuth": false,
+      "deprecated": true
+    },
+    {
+      "slug": "CALENDLY_LIST_EVENT_INVITEES",
+      "name": "List event invitees",
+      "description": "Retrieves a list of invitees for a specified Calendly event UUID, with options to filter by status or email, and sort by creation time.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "scheduled events"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_EVENT_TYPES",
+      "name": "List Event Types",
+      "description": "Lists event types associated with a specified user or organization, with filtering and pagination. Use scheduling_url from results directly rather than constructing event type URLs.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "event_types"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_EVENT_TYPE_AVAILABLE_TIMES",
+      "name": "List event type available times",
+      "description": "Fetches available time slots for a Calendly event type within a future time range of at most seven days; results are not paginated.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "event types"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_EVENT_TYPE_MEMBERSHIPS",
+      "name": "List event type hosts",
+      "description": "Tool to retrieve a list of event type hosts (memberships) for a specific event type. Use when you need to see which users are configured as hosts for an event type.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "event_types"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_GROUPS",
+      "name": "List groups",
+      "description": "Returns a list of groups for a specified Calendly organization URI, supporting pagination.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "groups"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_GROUP_RELATIONSHIPS",
+      "name": "List group relationships",
+      "description": "Lists Calendly group relationships, with optional organization, owner, and group filters and pagination.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "groups"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_ORGANIZATION_INVITATIONS",
+      "name": "List organization invitations",
+      "description": "Retrieves a list of invitations for a specific organization, identified by its UUID.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "organizations"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_ORGANIZATION_MEMBERSHIPS",
+      "name": "List organization memberships",
+      "description": "Retrieves a list of organization memberships.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "organizations"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_OUTGOING_COMMUNICATIONS",
+      "name": "List outgoing communications",
+      "description": "Retrieves a list of outgoing SMS communications for a specified organization; requires an Enterprise subscription and if filtering by creation date, both `min_created_at` and `max_created_at` must be provided to form a valid range.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "outgoing communications"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_ROUTING_FORMS",
+      "name": "List routing forms",
+      "description": "Retrieves routing forms for a specified organization; routing forms are questionnaires used to direct invitees to appropriate booking pages or external URLs.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "routing forms"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_ROUTING_FORM_SUBMISSIONS",
+      "name": "List routing form submissions",
+      "description": "Lists a page of submissions for a specific routing form, including questions and answers and, when available, routing results and tracking data.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "routing forms"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_SCHEDULED_EVENTS",
+      "name": "List scheduled events",
+      "description": "Tool to retrieve a list of scheduled Calendly events. Use when you need to view events for a specific user, organization, or group. Provide one scope parameter, or organization plus user or group to list that member's or group's events as an organization admin/owner. Use user alone for your own personal events.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "scheduled_events"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_USER_AVAILABILITY_SCHEDULES",
+      "name": "List user availability schedules",
+      "description": "Retrieves all availability schedules for the specified Calendly user.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "availability"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_USER_BUSY_TIMES",
+      "name": "List user busy times",
+      "description": "Fetches a user's busy time intervals (internal and external calendar events) in ascending order for a period up to 7 days; keyset pagination is not supported.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "availability"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_USER_LOCATIONS",
+      "name": "List User Meeting Locations",
+      "description": "Tool to retrieve configured meeting location information for a given Calendly user. Use when you need to see all available location options configured by a user for their meetings.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "organization_and_team"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_LIST_USER_S_EVENT_TYPES",
+      "name": "List user event types (Deprecated)",
+      "description": "DEPRECATED: Use CALENDLY_LIST_EVENT_TYPES instead. Retrieves event types for a user or organization; requires either the `user` or `organization` URI.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "event types"
+      ],
+      "noAuth": false,
+      "deprecated": true
+    },
+    {
+      "slug": "CALENDLY_LIST_WEBHOOK_SUBSCRIPTIONS",
+      "name": "List webhook subscriptions",
+      "description": "Retrieves webhook subscriptions for a Calendly organization; `scope` determines if `user` or `group` URI is also required for filtering.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "webhooks"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_ORGANIZATION_INVITATION",
+      "name": "Invite user to organization",
+      "description": "Tool to invite a user to a Calendly organization via email. Use when you need to send an organization invitation to a new user. Requires organization owner or admin privileges.",
+      "facet": "write",
+      "hints": [
+        "createHint"
+      ],
+      "categories": [
+        "organization_and_team"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_POST_INVITEE",
+      "name": "Create Event Invitee",
+      "description": "Tool to create a new Event Invitee with standard notifications, calendar invites, reschedules, and workflows. Use when programmatically scheduling meetings via API. Requires paid Calendly plan (Standard+).",
+      "facet": "write",
+      "hints": [
+        "createHint"
+      ],
+      "categories": [
+        "invitees_and_communications"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_REMOVE_USER_FROM_ORGANIZATION",
+      "name": "Remove user from organization",
+      "description": "Removes a user (who is not an owner) from an organization by their membership UUID, requiring administrative privileges.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "organizations"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_REVOKE_USER_S_ORGANIZATION_INVITATION",
+      "name": "Revoke a user's organization invitation",
+      "description": "Revokes a pending and revokable (not yet accepted or expired) organization invitation using its UUID and the organization's UUID, rendering the invitation link invalid.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "organizations"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_UPDATE_EVENT_TYPE",
+      "name": "Update Event Type",
+      "description": "Tool to update an existing one-on-one event type (kind: solo) in Calendly. Use when you need to modify event type settings such as name, duration, location, or description. NOTE: Currently only supports one-on-one event types.",
+      "facet": "write",
+      "hints": [
+        "updateHint"
+      ],
+      "categories": [
+        "event_types"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_UPDATE_EVENT_TYPE_AVAILABILITY",
+      "name": "Update Event Type Availability",
+      "description": "Tool to update an event type availability schedule in Calendly. Use when you need to change the timezone or availability rules for an event type. WARNING: Updating rules will overwrite all existing rules - retrieve existing rules first using GET /event_type_availability_schedules.",
+      "facet": "write",
+      "hints": [
+        "updateHint"
+      ],
+      "categories": [
+        "event_types"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CALENDLY_WHO_AM_I",
+      "name": "Who Am I",
+      "description": "Return the identity (name, email) of the connected Calendly account.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "idempotentHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    }
+  ],
+  "fetched_at": 1793933057.3413746
+}

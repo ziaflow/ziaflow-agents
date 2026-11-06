@@ -1,0 +1,34 @@
+{
+  "superhuman-mail": {
+    "archived_at": null,
+    "created_at": "2026-11-05T18:11:18.753564+00:00",
+    "created_by": "installed",
+    "first_seen_at": null,
+    "last_patched_at": "2026-11-05T19:56:44.427773+00:00",
+    "last_reused_patch_generation": 2,
+    "last_used_at": "2026-11-05T19:57:28.705642+00:00",
+    "last_viewed_at": "2026-11-05T19:57:28.695309+00:00",
+    "patch_count": 2,
+    "patch_generation": 2,
+    "pinned": false,
+    "state": "active",
+    "use_count": 7,
+    "view_count": 7
+  },
+  "superhuman-setup": {
+    "archived_at": null,
+    "created_at": "2026-11-05T18:00:36.750796+00:00",
+    "created_by": "agent",
+    "first_seen_at": null,
+    "last_patched_at": "2026-11-05T18:23:41.976417+00:00",
+    "last_reused_patch_generation": 3,
+    "last_used_at": "2026-11-05T19:04:56.818544+00:00",
+    "last_viewed_at": "2026-11-05T19:04:56.805315+00:00",
+    "patch_count": 3,
+    "patch_generation": 3,
+    "pinned": false,
+    "state": "active",
+    "use_count": 5,
+    "view_count": 5
+  }
+}

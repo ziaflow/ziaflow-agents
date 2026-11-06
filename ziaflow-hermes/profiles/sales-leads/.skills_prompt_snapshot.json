@@ -1,0 +1,100 @@
+{
+  "version": 5,
+  "manifest": {
+    "apple\\DESCRIPTION.md": [
+      1792186731820600900,
+      137,
+      2814749767963691,
+      1793934013028517700,
+      "a0c16363f096c201d06a67ab424b3d9d"
+    ],
+    "autonomous-ai-agents\\DESCRIPTION.md": [
+      1792186731829114900,
+      211,
+      2533274791253040,
+      1793934013031520500,
+      "c60a15744ecd672feb6fcce626191da4"
+    ],
+    "creative\\DESCRIPTION.md": [
+      1792186731860180600,
+      116,
+      2814749767963706,
+      1793934013033519300,
+      "46e64cc16943251684fdc5126fddf033"
+    ],
+    "email\\DESCRIPTION.md": [
+      1792186732054367100,
+      101,
+      2814749767963724,
+      1793934013035519500,
+      "4be60e6df2eb4b9cba8ddad557e41057"
+    ],
+    "media\\DESCRIPTION.md": [
+      1793653182091902300,
+      98,
+      2533274791253143,
+      1793934013037517600,
+      "cdca050677f7586f582f2809096afa56"
+    ],
+    "note-taking\\DESCRIPTION.md": [
+      1792186732080956100,
+      146,
+      2533274791253160,
+      1793934013040518300,
+      "da7083e903d53abdf96d06c456959494"
+    ],
+    "productivity\\DESCRIPTION.md": [
+      1792186732084956400,
+      114,
+      2533274791253169,
+      1793934013042526400,
+      "7caf452e2390224547d187f56a51dfcd"
+    ],
+    "research\\DESCRIPTION.md": [
+      1792186732207937900,
+      179,
+      2533274791253181,
+      1793934013045612000,
+      "e7c50d312d69f35ac7fae94423f1974d"
+    ],
+    "revenue-platform-operations\\SKILL.md": [
+      1793927041039469300,
+      3842,
+      562949955378746,
+      1793927041039469300,
+      "7bc1763f6be92539e6baf36ef2bed16f"
+    ],
+    "social-media\\DESCRIPTION.md": [
+      1792186732223812500,
+      151,
+      2814749767963840,
+      1793934013047609300,
+      "d54f750ff827117e4b40c9f76d64fb00"
+    ],
+    "web\\DESCRIPTION.md": [
+      1792186732278876900,
+      137,
+      2533274791253191,
+      1793934013050032300,
+      "69c9c9f9aef6a0719d0d71082120a8b1"
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "revenue-platform-operations",
+      "category": "revenue-platform-operations",
+      "frontmatter_name": "revenue-platform-operations",
+      "rel": "revenue-platform-operations/SKILL.md",
+      "description": "Use when connecting revenue tools. Audit and verify.",
+      "platforms": [],
+      "conditions": {
+        "fallback_for_toolsets": [],
+        "requires_toolsets": [],
+        "fallback_for_tools": [],
+        "requires_tools": [],
+        "session_platforms": []
+      },
+      "requires_apps": []
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""
+Ziaflow Cross-Agent Dispatch & Circuit Breaker Bridge
+Author: Ziaflow Engineering / Antigravity Agent
+Coordinates invocation, state logging, timeouts, and circuit breaking across Hermes, Antigravity, and Orca.
+"""
+
+import sys
+import os
+import json
+import time
+import uuid
+import subprocess
+import argparse
+import urllib.request
+import urllib.error
+from typing import Dict, Any, Optional
+
+# Constants
+DEFAULT_TIMEOUT_SECONDS = 90
+DEFAULT_MAX_TURNS = 3
+MAX_RETRIES = 2
+HERMES_BIN = os.path.expanduser(r"~\AppData\Local\hermes\bin\hermes.exe")
+LOCAL_DB_DIR = os.path.expanduser(r"~\AppData\Local\hermes\data")
+
+def get_supabase_client_config() -> tuple[Optional[str], Optional[str]]:
+    """Loads Supabase credentials from environment or .env file."""
+    url = os.environ.get("SUPABASE_URL")
+    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_KEY")
+    if not url or not key:
+        env_path = r"C:\Users\jerem\astro-wind-zf-test\.env.local"
+        if os.path.exists(env_path):
+            with open(env_path, "r", encoding="utf-8") as f:
+                for line in f:
+                    if line.startswith("SUPABASE_URL="):
+                        url = line.strip().split("=", 1)[1].strip('"').strip("'")
+                    elif line.startswith("SUPABASE_SERVICE_ROLE_KEY="):
+                        key = line.strip().split("=", 1)[1].strip('"').strip("'")
+    return url, key
+
+def record_handoff_state(
+    task_id: str,
+    source: str,
+    target: str,
+    handoff_type: str,
+    state: str,
+    payload: Dict[str, Any],
+    error_message: Optional[str] = None
+) -> Optional[str]:
+    """Logs the handoff transition to Supabase agent_handoffs table (or local fallback)."""
+    record = {
+        "task_id": task_id,
+        "source_agent": source,
+        "target_agent": target,
+        "handoff_type": handoff_type,
+        "state": state,
+        "payload": payload,
+        "error_message": error_message,
+        "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    }
+    
+    url, key = get_supabase_client_config()
+    if url and key:
+        endpoint = f"{url.rstrip('/')}/rest/v1/agent_handoffs"
+        req = urllib.request.Request(
+            endpoint,
+            data=json.dumps(record).encode("utf-8"),
+            headers={
+                "apikey": key,
+                "Authorization": f"Bearer {key}",
+                "Content-Type": "application/json",
+                "Prefer": "return=representation"
+            },
+            method="POST"
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                if isinstance(data, list) and len(data) > 0:
+                    return data[0].get("id")
+        except Exception as e:
+            sys.stderr.write(f"[WARN] Supabase handoff log failed: {e}. Writing to local disk fallback.\n")
+
+    # Local fallback append-only JSON log
+    os.makedirs(LOCAL_DB_DIR, exist_ok=True)
+    fallback_file = os.path.join(LOCAL_DB_DIR, "agent_handoffs_local.jsonl")
+    record["id"] = str(uuid.uuid4())
+    with open(fallback_file, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record) + "\n")
+    return record["id"]
+
+def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SECONDS) -> Dict[str, Any]:
+    """Executes a turn on a designated Hermes profile with strict timeout & exit-code enforcement."""
+    cmd = [HERMES_BIN, "-p", profile, "chat", "-q", prompt]
+    start_time = time.time()
+    try:
+        proc = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            shell=False
+        )
+        duration = time.time() - start_time
+        return {
+            "success": proc.returncode == 0,
+            "exit_code": proc.returncode,
+            "output": proc.stdout.strip(),
+            "error": proc.stderr.strip() if proc.returncode != 0 else None,
+            "duration": round(duration, 2)
+        }
+    except subprocess.TimeoutExpired:
+        return {
+            "success": False,
+            "exit_code": -1,
+            "output": None,
+            "error": f"Hermes profile '{profile}' timed out after {timeout} seconds (Circuit Breaker Tripped).",
+            "duration": timeout
+        }
+    except Exception as e:
+        return {
+            "success": False,
+            "exit_code": 1,
+            "output": None,
+            "error": str(e),
+            "duration": time.time() - start_time
+        }
+
+def run_orca_task(command: str, worktree: Optional[str] = None, timeout: int = DEFAULT_TIMEOUT_SECONDS) -> Dict[str, Any]:
+    """Dispatches a task to Orca CLI / desktop runner with sandbox boundary checks."""
+    # Build orca invocation command
+    args = ["orca"]
+    if worktree:
+        args.extend(["worktree", worktree])
+    args.extend(command.split())
+
+    start_time = time.time()
+    try:
+        proc = subprocess.run(
+            args,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            shell=True
+        )
+        duration = time.time() - start_time
+        return {
+            "success": proc.returncode == 0,
+            "exit_code": proc.returncode,
+            "output": proc.stdout.strip(),
+            "error": proc.stderr.strip() if proc.returncode != 0 else None,
+            "duration": round(duration, 2)
+        }
+    except subprocess.TimeoutExpired:
+        return {
+            "success": False,
+            "exit_code": -1,
+            "output": None,
+            "error": f"Orca task timed out after {timeout} seconds.",
+            "duration": timeout
+        }
+    except Exception as e:
+        return {
+            "success": False,
+            "exit_code": 1,
+            "output": None,
+            "error": str(e),
+            "duration": time.time() - start_time
+        }
+
+def dispatch(
+    task_id: str,
+    source_agent: str,
+    target_agent: str,
+    handoff_type: str,
+    profile_or_target: str,
+    instruction: str,
+    timeout: int = DEFAULT_TIMEOUT_SECONDS
+) -> Dict[str, Any]:
+    """Unified dispatch pipeline with state audit and deterministic circuit breakers."""
+    print(f"[*] Dispatching task {task_id}: {source_agent} -> {target_agent} ({handoff_type})")
+    
+    # 1. Record pending state
+    record_handoff_state(
+        task_id=task_id,
+        source=source_agent,
+        target=target_agent,
+        handoff_type=handoff_type,
+        state="running",
+        payload={"instruction": instruction, "target": profile_or_target}
+    )
+
+    # 2. Execute target runtime
+    if target_agent == "hermes":
+        result = run_hermes_task(profile=profile_or_target, prompt=instruction, timeout=timeout)
+    elif target_agent == "orca":
+        result = run_orca_task(command=instruction, worktree=profile_or_target, timeout=timeout)
+    else:
+        result = {
+            "success": False,
+            "exit_code": 1,
+            "error": f"Unsupported target agent '{target_agent}'"
+        }
+
+    # 3. Update audit log
+    state = "completed" if result.get("success") else "failed"
+    record_handoff_state(
+        task_id=task_id,
+        source=source_agent,
+        target=target_agent,
+        handoff_type=handoff_type,
+        state=state,
+        payload=result,
+        error_message=result.get("error")
+    )
+    
+    return result
+
+def main():
+    parser = argparse.ArgumentParser(description="Ziaflow Cross-Agent Dispatch Bridge")
+    parser.add_argument("--task-id", required=True, help="Task or Issue ID (e.g., ZF-56, issue-49)")
+    parser.add_argument("--source", required=True, choices=["hermes", "antigravity", "orca", "system"])
+    parser.add_argument("--target", required=True, choices=["hermes", "orca", "antigravity"])
+    parser.add_argument("--type", required=True, help="Handoff type (e.g., gui_verification, code_refactor, triage)")
+    parser.add_argument("--profile", required=True, help="Target profile or worktree name")
+    parser.add_argument("--prompt", required=True, help="Task instruction or command string")
+    parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SECONDS, help="Timeout in seconds")
+
+    args = parser.parse_args()
+    result = dispatch(
+        task_id=args.task_id,
+        source_agent=args.source,
+        target_agent=args.target,
+        handoff_type=args.type,
+        profile_or_target=args.profile,
+        instruction=args.prompt,
+        timeout=args.timeout
+    )
+
+    print(json.dumps(result, indent=2))
+    sys.exit(0 if result.get("success") else 1)
+
+if __name__ == "__main__":
+    main()

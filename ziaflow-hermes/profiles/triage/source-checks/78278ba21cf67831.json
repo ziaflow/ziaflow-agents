@@ -1,0 +1,32 @@
+{
+  "identity": {
+    "root": "C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent",
+    "home": "C:\\Users\\jerem\\Agents\\ziaflow-hermes\\profiles\\triage",
+    "head": "2bd378ed1b8d6bf2192cb26e0a55ff3091e6bd19",
+    "origin": "https://github.com/NousResearch/hermes-agent.git",
+    "branch": "main",
+    "channel": "stable",
+    "embedded": null,
+    "branchOverride": false,
+    "channelProtocol": 3,
+    "forwardOnly": true
+  },
+  "ts": 1794005102.6995106,
+  "status": {
+    "supported": true,
+    "hermesRoot": "C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent",
+    "behind": 0,
+    "commits": [],
+    "currentSha": "2bd378ed1b8d6bf2192cb26e0a55ff3091e6bd19",
+    "currentBranch": "HEAD",
+    "dirty": false,
+    "channel": "stable",
+    "fetchedAt": 1794005102699,
+    "targetSha": "2bd378ed1b8d6bf2192cb26e0a55ff3091e6bd19",
+    "updateAvailable": false,
+    "sourceVersion": "0.23.0",
+    "buildId": null,
+    "aheadOfRelease": false,
+    "rollback": false
+  }
+}

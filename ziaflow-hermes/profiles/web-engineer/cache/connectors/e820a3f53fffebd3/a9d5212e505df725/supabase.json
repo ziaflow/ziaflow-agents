@@ -1,0 +1,3544 @@
+{
+  "etag": "W/\"732a3a3987d149dc\"",
+  "toolkit_version": "20261103_00",
+  "connector": "supabase",
+  "tools": [
+    {
+      "slug": "SUPABASE_ACCEPT_INVITE_EXTERNAL_JIT_ACCESS",
+      "name": "Accept Invite External Jit Access",
+      "description": "Accept an invitation for JIT database access.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_ALPHA_CREATE_API_KEY",
+      "name": "Create project api key",
+      "description": "Creates a publishable or secret API key for an existing Supabase project, optionally with a description.",
+      "facet": "write",
+      "hints": [
+        "createHint"
+      ],
+      "categories": [
+        "secrets"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_ALPHA_DELETE_API_KEY",
+      "name": "Delete an API key from the project",
+      "description": "Permanently deletes a specific API key (identified by `id`) from a Supabase project (identified by `ref`), revoking its access.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "secrets"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_ALPHA_DELETE_THIRD_PARTY_AUTH_INTEGRATION",
+      "name": "Delete third party auth config",
+      "description": "Removes a third-party authentication provider (e.g., Google, GitHub) from a Supabase project's configuration; this immediately prevents users from logging in via that method.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_ALPHA_GET_THIRD_PARTY_INTEGRATION",
+      "name": "Get a third-party integration",
+      "description": "Retrieves the detailed configuration for a specific third-party authentication (TPA) provider, identified by `tpa_id`, within an existing Supabase project specified by `ref`.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_ALPHA_LIST_THIRD_PARTY_AUTH_INTEGRATIONS",
+      "name": "List third-party auth integrations for project",
+      "description": "Lists all configured third-party authentication provider integrations for an existing Supabase project (using its `ref`), suitable for read-only auditing or verifying current authentication settings.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_ALPHA_UPDATE_API_KEY",
+      "name": "Update an API key for the project",
+      "description": "Updates the description of an existing Supabase project API key without regenerating the key string.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "secrets"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_APPEND_RESUMABLE_UPLOAD",
+      "name": "Append Resumable Upload",
+      "description": "Append data to a TUS resumable upload. Uses a secret/service-role project key and bypasses Row Level Security. Implements one TUS protocol step; callers retain Location and Upload-Offset for continuation.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_APPEND_RESUMABLE_UPLOAD_SIGNED",
+      "name": "Append Resumable Upload Signed",
+      "description": "Append data to a signed resumable upload. Implements one TUS protocol step; callers retain Location and Upload-Offset for continuation.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_APPLY_A_MIGRATION",
+      "name": "Apply a database migration",
+      "description": "Applies a tracked SQL database migration to a Supabase project, for schema changes or other DDL/DML operations. You can provide a migration name, rollback SQL, and an idempotency key to help prevent duplicate tracking.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint",
+        "updateHint"
+      ],
+      "categories": [
+        "migrations"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_APPLY_PROJECT_ADDON",
+      "name": "Apply Project Addon",
+      "description": "Apply or update billing addons and compute instance size. Changes may affect billing; inspect the project plan before modifying addons.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_AUTHORIZE_JIT_ACCESS",
+      "name": "Authorize Jit Access",
+      "description": "Authorize user-to-role mappings for JIT access.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_ACTIVATE_CUSTOM_HOSTNAME",
+      "name": "Beta activate custom hostname for project",
+      "description": "Activates a previously configured custom hostname for a Supabase project, assuming DNS settings are verified externally.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "domains"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_ACTIVATE_VANITY_SUBDOMAIN",
+      "name": "Activate vanity subdomain for project",
+      "description": "Activates a vanity subdomain for the specified Supabase project (e.g., 'my-brand.supabase.co'). Important notes: - Vanity subdomains require a paid plan (Pro/Team/Enterprise) - Usage of vanity subdomains and custom domains is mutually exclusive - After activation, your project's auth services will no longer work on the original {project-ref}.supabase.co hostname - Schedule a downtime window to update client code and OAuth providers before activating",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "domains"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_AUTHORIZE_USER_THROUGH_OAUTH",
+      "name": "Authorize user through OAuth",
+      "description": "Requests Supabase OAuth 2.0 authorization for a registered application and returns the redirect location when the endpoint responds with a redirect, or status and error information otherwise.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "oauth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_CHECK_VANITY_SUBDOMAIN_AVAILABILITY",
+      "name": "Check vanity subdomain availability",
+      "description": "Checks whether a vanity subdomain is available for a Supabase project without reserving or assigning it. The endpoint requires a Pro, Team, or Enterprise organization plan.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "domains"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_CREATE_READ_REPLICA",
+      "name": "Setup read replica for project",
+      "description": "Provisions a read-only replica for a Supabase project in a specified supported AWS region to enhance read performance and reduce latency. This beta feature requires a Pro, Team, or Enterprise organization plan.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_ENABLE_DATABASE_WEBHOOKS",
+      "name": "Enable project database webhooks",
+      "description": "Enables database webhooks for the Supabase project `ref`, triggering real-time notifications for INSERT, UPDATE, or DELETE events.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_GET_PROJECT_CUSTOM_HOSTNAME_CONFIG",
+      "name": "Beta get project's custom hostname config",
+      "description": "Retrieves a Supabase project's custom hostname configuration, including its status, SSL certificate, and ownership verification, noting that availability may depend on the project's plan.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "domains"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_GET_PROJECT_NETWORK_BANS",
+      "name": "Retrieve network bans for project",
+      "description": "Retrieves the list of banned IPv4 addresses for a Supabase project using its unique project reference string; this is a read-only operation.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_GET_PROJECT_NETWORK_RESTRICTIONS",
+      "name": "Get project network restrictions",
+      "description": "Retrieves a Supabase project's network restriction settings, including IPv4 and IPv6 CIDR allowlists, entitlement, and application status. The response may also include the previous configuration while a change is pending.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_GET_PROJECT_PGSODIUM_CONFIG",
+      "name": "Get project pgsodium config",
+      "description": "Retrieves the PGSodium configuration, including the root encryption key, for an existing Supabase project identified by its `ref`.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "secrets"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_GET_PROJECT_SSL_ENFORCEMENT_CONFIG",
+      "name": "Get project SSL enforcement configuration",
+      "description": "Retrieves the SSL enforcement configuration for a specified Supabase project, indicating if SSL connections are mandated for its database.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_GET_VANITY_SUBDOMAIN_CONFIG",
+      "name": "Get current vanity subdomain config",
+      "description": "Fetches the current vanity subdomain configuration for a Supabase project, including its status and any custom domain name. The endpoint requires a Pro, Team, or Enterprise organization plan.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "domains"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_REMOVE_NETWORK_BANS",
+      "name": "Remove project network bans",
+      "description": "Removes specified IPv4 addresses from a Supabase project's network ban list, granting immediate access; IPs not currently banned are ignored.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_REMOVE_READ_REPLICA",
+      "name": "Remove read replica",
+      "description": "Initiates removal of a specified read replica database from a Supabase project. This beta operation requires a valid replica identifier and permission to manage read replicas; redirect application traffic before removal.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_RUN_SQL_QUERY",
+      "name": "Execute project database query",
+      "description": "Executes PostgreSQL queries against a Supabase project's database for data retrieval, modification, or schema operations. Read-only mode does not prevent detected INSERT, UPDATE, or DELETE statements from making changes.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint",
+        "createHint",
+        "updateHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_UPDATE_PROJECT_NETWORK_RESTRICTIONS",
+      "name": "Beta update project network restrictions",
+      "description": "Updates network access restrictions (IPv4/IPv6 CIDR lists) for a Supabase project. Changes may terminate existing connections that do not match the new rules; the returned status indicates whether the configuration is stored or applied.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_BETA_UPGRADE_PROJECT_POSTGRES_VERSION",
+      "name": "Upgrade the project's PostgreSQL version",
+      "description": "Initiates an asynchronous upgrade of a Supabase project's PostgreSQL database to a specified `target_version` from a selected `release_channel`, returning a `tracking_id` to monitor status; the `target_version` must be available in the chosen channel.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_CANCEL_PROJECT_RESTORATION",
+      "name": "Cancel Project Restoration",
+      "description": "Cancel project restoration.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_COPY_STORAGE_OBJECT",
+      "name": "Copy Storage Object",
+      "description": "Copy an object. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_COUNT_ACTION_RUNS",
+      "name": "Count action runs",
+      "description": "Counts the number of action runs for a Supabase project using a HEAD request. Use this when you need to retrieve the total count of action runs without fetching the full list of runs.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_COUNT_FUNCTION_RESULTS",
+      "name": "Count Function Results",
+      "description": "Count rows from a known exposed table-valued function using HEAD, without a body. PostgREST enforces a read-only transaction; functions attempting database writes fail. Uses an elevated secret/service_role key that bypasses Row Level Security. OAuth requires secrets:read; fine-grained PATs require api_gateway_keys_read and api_gateway_keys_secret_read for project-key discovery. Not for scalar functions.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_COUNT_TABLE_ROWS",
+      "name": "Count Table Rows",
+      "description": "Count matching rows in an exposed table or view without downloading rows. Uses an elevated secret/service-role key and bypasses Row Level Security. OAuth requires secrets:read; fine-grained personal access tokens require api_gateway_keys_read and api_gateway_keys_secret_read.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_CREATE_A_PROJECT",
+      "name": "Create new project",
+      "description": "Creates a new Supabase project, requiring a unique name (no dots) within the organization; project creation is asynchronous.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_CREATE_BULK_SECRETS",
+      "name": "Bulk create secrets",
+      "description": "Bulk creates secrets for a Supabase project. Secret names must not start with SUPABASE_; leading and trailing whitespace is stripped from names and values before submission.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "secrets"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_CREATE_DATABASE_BRANCH",
+      "name": "Create a database branch",
+      "description": "Creates a new, isolated database branch from an existing Supabase project (identified by `ref`), useful for setting up separate environments like development or testing, which can optionally be linked to a Git branch.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "environments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_CREATE_FUNCTION",
+      "name": "Create a function",
+      "description": "Creates a new serverless Edge Function for a Supabase project (identified by `ref`), requiring valid JavaScript/TypeScript in `body` and a project-unique `slug` identifier.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "edge functions"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_CREATE_LOGIN_ROLE",
+      "name": "Create CLI login role",
+      "description": "Creates a temporary CLI login role for database access with specified permissions; use when setting up CLI authentication for development or administrative tasks.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "cli"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_CREATE_ORGANIZATION",
+      "name": "Create an organization",
+      "description": "Creates a new Supabase organization, which serves as a top-level container for projects, billing, and team access.",
+      "facet": "write",
+      "hints": [
+        "createHint"
+      ],
+      "categories": [
+        "organizations"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_CREATE_PROJECT_SIGNING_KEY",
+      "name": "Create project signing key",
+      "description": "Create a new JWT signing key for a Supabase project, with an optional initial standby or in-use status.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_CREATE_RESUMABLE_UPLOAD",
+      "name": "Create Resumable Upload",
+      "description": "Create a TUS resumable upload. Uses a secret/service-role project key and bypasses Row Level Security. Implements one TUS protocol step; callers retain Location and Upload-Offset for continuation.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_CREATE_RESUMABLE_UPLOAD_SIGNED",
+      "name": "Create Resumable Upload Signed",
+      "description": "Create a signed TUS resumable upload. Implements one TUS protocol step; callers retain Location and Upload-Offset for continuation.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_CREATE_SIGNED_DOWNLOAD_URL",
+      "name": "Create Signed Download Url",
+      "description": "Generate a time-limited download capability for an object. Uses privileged project-key discovery; protect the returned URL.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_CREATE_SIGNED_DOWNLOAD_URLS",
+      "name": "Create Signed Download Urls",
+      "description": "Generate time-limited download capabilities for multiple objects. Uses privileged project-key discovery; protect the returned URLs.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_CREATE_SIGNED_UPLOAD_URL",
+      "name": "Create Signed Upload URL",
+      "description": "Create a two-hour signed authorization for uploading a Storage object. OAuth connections need ``secrets:read``. Fine-grained personal access tokens need ``api_gateway_keys_read`` and ``api_gateway_keys_secret_read``.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_CREATE_SSO_PROVIDER",
+      "name": "Create SSO provider configuration",
+      "description": "Creates a new SAML 2.0 Single Sign-On (SSO) provider for a Supabase project, requiring either `metadata_xml` or `metadata_url` for SAML IdP configuration.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_CREATE_STORAGE_BUCKET",
+      "name": "Create Storage Bucket",
+      "description": "Create a Storage bucket. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_CREATE_THIRD_PARTY_AUTH_INTEGRATION",
+      "name": "Create a new third-party auth integration",
+      "description": "Call this to add a new third-party authentication method (OIDC or JWKS) to a Supabase project for integrating external identity providers (e.g., for SSO); the API may also support `custom_jwks` if sent directly.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_ALL_BRANCHES",
+      "name": "Delete all branches",
+      "description": "Disables preview branching for a Supabase project, which deletes all remaining branches. IMPORTANT: Before calling this endpoint, you must manually delete all non-default branches. The API will reject the request with a 422 error if non-default branches exist. Use this action when you need to completely disable the preview branching feature for a project. This action is irreversible - all branches will be permanently removed and preview branching will be disabled. Requirements: - Preview branching must be enabled on the project - All non-default branches must be deleted first - Project must be on Pro plan or above to have preview branching",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "idempotentHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "environments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_BUCKET_LIFECYCLE",
+      "name": "Delete Bucket Lifecycle",
+      "description": "Delete bucket lifecycle configuration. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_CUSTOM_HOSTNAME_CONFIG",
+      "name": "Delete custom hostname config",
+      "description": "Deletes an active custom hostname configuration for the project identified by `ref`, reverting to the default Supabase-provided hostname; this action immediately makes the project inaccessible via the custom domain and requires subsequent updates to client, OAuth, and DNS settings.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "domains"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_DATABASE_BRANCH",
+      "name": "Delete branch by id",
+      "description": "Permanently and irreversibly deletes a specific, non-default database branch by its `branch_id`, without affecting other branches.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "environments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_EDGE_FUNCTION",
+      "name": "Delete edge function",
+      "description": "Deletes an Edge Function from a Supabase project by its slug. Use this action when you need to permanently remove a deployed Edge Function that is no longer needed or should be replaced. This action is irreversible — the function cannot be recovered once deleted, though you can redeploy it from source if needed.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "idempotentHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "edge functions"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_FUNCTION",
+      "name": "Delete an edge function by slug",
+      "description": "Permanently deletes a specific Edge Function (by `function_slug`) from a Supabase project (by `ref`); this action is irreversible and requires prior existence of both project and function.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "edge functions"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_INVITE_EXTERNAL_JIT_ACCESS",
+      "name": "Delete Invite External Jit Access",
+      "description": "Delete an external user's JIT invitation.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_JIT_ACCESS",
+      "name": "Delete Jit Access",
+      "description": "Delete JIT access by user ID.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_LOGIN_ROLES",
+      "name": "Delete CLI login roles",
+      "description": "[Beta] Deletes existing login roles used by the Supabase CLI for the specified project. Use when you need to remove CLI authentication roles that were previously created for project access.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "cli"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_PROJECT",
+      "name": "Delete a project",
+      "description": "Permanently and irreversibly deletes a Supabase project and all associated resources, including databases, storage, and configurations. This action is irreversible — the project cannot be recovered once deleted. Use when you need to completely remove a project from your organization.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "idempotentHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_PROJECT_VANITY_SUBDOMAIN",
+      "name": "Delete vanity subdomain for project",
+      "description": "Permanently and irreversibly deletes an active vanity subdomain configuration for the specified Supabase project, reverting it to its default Supabase URL.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "domains"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_SECRETS",
+      "name": "Bulk delete secrets",
+      "description": "Deletes one or more secrets from a Supabase project by their names. This action is irreversible - deleted secrets cannot be recovered. Use this action when you need to remove environment variables or configuration secrets that are no longer needed or should be replaced. Supports both single and bulk deletion operations through the same endpoint.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "idempotentHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "secrets"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_SSO_PROVIDER",
+      "name": "Remove an SSO provider",
+      "description": "Deletes a specific SSO provider by its ID (`provider_id`) from a Supabase project (`ref`), which disables it and returns its details; ensure this action will not inadvertently lock out users.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_STORAGE_BUCKET",
+      "name": "Delete Storage Bucket",
+      "description": "Delete a bucket. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_STORAGE_OBJECT",
+      "name": "Delete Storage Object",
+      "description": "Delete a Storage object. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_STORAGE_OBJECTS",
+      "name": "Delete Storage Objects",
+      "description": "Delete multiple objects. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DELETE_TABLE_ROWS",
+      "name": "Delete Table Rows",
+      "description": "Permanently delete matching rows from an exposed Supabase table or view. Uses an elevated secret/service_role project key, bypassing Row Level Security. Requires filters unless allow_all_rows explicitly permits an unfiltered delete. OAuth needs secrets:read; fine-grained PATs need api_gateway_keys_read and api_gateway_keys_secret_read to reveal the project key.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DEPLOY_FUNCTION",
+      "name": "Deploy function",
+      "description": "Deploys Edge Functions to a Supabase project using multipart upload.",
+      "facet": "write",
+      "hints": [
+        "createHint",
+        "updateHint"
+      ],
+      "categories": [
+        "edge functions"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DISABLE_PREVIEW_BRANCHING",
+      "name": "Disable preview branching",
+      "description": "Disables the preview branching feature for an existing Supabase project, identified by its unique reference ID (`ref`). Note: Preview branching must be enabled on the project for this operation to succeed. If the project does not have preview branching enabled, a 422 error will be returned.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "environments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DISABLE_PROJECT_READONLY",
+      "name": "Disable project readonly mode",
+      "description": "Temporarily disables a Supabase project's read-only mode for 15 minutes to allow write operations (e.g., for maintenance or critical updates), after which it automatically reverts to read-only.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DOWNLOAD_PRIVATE_OBJECT",
+      "name": "Download private object",
+      "description": "Downloads an object from a private Supabase Storage bucket and returns its bytes as base64 with selected metadata. Choose anon or service-role authorization; anon access requires an allowing storage policy, while service-role access bypasses row-level security. An object version and download filename can optionally be specified.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DOWNLOAD_PUBLIC_OBJECT",
+      "name": "Download Public Object",
+      "description": "Retrieve an object from a public bucket.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DOWNLOAD_SIGNED_OBJECT",
+      "name": "Download Signed Object",
+      "description": "Retrieve an object using a presigned URL.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_DOWNLOAD_STORAGE_OBJECT",
+      "name": "Download Storage Object",
+      "description": "Retrieve a Storage object. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_EMPTY_STORAGE_BUCKET",
+      "name": "Empty Storage Bucket",
+      "description": "Empty a bucket. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_EXCHANGE_OAUTH_TOKEN",
+      "name": "Exchange auth code for access and refresh token",
+      "description": "(Beta) Implements the OAuth 2.0 token endpoint to exchange an authorization code or refresh token for access/refresh tokens, based on `grant_type`. This is a standard OAuth 2.0 token endpoint that uses application/x-www-form-urlencoded content type as per OAuth 2.0 specification. Requires a valid registered OAuth application client_id and client_secret. For authorization_code grant type: - Requires valid authorization code obtained from the OAuth authorization flow - Optionally requires code_verifier if PKCE was used during authorization For refresh_token grant type: - Requires valid refresh_token from a previous token exchange",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint",
+        "updateHint"
+      ],
+      "categories": [
+        "access_token"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GENERATE_TYPESCRIPT_TYPES",
+      "name": "Generate TypeScript types",
+      "description": "Generates and retrieves TypeScript types from a Supabase project's database; any schemas specified in `included_schemas` must exist in the project.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GETS_PROJECT_S_AUTH_CONFIG",
+      "name": "Get project's auth config",
+      "description": "Retrieves a project's authentication configuration, including provider, MFA, email, SMS, JWT and security settings. The response can contain sensitive secrets.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GETS_PROJECT_S_SERVICE_HEALTH_STATUS",
+      "name": "Get project's service health status",
+      "description": "Retrieves the current health status for a Supabase project, for specified services or all services if the 'services' list is omitted.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_ACTION_RUN",
+      "name": "Get action run status",
+      "description": "Retrieves the status and details of a specific action run, including its steps, timestamps, and configuration. Use this to monitor or check the progress of an action execution.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "actions"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_ACTION_RUN_LOGS",
+      "name": "Get action run logs",
+      "description": "Retrieves the execution logs for a specific action run by its ID. Use this to debug action executions, view output messages, and investigate errors that occurred during action runs.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "logs"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_AUTHENTICATED_IMAGE_HEADERS",
+      "name": "Get Authenticated Image Headers",
+      "description": "Get authenticated image transformation headers. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_AUTHENTICATED_OBJECT_HEADERS",
+      "name": "Get Authenticated Object Headers",
+      "description": "Retrieve authenticated object information headers. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_AUTHENTICATED_OBJECT_INFO",
+      "name": "Get Authenticated Object Info",
+      "description": "Retrieve authenticated object information. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_AUTHENTICATED_OBJECT_INFO_HEADERS",
+      "name": "Get Authenticated Object Info Headers",
+      "description": "Get authenticated object information headers. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_AUTH_CONFIG",
+      "name": "Get project auth config",
+      "description": "Retrieves a Supabase project's authentication settings for read-only inspection, including supported provider configurations, MFA policies, email and SMS templates, security settings, and hooks. The returned configuration may not include every field supplied by the API.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_AVAILABLE_REGIONS",
+      "name": "Get Available Regions",
+      "description": "Tool to get the list of available regions for creating a new Supabase project. Use when you need to determine which regions are available for project deployment, or to get region recommendations based on geographic location and instance size requirements. Note: This is a Beta endpoint.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "regions"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_BACKUP_SCHEDULE",
+      "name": "Get Backup Schedule",
+      "description": "Get the project's backup schedule.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_BRANCH",
+      "name": "Get a database branch",
+      "description": "Retrieves detailed information about a specific database branch by its name and project reference. Use this to check branch status, configuration, and metadata before performing operations on the branch.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "environments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_BUCKET_LIFECYCLE",
+      "name": "Get Bucket Lifecycle",
+      "description": "Get bucket lifecycle configuration. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_BUCKET_LIFECYCLE_HEADERS",
+      "name": "Get Bucket Lifecycle Headers",
+      "description": "Get bucket lifecycle response headers. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_DATABASE_BRANCH_CONFIG",
+      "name": "Get database branch config",
+      "description": "Retrieves the read-only configuration and status for a Supabase database branch, typically for monitoring or verifying its settings.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "environments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_DATABASE_DISK",
+      "name": "Get Database Disk",
+      "description": "Get database disk attributes.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_DATABASE_METADATA",
+      "name": "Get Database Metadata",
+      "description": "Gets database metadata for the given project. Returns information about databases, schemas, and tables structure. Note: This endpoint is deprecated and may be removed in future versions.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": true
+    },
+    {
+      "slug": "SUPABASE_GET_DATABASE_OPENAPI",
+      "name": "Get Database Openapi",
+      "description": "Get the project's PostgREST OpenAPI specification.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_DISK_UTILIZATION",
+      "name": "Get Disk Utilization",
+      "description": "Get disk utilization.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_FUNCTION",
+      "name": "Retrieve a function",
+      "description": "Retrieves detailed information, metadata, configuration, and status for a specific Edge Function using its project reference ID and function slug.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "edge functions"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_FUNCTION_BODY",
+      "name": "Retrieve a function body",
+      "description": "Retrieves the body of a specified Supabase Edge Function using its project reference and function slug. This read-only operation does not execute the function or return runtime logs.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "edge functions"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_HEALTH",
+      "name": "Get API Health Status",
+      "description": "Checks the Supabase API for availability, helping diagnose connectivity issues.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "health"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_JIT_ACCESS",
+      "name": "Get Jit Access",
+      "description": "Get user-to-role mappings for JIT database access.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_JIT_ACCESS_CONFIG",
+      "name": "Get JIT access config",
+      "description": "Retrieves a Supabase project's just-in-time (JIT) access configuration state using the beta endpoint.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_LEGACY_SIGNING_KEY",
+      "name": "Get legacy signing key",
+      "description": "Deprecated by the provider; no sunset date or replacement is announced. Retrieve signing key information for the project's imported JWT secret. The endpoint may return HTTP 404 when unavailable. Behavior is unchanged.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": true
+    },
+    {
+      "slug": "SUPABASE_GET_MIGRATION",
+      "name": "Get a migration",
+      "description": "Retrieves a specific database migration entry from the migration history using its version identifier. Use when you need to inspect migration details, SQL statements, or rollback commands for a specific migration version.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "migrations"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_ORGANIZATION",
+      "name": "Get information about an organization",
+      "description": "Fetches comprehensive details for a specific Supabase organization using its unique slug.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "organizations"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_ORGANIZATION_ENTITLEMENTS",
+      "name": "Get Organization Entitlements",
+      "description": "Get organization entitlements.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PERFORMANCE_ADVISORS",
+      "name": "Get performance advisors",
+      "description": "Retrieves project performance advisors for a Supabase project. Returns a list of performance lints that identify potential issues and optimization opportunities. Note: This endpoint is deprecated.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "performance"
+      ],
+      "noAuth": false,
+      "deprecated": true
+    },
+    {
+      "slug": "SUPABASE_GET_PROFILE",
+      "name": "Get Profile",
+      "description": "Get the user's profile.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT",
+      "name": "Get project",
+      "description": "Retrieves detailed information about a Supabase project by reference ID, including its status, database configuration, organization, region, and creation timestamp. Requires a Management API bearer token with appropriate project read access.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_API_KEY",
+      "name": "Get project API key",
+      "description": "Retrieves details of a specific API key for a Supabase project by its UUID. Use when you need to inspect a single key's configuration, type, or metadata.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_API_KEYS",
+      "name": "Get project API keys",
+      "description": "Retrieves all API keys for an existing Supabase project, specified by its unique reference ID (`ref`); this is a read-only operation.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "secrets"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_CONFIG",
+      "name": "Get project config",
+      "description": "Retrieve a project's consolidated effective database, pooler, Auth, Data API, Realtime, and Storage configuration. This Supabase Management API endpoint is Alpha and currently supports Personal Access Tokens (PATs) only; Supabase OAuth access tokens are not supported.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_DISK_AUTOSCALE_CONFIG",
+      "name": "Get Project Disk Autoscale Config",
+      "description": "Get disk autoscale configuration.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_FUNCTION_COMBINED_STATS",
+      "name": "Get Project Function Combined Stats",
+      "description": "Get combined function statistics.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_LEGACY_API_KEYS",
+      "name": "Get project legacy API keys status",
+      "description": "Deprecated by the provider; no sunset date or replacement is announced. Checks whether JWT-based legacy API keys (anon, service_role) are enabled. The endpoint may return HTTP 404 when unavailable. Behavior is unchanged.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": true
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_LOGS",
+      "name": "Get project logs",
+      "description": "Retrieves the unified logs stream for a Supabase project, including database, API, and edge function logs, for monitoring and debugging. Custom queries use ClickHouse SQL against the logs table, filtering by source; legacy source tables and metadata joins must be migrated. Provide both UTC timestamps for a time window; Supabase documents a last-minute fallback without both and a maximum 24-hour range. Check the response's error field even when execution reports success. Returned row fields depend on the query.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "logs"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_METRICS",
+      "name": "Get project metrics",
+      "description": "Retrieve a Supabase project's Prometheus/OpenMetrics exposition.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "metrics"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_PGBOUNCER_CONFIG",
+      "name": "Get project PgBouncer config",
+      "description": "Retrieves the active PgBouncer configuration (PostgreSQL connection pooler) for a Supabase project, used for performance tuning, auditing, or getting the connection string.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_POSTGREST_CONFIG",
+      "name": "Get project's PostgREST config",
+      "description": "Retrieves the PostgREST configuration for a specific Supabase project.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "rest"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_POSTGRES_CONFIG",
+      "name": "Get project postgres config",
+      "description": "Retrieves the current read-only PostgreSQL database configuration for a specified Supabase project's `ref`, noting that some advanced or security-sensitive details might be omitted from the response.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_READONLY_MODE_STATUS",
+      "name": "Get project's read-only mode status",
+      "description": "Retrieves the read-only mode status for a specified Supabase project to check its operational state; this action does not change the read-only state.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_SIGNING_KEYS",
+      "name": "Get project signing keys",
+      "description": "Tool to list all signing keys for a Supabase project. Use when you need to retrieve JWT signing keys for authentication verification or rotation management.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_SUPAVISOR_CONFIG",
+      "name": "Get project Supavisor configuration",
+      "description": "Retrieves the Supavisor (connection pooler) configuration for a specified Supabase project, identified by its reference ID.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_UPGRADE_ELIGIBILITY",
+      "name": "Get Project Upgrade Eligibility",
+      "description": "Checks a Supabase project's eligibility for an upgrade, verifying compatibility and identifying potential issues; this action does not perform the actual upgrade.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_UPGRADE_STATUS",
+      "name": "Get project upgrade status",
+      "description": "Retrieves the latest status of a Supabase project's database upgrade for monitoring purposes; does not initiate or modify upgrades.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_USAGE_API_COUNT",
+      "name": "Get Project Usage Api Count",
+      "description": "Get project usage API counts.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PROJECT_USAGE_REQUEST_COUNT",
+      "name": "Get Project Usage Request Count",
+      "description": "Get project usage API request counts.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PUBLIC_IMAGE_HEADERS",
+      "name": "Get Public Image Headers",
+      "description": "Get public image transformation headers.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PUBLIC_OBJECT_HEADERS",
+      "name": "Get Public Object Headers",
+      "description": "Get public object information headers.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_PUBLIC_OBJECT_INFO",
+      "name": "Get Public Object Info",
+      "description": "Get public object information.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_REALTIME_CONFIG",
+      "name": "Get Realtime Config",
+      "description": "Get Realtime configuration.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_RESUMABLE_UPLOAD_BASE_OPTIONS",
+      "name": "Get TUS resumable upload base options",
+      "description": "Handles OPTIONS request for TUS Resumable uploads to discover server capabilities. Use when preparing resumable upload requests to verify supported TUS protocol versions and extensions.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_RESUMABLE_UPLOAD_OPTIONS",
+      "name": "Get TUS resumable upload options",
+      "description": "Handles OPTIONS request for TUS Resumable uploads to discover server capabilities. Use when preparing resumable upload requests to verify supported TUS protocol versions and extensions.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_RESUMABLE_UPLOAD_STATUS",
+      "name": "Get Resumable Upload Status",
+      "description": "Get resumable upload offset and metadata. Uses a secret/service-role project key and bypasses Row Level Security. Implements one TUS protocol step; callers retain Location and Upload-Offset for continuation.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_RESUMABLE_UPLOAD_STATUS_SIGNED",
+      "name": "Get Resumable Upload Status Signed",
+      "description": "Get signed resumable upload offset and metadata. Implements one TUS protocol step; callers retain Location and Upload-Offset for continuation.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_SECURITY_ADVISORS",
+      "name": "Get Security Advisors",
+      "description": "Retrieves security advisor findings and recommendations for a Supabase project. Use when you need to audit project security posture, identify SQL-based security issues, or get remediation guidance. Note: This endpoint is deprecated and may be removed in future API versions.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "security"
+      ],
+      "noAuth": false,
+      "deprecated": true
+    },
+    {
+      "slug": "SUPABASE_GET_SIGNED_IMAGE_HEADERS",
+      "name": "Get Signed Image Headers",
+      "description": "Get signed image transformation headers.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_SIGNED_OBJECT_HEADERS",
+      "name": "Get Signed Object Headers",
+      "description": "Get headers for a presigned object retrieval.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_SQL_SNIPPET",
+      "name": "Get a specific SQL snippet",
+      "description": "Retrieves a specific SQL snippet by its unique identifier.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_SSO_PROVIDER",
+      "name": "Get a SSO provider by its UUID",
+      "description": "Retrieves configuration details for a project's SAML Single Sign-On provider by UUID.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_STORAGE_BUCKET",
+      "name": "Get Storage Bucket",
+      "description": "Get bucket details. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_STORAGE_BUCKET_HEADERS",
+      "name": "Get Storage Bucket Headers",
+      "description": "Get bucket response headers. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_STORAGE_BUCKET_LIST_HEADERS",
+      "name": "Get Storage Bucket List Headers",
+      "description": "Get bucket-list response headers. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_STORAGE_CONFIG",
+      "name": "Get Storage Config",
+      "description": "Get project Storage configuration.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_STORAGE_HEALTH",
+      "name": "Get Storage Health",
+      "description": "Check the Storage service health, distinct from Management API health.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_STORAGE_HEALTH_HEADERS",
+      "name": "Get Storage Health Headers",
+      "description": "Get Storage service health response headers.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_STORAGE_OBJECT_HEADERS",
+      "name": "Get Storage Object Headers",
+      "description": "Retrieve object information headers. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_STORAGE_OBJECT_INFO",
+      "name": "Get Storage Object Info",
+      "description": "Retrieve object information. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_STORAGE_OBJECT_INFO_HEADERS",
+      "name": "Get Storage Object Info Headers",
+      "description": "Get object information headers. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_GET_TABLE_SCHEMAS",
+      "name": "Get Table Schemas",
+      "description": "Retrieve column details, types, primary and unique constraints, and optionally foreign keys for multiple database tables. Some returned metadata uses placeholders, and index information is not fetched.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_HANDLE_RESUMABLE_UPLOAD_SIGN_OPTIONS",
+      "name": "OPTIONS for resumable upload sign",
+      "description": "Send an OPTIONS request to the TUS resumable upload signing endpoint.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_HANDLE_RESUMABLE_UPLOAD_SIGN_OPTIONS_WITH_ID",
+      "name": "OPTIONS for resumable upload sign",
+      "description": "Send an OPTIONS request to a TUS resumable upload signing endpoint for a specified path.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage_uploads"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_INSERT_TABLE_ROWS",
+      "name": "Insert Table Rows",
+      "description": "Insert rows or upsert on primary/UNIQUE keys in an exposed table or view. Uses a secret or service_role project key and bypasses Row Level Security. OAuth needs secrets:read; fine-grained PATs need api_gateway_keys_read and api_gateway_keys_secret_read to reveal project keys. Upserts can overwrite data.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint",
+        "updateHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_INVITE_EXTERNAL_JIT_ACCESS",
+      "name": "Invite External Jit Access",
+      "description": "Invite an external user for JIT database access.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_INVOKE_DATABASE_FUNCTION",
+      "name": "Invoke Database Function",
+      "description": "Invoke a known exposed Postgres function with named JSON arguments. Supports custom exposed schemas and table-valued result selection, filters, ordering, pagination, and counts. The function runs with a service-role project key that bypasses Row Level Security and may create, update, or delete data or execute DDL.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint",
+        "createHint",
+        "updateHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_INVOKE_EDGE_FUNCTION",
+      "name": "Invoke Edge Function",
+      "description": "Tool to invoke a deployed Supabase Edge Function over HTTPS. Use for testing and debugging Edge Functions with configurable method, headers, body, and authentication.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "createHint",
+        "updateHint"
+      ],
+      "categories": [
+        "edge functions"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_INVOKE_READ_ONLY_FUNCTION",
+      "name": "Invoke Read Only Function",
+      "description": "Invoke a known exposed Postgres function using GET in a read-only transaction. Not an Edge Function or arbitrary SQL executor. Database writes are rejected by PostgREST's GET transaction mode. Uses a secret/service_role key that bypasses Row Level Security, so reads can expose all rows. External side effects of a function are not prevented by a database read-only transaction. Supports table-valued projection, filters, ordering, pagination, and counts. OAuth needs secrets:read; fine-grained PATs need api_gateway_keys_read and api_gateway_keys_secret_read to reveal project keys.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_ACTION_RUNS",
+      "name": "List Action Runs",
+      "description": "List one page of action runs for a project.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_ALL_ORGANIZATIONS",
+      "name": "List all organizations",
+      "description": "Lists organizations associated with the authenticated Supabase account, returning their IDs, slugs, and names.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "organizations"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_ALL_PROJECTS",
+      "name": "List all projects",
+      "description": "Lists Supabase projects for the authenticated user, including project ID, name, organization ID, region, status, database information, and creation time. OAuth access requires the projects:read scope.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_BACKUPS",
+      "name": "List project database backups",
+      "description": "Lists all database backups for a Supabase project, providing details on existing backups but not creating new ones or performing restores; availability may depend on plan and configuration.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_BRANCHES",
+      "name": "List database branches",
+      "description": "Lists all database branches for a specified Supabase project, providing information about each branch's status, configuration, and metadata. Use this action when you need to view all branches in a project, check branch statuses, or identify available branches before performing operations. Database branches are useful for isolated development and testing of schema changes.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "environments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_BUCKETS",
+      "name": "List all buckets",
+      "description": "Retrieves a list of all storage buckets for a Supabase project, without returning bucket contents or access policies.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_DATABASE_BRANCHES",
+      "name": "List all database branches",
+      "description": "Lists all database branches for a specified Supabase project, used for isolated development and testing of schema changes; ensure the project reference ID is valid.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "environments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_FUNCTIONS",
+      "name": "List all functions",
+      "description": "Lists metadata for all Edge Functions in a Supabase project (specified by 'ref'), excluding function code or logs; the project must exist.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "edge functions"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_JIT_ACCESS",
+      "name": "List Jit Access",
+      "description": "List all user-to-role mappings for JIT access.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_MIGRATION_HISTORY",
+      "name": "List migration history",
+      "description": "Retrieves the list of applied database migration versions for a Supabase project. Use this to track which migrations have been applied to the project's database. This is a read-only operation that requires the project reference ID.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "migrations"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_ORGANIZATION_MEMBERS",
+      "name": "List members of an organization",
+      "description": "Retrieves all members of a Supabase organization, identified by its unique slug, including their user ID, username, email, role, and MFA status.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "organizations"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_ORGANIZATION_PROJECTS",
+      "name": "List Organization Projects",
+      "description": "List one page of projects for an organization.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_PROJECT_ADDONS",
+      "name": "List Project Addons",
+      "description": "List billing addons and compute instance selections. Changes may affect billing; inspect the project plan before modifying addons.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_PROJECT_RESTORE_VERSIONS",
+      "name": "List Project Restore Versions",
+      "description": "List available restore versions for a project.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_PROJECT_SECRETS",
+      "name": "List project secrets",
+      "description": "Retrieves all secrets (environment variables) for a Supabase project by its reference ID. Use this action when you need to view the secrets configured for a project, such as API keys, database URLs, or other environment variables. Note that secret values in the response may be masked for security reasons.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "secrets"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_SECRETS",
+      "name": "List all secrets",
+      "description": "Retrieves all secrets for a Supabase project using its reference ID; secret values in the response may be masked.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "secrets"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_SQL_SNIPPETS",
+      "name": "List SQL snippets for the logged in user",
+      "description": "Retrieves the first page of SQL snippets for the logged-in user, optionally filtered by Supabase project. The response may contain a pagination cursor, but this tool cannot request subsequent pages.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_SSO_PROVIDERS",
+      "name": "List all SSO providers",
+      "description": "Lists all configured Single Sign-On (SSO) providers for a Supabase project, requiring the project reference ID (`ref`) of an existing project.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_STORAGE_BUCKETS",
+      "name": "List Storage Buckets",
+      "description": "List Storage buckets through the data-plane API. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_STORAGE_OBJECTS",
+      "name": "List Storage Objects",
+      "description": "Search for objects under a prefix. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_STORAGE_OBJECTS_V2",
+      "name": "List Storage Objects V2",
+      "description": "Search for objects under a prefix using list v2. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_LIST_TABLES",
+      "name": "List Database Tables",
+      "description": "Lists tables and optionally views in Supabase database schemas, providing an overview of database structure. Schema discovery can fall back to public, and per-schema failures are reported alongside any partial results.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_MERGE_BRANCH",
+      "name": "Merge a database branch",
+      "description": "Initiates a merge of a database branch into its target database. An optional migration version can limit how far migrations are merged; the response identifies the triggered workflow run.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "environments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_MODIFY_DATABASE_DISK",
+      "name": "Modify Database Disk",
+      "description": "Modify database disk configuration.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_MOVE_STORAGE_OBJECT",
+      "name": "Move Storage Object",
+      "description": "Move an object. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_OAUTH_AUTHORIZE_PROJECT_CLAIM",
+      "name": "Oauth Authorize Project Claim",
+      "description": "Initiate OAuth authorization to claim a project. Returns redirect responses without following them; continue the browser flow using headers.location. An authorization redirect does not prove the claim has completed.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_PATCH_MIGRATION",
+      "name": "Patch a migration",
+      "description": "[Beta] Patches an existing entry in the project's migration history, updating the name or rollback script. Use this to correct migration metadata after the migration has been created.",
+      "facet": "write",
+      "hints": [
+        "updateHint"
+      ],
+      "categories": [
+        "migrations"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_PATCH_NETWORK_RESTRICTIONS",
+      "name": "Patch project network restrictions",
+      "description": "Updates project's network restrictions by incrementally adding or removing IPv4/IPv6 CIDR blocks. Use when you need to modify existing restrictions without replacing the entire configuration.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_PAUSE_PROJECT",
+      "name": "Pause Project",
+      "description": "Pause a project, making its services unavailable until it is restored.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_POST_RESUMABLE_UPLOAD",
+      "name": "Post Resumable Upload",
+      "description": "Create a TUS upload through the wildcard creation route (an alias of base POST). Uses a secret/service-role project key and bypasses Row Level Security. Implements one TUS protocol step; callers retain Location and Upload-Offset for continuation.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_POST_RESUMABLE_UPLOAD_SIGNED",
+      "name": "Post Resumable Upload Signed",
+      "description": "Create a signed TUS upload through the wildcard creation route (an alias of base POST). Implements one TUS protocol step; callers retain Location and Upload-Offset for continuation.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_PURGE_BUCKET_CACHE",
+      "name": "Purge Bucket Cache",
+      "description": "Purge cache for a bucket or its transformations. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_PURGE_OBJECT_CACHE",
+      "name": "Purge Object Cache",
+      "description": "Purge cache for an object or its transformations. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_PURGE_STORAGE_CACHE",
+      "name": "Purge Storage Cache",
+      "description": "Purge cache for the tenant or tenant transformations. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_PUSH_BRANCH",
+      "name": "Push a database branch",
+      "description": "Pushes a database branch, applying migrations and changes to the specified branch. Use when you need to deploy schema changes or migrations to a database branch.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "environments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_REMOVE_PROJECT_ADDON",
+      "name": "Remove Project Addon",
+      "description": "Remove billing addons or revert compute sizing. Changes may affect billing; inspect the project plan before modifying addons.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_RENDER_AUTHENTICATED_IMAGE",
+      "name": "Render Authenticated Image",
+      "description": "Render an authenticated image with transformations. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_RENDER_PUBLIC_IMAGE",
+      "name": "Render Public Image",
+      "description": "Render a public image with transformations.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_RENDER_SIGNED_IMAGE",
+      "name": "Render Signed Image",
+      "description": "Render a signed image with transformations.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_REPLACE_BUCKET_LIFECYCLE",
+      "name": "Replace Bucket Lifecycle",
+      "description": "Replace bucket lifecycle configuration. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_RESET_DATABASE_BRANCH",
+      "name": "Reset a database branch",
+      "description": "Resets an existing Supabase database branch, identified by `branch_id`, to its initial clean state, irreversibly deleting all its current data and schema changes.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "environments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_RESTART_PROJECT",
+      "name": "Restart Project",
+      "description": "Restart a project, temporarily interrupting its services. Newly provisioned projects must wait ten minutes.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_RESTORE_BRANCH",
+      "name": "Restore Branch",
+      "description": "Restore a scheduled branch deletion.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_RESTORE_PITR_BACKUP",
+      "name": "Restore database PITR backup",
+      "description": "Restores a Supabase project's database to a specific Unix timestamp using Point-in-Time Recovery (PITR), overwriting the current state; requires a paid plan with PITR and physical backups enabled.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_RESTORE_PROJECT",
+      "name": "Restore Project",
+      "description": "Restore the given project.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_ROLLBACK_MIGRATIONS",
+      "name": "Rollback Migrations",
+      "description": "Rollback database migrations and remove them from history.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_RUN_READ_ONLY_QUERY",
+      "name": "Execute read-only database query",
+      "description": "Run a read-only SQL query against a Supabase project as supabase_read_only_user. This beta endpoint requires all entity references to be schema-qualified.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_SELECT_FROM_TABLE",
+      "name": "Select From Table",
+      "description": "Select rows from a Supabase/PostgREST table or view, with column selection, filtering, sorting, and pagination. When a project API key is not supplied, the tool may use a service-role key, which bypasses row-level security.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_SHUTDOWN_REALTIME",
+      "name": "Shutdown Realtime",
+      "description": "Shut down the project Realtime service connections, disconnecting active clients.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_TERMINATE_RESUMABLE_UPLOAD",
+      "name": "Terminate Resumable Upload",
+      "description": "Terminate a TUS resumable upload. Uses a secret/service-role project key and bypasses Row Level Security. Implements one TUS protocol step; callers retain Location and Upload-Offset for continuation.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_TERMINATE_RESUMABLE_UPLOAD_SIGNED",
+      "name": "Terminate Resumable Upload Signed",
+      "description": "Terminate a signed resumable upload. Implements one TUS protocol step; callers retain Location and Upload-Offset for continuation.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_ACTION_RUN_STATUS",
+      "name": "Update Action Run Status",
+      "description": "Update the status of an action run.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_API_KEY",
+      "name": "Update API key",
+      "description": "Updates an existing Supabase project API key's name, description, or JWT template without regenerating the key. It can request that the key value be revealed in the response.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_A_FUNCTION",
+      "name": "Update a function",
+      "description": "Updates an existing Supabase Edge Function's properties, including its name, slug, source code, JWT settings, and import map, using its project reference and function slug.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "edge functions"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_BACKUP_SCHEDULE",
+      "name": "Update Backup Schedule",
+      "description": "Update the project's backup schedule.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_BRANCH",
+      "name": "Update branch configuration",
+      "description": "Updates the configuration of a Supabase database branch, allowing modification of its name, associated Git branch, notification URL, persistence settings, and status. Use this action when you need to modify branch settings after creation, such as linking to a different Git branch, changing the branch name, or updating persistence behavior. Note: Database branching requires a paid Supabase plan (Pro or higher).",
+      "facet": "write",
+      "hints": [
+        "idempotentHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "environments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_DATABASE_BRANCH_CONFIG",
+      "name": "Update database branch config",
+      "description": "Updates a Supabase database branch's configuration, including its name, associated Git branch, persistence, and status. The reset-on-push field is deprecated and ignored by Supabase.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "environments"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_DATABASE_PASSWORD",
+      "name": "Update database password",
+      "description": "Updates the database password for a Supabase project. Use it to rotate credentials or recover database access.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_FUNCTIONS",
+      "name": "Bulk update functions",
+      "description": "Bulk updates Edge Functions in a Supabase project with configurations such as status and version. The operation can create new functions or replace existing ones; version increments must be supplied manually.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "edge functions"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_JIT_ACCESS",
+      "name": "Update Jit Access",
+      "description": "Update a user mapping for JIT access.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_JIT_ACCESS_CONFIG",
+      "name": "Update JIT access config",
+      "description": "[Beta] Update a Supabase project's just-in-time (JIT) access configuration. Use to enable or disable JIT access features for privileged operations on the project.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_PGSODIUM_CONFIG",
+      "name": "Update pgsodium root key",
+      "description": "Updates a Supabase project's pgsodium root encryption key. Changing the root key can make data encrypted with the previous key inaccessible.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "secrets"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_PROJECT",
+      "name": "Update a project",
+      "description": "Updates a Supabase project's configuration (currently supports updating the project name). Use when you need to rename an existing project.",
+      "facet": "write",
+      "hints": [
+        "idempotentHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_PROJECT_AUTH_CONFIG",
+      "name": "Update project's auth config",
+      "description": "Update Supabase project Auth configuration via the Management API. Use to fix misconfigured Auth redirects, SMTP settings, or other auth parameters. Only provided fields are updated; others remain unchanged. Before updating, confirm the Auth service status is ACTIVE_HEALTHY by checking project health.",
+      "facet": "write",
+      "hints": [
+        "idempotentHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_PROJECT_CUSTOM_HOSTNAME",
+      "name": "Update project's custom hostname configuration",
+      "description": "Updates the custom hostname for a Supabase project, requiring subsequent DNS changes for SSL certificate issuance and domain ownership. API errors may be returned in an error message field.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "custom_hostname"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_PROJECT_LEGACY_API_KEYS",
+      "name": "Update project legacy API keys",
+      "description": "Deprecated by the provider; no sunset date or replacement is announced. Disable or re-enable JWT-based legacy API keys (anon, service_role). The endpoint may return HTTP 404 when unavailable. Behavior is unchanged.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "projects"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_PROJECT_POSTGREST_CONFIG",
+      "name": "Update project's PostgREST config",
+      "description": "Updates PostgREST configuration settings (e.g., `max_rows`, `db_pool`, `db_schema`, `db_extra_search_path`) for a Supabase project to fine-tune API performance, data exposure, and database resource usage.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "rest"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_PROJECT_POSTGRES_CONFIG",
+      "name": "Update project's postgres config",
+      "description": "Updates specified PostgreSQL configuration parameters for an existing Supabase project (`ref`) to optimize database performance; note that unspecified parameters remain unchanged, and caution is advised as incorrect settings can impact stability or require a restart.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_PROJECT_SUPAVISOR_CONFIG",
+      "name": "Update database pooler config",
+      "description": "Updates Supavisor (database pooler) configuration, including default pool size and pool mode, for an existing Supabase project identified by its reference.",
+      "facet": "write",
+      "hints": [
+        "updateHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_REALTIME_CONFIG",
+      "name": "Update Realtime Config",
+      "description": "Update Realtime configuration.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_SSL_ENFORCEMENT_CONFIG",
+      "name": "Update SSL enforcement config",
+      "description": "Updates the SSL enforcement configuration (enable/disable) for a specified Supabase project's database.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_SSO_PROVIDER",
+      "name": "Update an SSO provider by its UUID",
+      "description": "Updates an existing SSO provider's SAML metadata, associated email domains, or attribute mappings for a Supabase project, identified by `ref` and `provider_id`.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_STORAGE_BUCKET",
+      "name": "Update Storage Bucket",
+      "description": "Update bucket properties. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_STORAGE_CONFIG",
+      "name": "Update Storage Config",
+      "description": "Update project Storage configuration.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "management"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_STORAGE_OBJECT",
+      "name": "Update Storage Object",
+      "description": "Update the object at an existing key. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPDATE_TABLE_ROWS",
+      "name": "Update Table Rows",
+      "description": "Update matching rows in an exposed Supabase table or updatable view. Uses a secret or service_role project key, bypassing Row Level Security. PostgREST warns that unfiltered PATCH updates every row: filters are required unless allow_all_rows=true. Filters can still match every row; check them carefully. OAuth needs secrets:read; fine-grained PATs need api_gateway_keys_read and api_gateway_keys_secret_read to reveal the project key.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint",
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "database"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPLOAD_SIGNED_OBJECT",
+      "name": "Upload Signed Object",
+      "description": "Upload an object using a presigned URL.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint",
+        "updateHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPLOAD_STORAGE_OBJECT",
+      "name": "Upload Storage Object",
+      "description": "Upload a new object. Uses a secret/service-role project key and bypasses Row Level Security.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "createHint",
+        "updateHint"
+      ],
+      "categories": [
+        "storage"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_UPSERT_MIGRATION",
+      "name": "Upsert migration",
+      "description": "Tool to upsert a database migration without applying it. Use when you need to track migration changes for a project. [Beta] This endpoint stores migration metadata without executing the SQL.",
+      "facet": "write",
+      "hints": [
+        "idempotentHint",
+        "openWorldHint",
+        "createHint",
+        "updateHint"
+      ],
+      "categories": [
+        "migrations"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "SUPABASE_VERIFY_CUSTOM_HOSTNAME_DNS",
+      "name": "Reverify custom hostname",
+      "description": "Re-verifies DNS and SSL configurations for an existing custom hostname associated with a Supabase project.",
+      "facet": "write",
+      "hints": [
+        "openWorldHint",
+        "updateHint"
+      ],
+      "categories": [
+        "domains"
+      ],
+      "noAuth": false,
+      "deprecated": false
+    }
+  ],
+  "fetched_at": 1793933059.1569765
+}

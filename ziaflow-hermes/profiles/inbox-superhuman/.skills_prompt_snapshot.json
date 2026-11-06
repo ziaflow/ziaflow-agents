@@ -1,0 +1,123 @@
+{
+  "version": 5,
+  "manifest": {
+    "apple\\DESCRIPTION.md": [
+      1792186731820600900,
+      137,
+      5066549581395582,
+      1793934012372317300,
+      "a0c16363f096c201d06a67ab424b3d9d"
+    ],
+    "autonomous-ai-agents\\DESCRIPTION.md": [
+      1792186731829114900,
+      211,
+      13229323906099146,
+      1793934012375445900,
+      "c60a15744ecd672feb6fcce626191da4"
+    ],
+    "creative\\DESCRIPTION.md": [
+      1792186731860180600,
+      116,
+      8162774325317651,
+      1793934012377452800,
+      "46e64cc16943251684fdc5126fddf033"
+    ],
+    "email\\DESCRIPTION.md": [
+      1792186732054367100,
+      101,
+      7881299348609335,
+      1793934012379455000,
+      "4be60e6df2eb4b9cba8ddad557e41057"
+    ],
+    "media\\DESCRIPTION.md": [
+      1793653182091902300,
+      98,
+      27584547718357419,
+      1793934012382109500,
+      "cdca050677f7586f582f2809096afa56"
+    ],
+    "note-taking\\DESCRIPTION.md": [
+      1792186732080956100,
+      146,
+      10414574139019001,
+      1793934012384785000,
+      "da7083e903d53abdf96d06c456959494"
+    ],
+    "productivity\\DESCRIPTION.md": [
+      1792186732084956400,
+      114,
+      41658296553917404,
+      1793934012387419800,
+      "7caf452e2390224547d187f56a51dfcd"
+    ],
+    "research\\DESCRIPTION.md": [
+      1792186732207937900,
+      179,
+      5066549581648030,
+      1793934012389159900,
+      "e7c50d312d69f35ac7fae94423f1974d"
+    ],
+    "social-media\\DESCRIPTION.md": [
+      1792186732223812500,
+      151,
+      2533274791253016,
+      1793934012391279200,
+      "d54f750ff827117e4b40c9f76d64fb00"
+    ],
+    "superhuman-mail\\SKILL.md": [
+      1793908604284745900,
+      3068,
+      562949955360552,
+      1793908604284745900,
+      "33e671d63be20f08beadf1d8d2d7a7fe"
+    ],
+    "superhuman-setup\\SKILL.md": [
+      1793903021943053100,
+      4698,
+      562949955355470,
+      1793903021943053100,
+      "fb4e9ba0d6a16f9ebf509be7bcca2aef"
+    ],
+    "web\\DESCRIPTION.md": [
+      1792186732278876900,
+      137,
+      2533274791253023,
+      1793934012393978400,
+      "69c9c9f9aef6a0719d0d71082120a8b1"
+    ]
+  },
+  "skills": [
+    {
+      "skill_name": "superhuman-mail",
+      "category": "superhuman-mail",
+      "frontmatter_name": "superhuman-mail",
+      "rel": "superhuman-mail/SKILL.md",
+      "description": "Use Superhuman Mail MCP for email and calendar workflows...",
+      "platforms": [],
+      "conditions": {
+        "fallback_for_toolsets": [],
+        "requires_toolsets": [],
+        "fallback_for_tools": [],
+        "requires_tools": [],
+        "session_platforms": []
+      },
+      "requires_apps": []
+    },
+    {
+      "skill_name": "superhuman-setup",
+      "category": "superhuman-setup",
+      "frontmatter_name": "superhuman-setup",
+      "rel": "superhuman-setup/SKILL.md",
+      "description": "Use when diagnosing or installing Superhuman email tools.",
+      "platforms": [],
+      "conditions": {
+        "fallback_for_toolsets": [],
+        "requires_toolsets": [],
+        "fallback_for_tools": [],
+        "requires_tools": [],
+        "session_platforms": []
+      },
+      "requires_apps": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  hermes-cloud:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ziaflow-hermes-cloud
+    restart: always
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - CLOSE_API_KEY=${CLOSE_API_KEY}
+      - CUSTOMER_IO_SITE_ID=${CUSTOMER_IO_SITE_ID}
+      - CUSTOMER_IO_API_KEY=${CUSTOMER_IO_API_KEY}
+      - SUPERHUMAN_API_TOKEN=${SUPERHUMAN_API_TOKEN}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+    volumes:
+      # Mount persistent volume for Hermes memories, SQLite state.db, and profiles
+      - hermes_data:/root/.hermes
+      # Mount local ziaflow profiles & skills
+      - ../profiles:/root/.hermes/profiles:ro
+      - ../skills:/root/.hermes/skills:ro
+      - ../memory/MEMORY.md:/root/.hermes/MEMORY.md:ro
+
+volumes:
+  hermes_data:
+    driver: local

@@ -1,0 +1,154 @@
+model:
+  provider: gemini
+  default: gemini-2.5-flash
+  aliases:
+    local-coder: ollama/qwen3-coder:latest
+    local-fast: ollama/qwen3.5:4b
+    local-heavy: ollama/gemma4:26b
+    gemini-flash: gemini/gemini-2.5-flash
+    claude-haiku: openrouter/anthropic/claude-3-haiku
+    perplexity: openrouter/perplexity/sonar
+fallback:
+- provider: openai
+  model: gpt-4o
+display:
+  interface: cli
+  reasoning: true
+skills:
+  external_dirs:
+  - C:/Users/jerem/AppData/Local/hermes/skills
+  auto_load:
+  - close-crm-sync
+  - customer-io-journeys
+  - circuit-breaker
+  disabled:
+  - Agents Mail
+  - agent-seo-engine
+  - agentsmail
+  - airtable
+  - analytics
+  - analytics-growth-monitor
+  - antigravity
+  - apple-notes
+  - apple-reminders
+  - architecture-diagram
+  - arxiv
+  - ascii-video
+  - baoyu-infographic
+  - blocked-page-recovery
+  - box
+  - claude-code
+  - claude-design
+  - codebase-inspection
+  - codex
+  - competitor-news-monitor
+  - computer-use
+  - conversion-optimization
+  - copy-editing
+  - cro
+  - deploy-to-vercel
+  - design-md
+  - document-to-action-items
+  - docx
+  - dogfood
+  - email-inbox-triage
+  - email-sequence
+  - engineering-status-review
+  - findmy
+  - frontend-a11y
+  - gif-search
+  - github
+  - google-workspace
+  - grounded-citations
+  - hermes-agent-skill-authoring
+  - himalaya
+  - humanizer
+  - imessage
+  - impeccable
+  - inspecting-hermes-desktop-dom
+  - linear
+  - llm-wiki
+  - manim-video
+  - maps
+  - meeting-action-items
+  - microsoft-office
+  - node-inspect-debugger
+  - notion
+  - obsidian
+  - opencode
+  - orca-cli
+  - overnight-task-runner
+  - p5js
+  - pdf
+  - ponytail
+  - popular-web-designs
+  - powerpoint
+  - product-price-monitor
+  - project-coordinator
+  - python-debugpy
+  - requesting-code-review
+  - revenue-platform-operations
+  - sdlc-review
+  - seo
+  - seo-aeo-audit
+  - seo-audit
+  - seo-keyword-optimizer
+  - simplify-code
+  - songsee
+  - songwriting-and-ai-music
+  - spike
+  - superhuman-mail
+  - superhuman-setup
+  - superhuman-triage
+  - systematic-debugging
+  - teams-meeting-pipeline
+  - technical-seo-audit
+  - test-driven-development
+  - vercel-cli-with-tokens
+  - vercel-composition-patterns
+  - vercel-optimize
+  - vercel-react-best-practices
+  - vercel-react-native-skills
+  - vercel-react-view-transitions
+  - web-design-guidelines
+  - webapp-testing
+  - weekly-review-planning
+  - xlsx
+  - xurl
+  - youtube-content
+  - ziaflow-resources
+  - ziaflow-web-dev
+safety:
+  max_turns: 8
+  require_confirmation_for_campaign_enrollment: true
+  prohibit_contact_deletion: true
+_config_version: 52
+mcp_servers:
+  close:
+    url: https://mcp.close.com/mcp
+    auth: oauth
+    enabled: true
+    tools:
+      exclude:
+      - close_product_knowledge_search
+      - customized_builtin_labels
+      - search
+      - fetch
+      - paginate_search
+      - enrich_field
+      - schedule_voice_agent_call
+      - apply_voice_agent_update
+      - propose_voice_agent_update
+      - find_voice_agents
+      - find_agent_configs
+      - get_voice_agents
+      - get_voice_agent_overview_report
+      - get_voice_agent_performance_report
+agent:
+  disabled_toolsets:
+  - code_execution
+  - computer_use
+  - image_gen
+  - tts
+  - video
+  - video_gen

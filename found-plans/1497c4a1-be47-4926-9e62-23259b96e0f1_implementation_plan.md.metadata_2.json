@@ -1,0 +1,5 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary":  "Comprehensive implementation plan for Project Antigravity - an omnichannel real-time AI voice and text agent on Azure. Details the architecture with Node.js/TypeScript backend, React frontend using ACS UI Library, GPT-4o Realtime API for low-latency voice interactions, Cosmos DB for session state, Blob Storage for recordings, Event Grid for webhooks, and Logic Apps for async follow-ups. Includes complete file structure, Bicep infrastructure modules, and verification plan.",
+  "updatedAt":  "2025-12-22T15:18:20.150714900Z"
+}

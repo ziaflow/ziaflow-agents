@@ -1,0 +1,104 @@
+{
+  "etag": "W/\"3bc2ebf67285362a\"",
+  "toolkit_version": "20261018_00",
+  "connector": "customerio_mcp",
+  "tools": [
+    {
+      "slug": "CUSTOMERIO_MCP_CIO_AUTH_STATUS",
+      "name": "Cio auth status",
+      "description": "Show the active authentication state. Reports the authenticated user and account, the workspaces the current OAuth token is allowed to access, and whether an agent service-account JWT can be minted. Use this to diagnose auth errors.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CUSTOMERIO_MCP_CIO_DELETE_API",
+      "name": "Cio delete api",
+      "description": "Delete a resource via the Customer.io API (DELETE only). Always run with dry_run first to preview. Use cio_schema to find the correct path.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CUSTOMERIO_MCP_CIO_PRIME",
+      "name": "Cio prime",
+      "description": "Print LLM-ready instructions for using the Customer.io API. ALWAYS call this first in a new task — it contains the authoritative, version-specific rules for how to drive the API via the other cio_* tools.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CUSTOMERIO_MCP_CIO_READ_API",
+      "name": "Cio read api",
+      "description": "Read from the Customer.io API (GET only). Use cio_schema first to find the correct path and placeholders. Workspace routing is enforced server-side via the caller's OAuth token.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CUSTOMERIO_MCP_CIO_SCHEMA",
+      "name": "Cio schema",
+      "description": "Introspect the Customer.io API schema. Use this to discover endpoints before calling cio_read_api / cio_write_api / cio_delete_api — never guess paths or field names. Pass no query to list resources; pass a resource name ('campaigns') to list its endpoints; pass 'resource.method' ('campaigns.list'), 'METHOD /path', or '/path' for endpoint detail.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CUSTOMERIO_MCP_CIO_SKILLS_LIST",
+      "name": "Cio skills list",
+      "description": "List available agent skills — task-specific instruction manuals maintained by Customer.io (routing rules, required params, multi-step workflows).",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CUSTOMERIO_MCP_CIO_SKILLS_READ",
+      "name": "Cio skills read",
+      "description": "Read the full content of a specific agent skill. Paths look like 'campaigns' for the main skill or 'campaigns/examples.md' for a sub-file — see cio_skills_list for available paths.",
+      "facet": "read",
+      "hints": [
+        "readOnlyHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    },
+    {
+      "slug": "CUSTOMERIO_MCP_CIO_WRITE_API",
+      "name": "Cio write api",
+      "description": "Write to the Customer.io API (POST, PUT, or PATCH). Always run with dry_run first to preview. Use cio_schema to find the correct path, method, and body shape.",
+      "facet": "destructive",
+      "hints": [
+        "destructiveHint"
+      ],
+      "categories": [],
+      "noAuth": false,
+      "deprecated": false
+    }
+  ],
+  "fetched_at": 1793933058.162866
+}

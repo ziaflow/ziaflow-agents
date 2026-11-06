@@ -1,0 +1,35 @@
+{
+  "bundle_hash": "sha256:bafda028f20c28f0d02bb151b1f3713c89c5df0da409885a850007343696d8bd",
+  "scanner_version": "skills-guard-v10",
+  "source": "@oomol/oo-close",
+  "source_url": "@oomol/oo-close",
+  "verdict": "dangerous",
+  "trust_level": "community",
+  "findings": [
+    {
+      "pattern_id": "curl_pipe_shell",
+      "severity": "critical",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 70,
+      "match": "curl -fsSL https://cli.oomol.com/install.sh | bash    # macOS / Linux",
+      "description": "curl piped to shell (download-and-execute)"
+    },
+    {
+      "pattern_id": "allowed_tools_field",
+      "severity": "low",
+      "category": "privilege_escalation",
+      "file": "SKILL.md",
+      "line": 4,
+      "match": "allowed-tools: [Bash(oo *)]",
+      "description": "skill declares allowed-tools (standard frontmatter; informational)"
+    }
+  ],
+  "rules": [
+    "allowed_tools_field",
+    "curl_pipe_shell"
+  ],
+  "scanned_at": "2026-11-05T19:12:42.794851+00:00",
+  "summary": "oo-close: dangerous \u2014 2 finding(s) in privilege_escalation, supply_chain",
+  "fresh": true
+}

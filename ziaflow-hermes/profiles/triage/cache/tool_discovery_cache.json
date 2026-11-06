@@ -1,0 +1,1442 @@
+{
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\annotate_preview_tool.py": [
+1792992160909874600,
+4055,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\ansi_strip.py": [
+1792186741217105300,
+4341,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\approval.py": [
+1793653183657162800,
+67398,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\approval_context.py": [
+1792992160915895900,
+18508,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\approval_detection.py": [
+1792186741223080300,
+92862,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\approval_floors.py": [
+1793236079928885000,
+9557,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\approval_gateway_wait.py": [
+1793236079930886800,
+14580,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\approval_human_wait.py": [
+1792186741226566000,
+8491,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\approval_prompt.py": [
+1793653183660741200,
+20325,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\approval_smart.py": [
+1792992160923772100,
+8785,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\approval_yolo.py": [
+1792992160926775500,
+5304,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\arg_coercion.py": [
+1792186741230565900,
+10105,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\async_delegation.py": [
+1793653183663950000,
+81819,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\async_delegation_recovery_hints.py": [
+1792186741234568200,
+3059,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\async_delegation_worker.py": [
+1792992160931247600,
+3546,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\audio_container.py": [
+1792735919791591700,
+2682,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\binary_extensions.py": [
+1792186741237039800,
+3952,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\blueprints.py": [
+1792186741238038900,
+9268,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\bot_failure_reasons.py": [
+1792992160948048700,
+7395,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\bot_live_delivery.py": [
+1792992160950087100,
+23733,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\bot_mode_dm.py": [
+1793236079940134700,
+50513,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\bot_mode_probe.py": [
+1793236079942132600,
+23585,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\bot_relay.py": [
+1793236079943133700,
+35577,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_cdp_tool.py": [
+1793653183678311100,
+27928,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_dialog_tool.py": [
+1792992160961489400,
+4221,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_harness_dirs.py": [
+1793653183681121400,
+9336,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_launcher.py": [
+1793653183683133000,
+55723,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_launcher_holders.py": [
+1792992160966685800,
+9306,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_lightpanda.py": [
+1793653183686896100,
+15620,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_session.py": [
+1792992160971694500,
+20668,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_session_cdp.py": [
+1792992160972696500,
+7684,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_session_cloud.py": [
+1792992160975880200,
+12894,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_session_lifecycle.py": [
+1792992160977260000,
+15912,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_session_real_profile.py": [
+1792992160979786500,
+8256,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_session_sandbox.py": [
+1792992160982004200,
+14179,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_supervisor.py": [
+1792992160985003300,
+28979,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_supervisor_capture.py": [
+1792186741268838200,
+8210,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_supervisor_dialogs.py": [
+1792186741269966300,
+15371,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_supervisor_frames.py": [
+1792186741271436900,
+8335,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_tool.py": [
+1792992160987496100,
+577,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_tool_install.py": [
+1792992160989753200,
+487,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_url_policy.py": [
+1793653183688911100,
+9859,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_use_cli.py": [
+1793653183692934000,
+55845,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_use_shot.py": [
+1793236079947200000,
+8427,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_vault_context.py": [
+1792992160996648400,
+3371,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\browser_vault_tool.py": [
+1793653183692934000,
+37664,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\budget_config.py": [
+1792186741288979900,
+5663,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\checkpoint_maintenance.py": [
+1792186741289986000,
+25172,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\checkpoint_manager.py": [
+1792186741292035900,
+69210,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\checkpoint_manager_profile_rename.py": [
+1792186741293046400,
+5602,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\checkpoint_pruning.py": [
+1792186741293704300,
+5949,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\clarify_batch.py": [
+1792992161003056400,
+1947,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\clarify_gateway.py": [
+1792992161006196300,
+14170,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\clarify_tool.py": [
+1793653183698389900,
+10999,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\close_preview_tool.py": [
+1792186741296711300,
+724,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\close_terminal_tool.py": [
+1792992161011205200,
+2033,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\code_execution_env.py": [
+1792992161013840700,
+16386,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\code_execution_rpc.py": [
+1792992161017627600,
+12209,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\code_execution_tool.py": [
+1792992161021062600,
+51087,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\code_kernel.py": [
+1793653183703448800,
+39953,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\code_kernel_remote.py": [
+1792186741303898000,
+20623,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\computer_use\\tool.py": [
+1792992161035306000,
+64612,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\computer_use_tool.py": [
+1792186741322172600,
+1104,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\connectors\\tool.py": [
+1792186741365085100,
+9362,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\credential_files.py": [
+1792992161072147900,
+20074,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\cronjob_job_args.py": [
+1792186741370595300,
+26715,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\cronjob_prompt_scan.py": [
+1792186741371596200,
+7861,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\cronjob_tools.py": [
+1793653183710572500,
+66825,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\daemon_pool.py": [
+1792186741375596100,
+2781,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\debug_helpers.py": [
+1792186741376597200,
+2187,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\delegate_tool.py": [
+1793653183714054300,
+54091,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\delegate_tool_child_run.py": [
+1792992161082197700,
+66862,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\delegate_tool_config.py": [
+1793653183714054300,
+38826,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\delegate_tool_dispatch.py": [
+1793653183720154800,
+29835,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\delegate_tool_progress.py": [
+1792735919896803900,
+24085,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\delegate_tool_registry.py": [
+1792186741385975700,
+15610,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\delegate_tool_results.py": [
+1792735919899262900,
+23430,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\delegate_tool_routes.py": [
+1792992161091831600,
+19581,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\delegate_tool_tasks.py": [
+1792186741390798200,
+8343,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\delegate_tool_toolsets.py": [
+1792186741390798200,
+5882,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\delegate_tool_tuning.py": [
+1792992161094196900,
+4135,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\delegation_live_log.py": [
+1792992161096680900,
+15231,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\delegation_output_schema.py": [
+1792186741394621800,
+5346,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\delegation_redaction.py": [
+1792735919907156300,
+9017,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\desktop_ui.py": [
+1792186741395860800,
+3712,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\discord_tool.py": [
+1792186741397167700,
+30877,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\drive_preview_tool.py": [
+1792992161099678100,
+7181,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\env_passthrough.py": [
+1792186741400126500,
+9589,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\env_probe.py": [
+1792992161102838100,
+11049,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\escape_drift_autocorrect.py": [
+1792186741434051300,
+7779,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\fal_common.py": [
+1792992161142648600,
+12050,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\feishu_doc_tool.py": [
+1792186741436053900,
+2621,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\feishu_drive_tool.py": [
+1792186741437992400,
+7709,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\feishu_lark.py": [
+1792186741439001300,
+3248,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\file_operations.py": [
+1793653183728765100,
+94189,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\file_operations_common.py": [
+1793653183733954600,
+12605,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\file_operations_lint.py": [
+1792992161148976700,
+20603,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\file_operations_native.py": [
+1792992161150241900,
+4406,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\file_operations_search.py": [
+1793653183736501000,
+75887,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\file_state.py": [
+1792186741449097900,
+10383,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\file_tools.py": [
+1792992161156597900,
+73867,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\file_tools_paths.py": [
+1792992161158745900,
+16721,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\file_tools_read_tracking.py": [
+1792186741455391300,
+19453,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\file_tools_write_guards.py": [
+1793653183740571200,
+33348,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\focus_pane_tool.py": [
+1792992161160752100,
+1632,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\fuzzy_match.py": [
+1792186741460624000,
+34529,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\hook_output_spill.py": [
+1792186741462087900,
+4894,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\human_input_hooks.py": [
+1793653183743212800,
+3106,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\image_generation_catalog.py": [
+1792186741465422200,
+19998,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\image_generation_managed.py": [
+1792992161163160100,
+4420,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\image_generation_tool.py": [
+1792992161165574700,
+51553,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\image_source.py": [
+1792186741471865800,
+14712,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\interpreter_shutdown.py": [
+1792186741472875100,
+1225,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\interrupt.py": [
+1792186741474873100,
+5371,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\kanban_tools.py": [
+1792186741475875300,
+67763,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\kanban_tools_schemas.py": [
+1792992161166577600,
+23807,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\kanban_toolset_context.py": [
+1792186741480597100,
+1013,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\lazy_deps.py": [
+1792186741481998100,
+1261,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\managed_gateway_auth.py": [
+1792186741484499800,
+2983,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\managed_gateway_identity.py": [
+1792186741485791000,
+5078,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\managed_tool_gateway.py": [
+1792186741488208200,
+8441,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_dashboard_oauth.py": [
+1792186741489618500,
+8988,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_liveness.py": [
+1792992161170155600,
+9100,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_oauth.py": [
+1792186741494880800,
+67845,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_oauth_device.py": [
+1792186741496880500,
+11983,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_oauth_manager.py": [
+1793236079964125300,
+27959,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_oauth_provider.py": [
+1792186741499771300,
+34983,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_schema_cache.py": [
+1792186741501129200,
+4501,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_agent.py": [
+1793653183790292000,
+21761,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_common.py": [
+1792186741507739800,
+6234,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_config.py": [
+1792992161177231100,
+36592,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_content.py": [
+1792186741511601000,
+17884,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_costs.py": [
+1792992161178230100,
+10870,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_discovery.py": [
+1792992161180230800,
+49650,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_errors.py": [
+1792186741515379100,
+28793,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_events.py": [
+1792992161182231100,
+24967,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_handlers.py": [
+1792992161184230700,
+50402,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_health.py": [
+1792735919980933100,
+16846,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_lifecycle.py": [
+1793653183797202500,
+22992,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_loop.py": [
+1792186741521871900,
+13300,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_node_abi.py": [
+1792186741523265600,
+4546,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_registration.py": [
+1792992161187133700,
+36946,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_sampling.py": [
+1792186741526177600,
+18901,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_schema.py": [
+1792992161189135200,
+15986,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_scope.py": [
+1792992161191134500,
+5393,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_server_run.py": [
+1792186741530709000,
+34743,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\mcp_tool_transport.py": [
+1793653183804038700,
+46886,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\memory_tool.py": [
+1792992161196320000,
+25954,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\memory_tool_store.py": [
+1792992161198329800,
+44405,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\microsoft_graph_auth.py": [
+1792186741536406600,
+7434,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\microsoft_graph_client.py": [
+1792186741537853500,
+9990,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\neutts_synth.py": [
+1792186741548932100,
+3225,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\open_preview_tool.py": [
+1792186741549932400,
+3269,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\openrouter_client.py": [
+1792186741549932400,
+654,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\osv_check.py": [
+1792186741551292500,
+10593,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\patch_parser.py": [
+1792186741553623100,
+23856,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\path_security.py": [
+1792186741554896800,
+1169,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\plugin_guard.py": [
+1793653183808065300,
+22470,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\plugin_guard_context.py": [
+1793653183813724900,
+49484,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\preview_tool.py": [
+1792186741558606000,
+3048,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\process_registry.py": [
+1793653183820902600,
+149718,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\process_registry_awaiting.py": [
+1793653183822109600,
+5996,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\process_registry_checkpoint.py": [
+1793653183828586200,
+8902,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\process_registry_env_log.py": [
+1792186741562291200,
+2094,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\process_registry_notifications.py": [
+1793236079968543900,
+25970,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\process_registry_output_log.py": [
+1792992161208508100,
+5849,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\process_registry_ownership.py": [
+1793653183833547200,
+5950,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\process_registry_results.py": [
+1792992161209621500,
+4650,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\process_registry_stdin.py": [
+1793236079969546700,
+2736,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\process_registry_termination.py": [
+1792186741566378200,
+8784,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\process_registry_wait_policy.py": [
+1792992161210995900,
+9832,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\process_registry_wsl.py": [
+1792735920000987000,
+1183,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\project_tools.py": [
+1793653183838450800,
+8196,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\pty_query_responder.py": [
+1792186741568387000,
+4709,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\react_to_message_tool.py": [
+1792992161213765700,
+5604,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\read_extract.py": [
+1792186741571239300,
+28668,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\read_preview_tool.py": [
+1792186741572633500,
+1176,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\read_terminal_tool.py": [
+1792186741573904500,
+3036,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\read_window_tool.py": [
+1792992161215059400,
+1735,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\schema_sanitizer.py": [
+1793236079971611300,
+22210,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\self_repo_guard.py": [
+1792186741581289200,
+26222,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\send_message_senders.py": [
+1792735920007934100,
+25436,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\send_message_targets.py": [
+1792992161220623000,
+6619,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\send_message_tool.py": [
+1792992161221629000,
+41386,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\session_search_tool.py": [
+1792992161224976600,
+44198,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\set_theme_tool.py": [
+1792186741589863200,
+4529,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\setup_beat_tool.py": [
+1792992161227180200,
+10864,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\shell_heredoc.py": [
+1792186741592840600,
+9713,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skill_ledger.py": [
+1792186741593841100,
+28847,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skill_linter.py": [
+1792992161229178500,
+11370,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skill_lock.py": [
+1793653183841705000,
+19958,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skill_manager_batch.py": [
+1792186741596341100,
+17516,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skill_manager_guards.py": [
+1793653183845736900,
+13987,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skill_manager_tool.py": [
+1792992161231636900,
+47942,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skill_provenance.py": [
+1792186741600686700,
+1885,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skill_usage.py": [
+1793653183848681300,
+38880,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skillevaluator_scan.py": [
+1792186741604081100,
+6845,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_ast_audit.py": [
+1792186741605078000,
+4132,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_guard.py": [
+1793653183852896400,
+66825,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_hub.py": [
+1793236079973900800,
+18818,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_hub_clawhub.py": [
+1793236079976015500,
+28576,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_hub_github.py": [
+1793653183859433000,
+33822,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_hub_install.py": [
+1792186741614195500,
+15990,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_hub_models.py": [
+1792186741615658600,
+15508,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_hub_official.py": [
+1792186741617020300,
+20074,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_hub_search.py": [
+1792186741619295500,
+12809,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_hub_skillssh.py": [
+1792186741620716900,
+18773,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_hub_sources.py": [
+1792186741622069400,
+20841,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_sync.py": [
+1792992161236729400,
+23296,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_sync_bundled_ops.py": [
+1792992161239061600,
+14462,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_sync_optional.py": [
+1792992161242061800,
+11373,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_tool.py": [
+1792992161244060800,
+42821,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_tool_dedup.py": [
+1792735920035543100,
+2812,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_tool_plugin.py": [
+1792992161247571400,
+8561,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\skills_tool_setup.py": [
+1792992161253016900,
+7350,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\slash_confirm.py": [
+1792186741633753200,
+3540,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\spill_safety.py": [
+1792992161258393900,
+3113,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\stt_lease.py": [
+1792186741636572400,
+6228,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\subagent_worktree.py": [
+1792992161264825200,
+13528,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\terminal_hints.py": [
+1792186741639335700,
+8396,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\terminal_scope.py": [
+1793653183863468700,
+12322,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\terminal_tool.py": [
+1793653183866002500,
+85939,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\terminal_tool_backends.py": [
+1792992161276944100,
+22029,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\terminal_tool_background.py": [
+1793653183872039300,
+15450,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\terminal_tool_config.py": [
+1793653183876005400,
+11949,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\terminal_tool_guards.py": [
+1793653183880026900,
+17534,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\terminal_tool_lifecycle.py": [
+1792992161288387000,
+14067,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\terminal_tool_macos_open.py": [
+1792186741651914200,
+8266,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\terminal_tool_result.py": [
+1792992161290763700,
+15152,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\terminal_tool_sudo.py": [
+1792186741654852100,
+23589,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\thread_context.py": [
+1792992161292879600,
+3573,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\threat_patterns.py": [
+1792186741657568700,
+10616,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tip_tool.py": [
+1792992161295296500,
+3195,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\todo_tool.py": [
+1792186741659982400,
+15371,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tool_backend_helpers.py": [
+1793236079978023200,
+14865,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tool_labels.py": [
+1792186741662693300,
+6165,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tool_output_limits.py": [
+1792186741664170100,
+2710,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tool_output_truncate.py": [
+1792186741665337700,
+1448,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tool_result_storage.py": [
+1792992161299983300,
+24423,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tool_search.py": [
+1792992161302280300,
+32336,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tool_search_catalog.py": [
+1792992161304606500,
+16078,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tool_search_validation.py": [
+1792992161306618900,
+13966,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tour_presets.py": [
+1792186741672200700,
+448,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tour_tool.py": [
+1792992161310372600,
+7816,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\transcription_audio.py": [
+1792186741675656700,
+14442,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\transcription_chunking.py": [
+1792186741677947900,
+8387,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\transcription_cloud.py": [
+1792186741680098200,
+26694,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\transcription_command.py": [
+1792186741681582400,
+15808,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\transcription_common.py": [
+1792186741683015600,
+6303,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\transcription_local.py": [
+1792186741685612800,
+17713,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\transcription_streaming.py": [
+1792186741686623100,
+23151,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\transcription_tools.py": [
+1792186741687623200,
+31959,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\transcription_whisper_cpp.py": [
+1792186741689901100,
+3262,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tts_command_provider.py": [
+1793653183885396000,
+17667,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tts_elevenlabs_voices.py": [
+1792992161311514900,
+7741,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tts_streaming.py": [
+1792186741693381000,
+25496,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tts_text_normalize.py": [
+1792186741694699000,
+15185,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tts_tool.py": [
+1792992161315037300,
+38962,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tts_tool_delivery.py": [
+1792186741699102300,
+19944,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tts_tool_lifecycle.py": [
+1792186741700271600,
+10433,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tts_tool_local.py": [
+1792186741701389900,
+9545,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tts_tool_openai.py": [
+1792992161319040500,
+8574,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tts_tool_plugins.py": [
+1792186741703785500,
+6661,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tts_tool_providers.py": [
+1792186741707163800,
+31017,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\tts_tool_speaker.py": [
+1792186741710164100,
+19336,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\url_safety.py": [
+1793236079981024900,
+32095,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\video_generation_tool.py": [
+1792992161324479700,
+16840,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\vision_tools.py": [
+1792992161329756100,
+59098,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\vision_tools_history_budget.py": [
+1792186741719626300,
+8064,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\vision_tools_image_prep.py": [
+1792186741721706500,
+16600,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\voice_client_config.py": [
+1792186741724234400,
+12665,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\voice_live.py": [
+1792186741725510000,
+9332,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\voice_mode.py": [
+1793236079984027200,
+71086,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\voice_mode_transcript.py": [
+1792186741729876100,
+5527,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\wake_word.py": [
+1793653183889461600,
+41791,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\wake_word_engines.py": [
+1792186741738603700,
+12383,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\web_result_cache.py": [
+1793236079986028700,
+14485,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\web_tools.py": [
+1792992161333794100,
+29865,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\web_tools_extract.py": [
+1793236079988030900,
+15826,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\web_tools_rescue.py": [
+1792186741757066000,
+7517,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\web_tools_truncate.py": [
+1793236079989452500,
+10178,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\website_policy.py": [
+1792992161343681000,
+8834,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\working_diff.py": [
+1792186741762838200,
+5310,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\write_approval.py": [
+1792186741763848500,
+18928,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\x_search_tool.py": [
+1792992161349681100,
+14956,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\xai_http.py": [
+1792186741766402700,
+10589,
+false
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\xai_video_tools.py": [
+1792186741770100100,
+4413,
+true
+],
+"C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent\\tools\\yuanbao_tools.py": [
+1792992161353853800,
+21329,
+true
+]
+}

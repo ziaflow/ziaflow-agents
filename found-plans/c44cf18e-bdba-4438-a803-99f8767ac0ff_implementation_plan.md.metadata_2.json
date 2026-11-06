@@ -1,0 +1,6 @@
+{
+  "artifactType":  "ARTIFACT_TYPE_IMPLEMENTATION_PLAN",
+  "summary":  "Implementation plan to enable blog post scheduling by filtering Sanity posts by their publication date in Astro.",
+  "updatedAt":  "2025-12-24T06:38:53.798012100Z",
+  "version":  "3"
+}

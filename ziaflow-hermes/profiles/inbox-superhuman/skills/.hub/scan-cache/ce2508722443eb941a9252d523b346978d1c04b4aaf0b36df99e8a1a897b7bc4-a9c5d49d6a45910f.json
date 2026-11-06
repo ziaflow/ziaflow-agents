@@ -1,0 +1,13 @@
+{
+  "bundle_hash": "sha256:ce2508722443eb941a9252d523b346978d1c04b4aaf0b36df99e8a1a897b7bc4",
+  "scanner_version": "skills-guard-v10",
+  "source": "skills-sh/superhuman/mcp-mail/superhuman-mail",
+  "source_url": "https://github.com/superhuman/mcp-mail/tree/d997b669ff6abe1869028aaabe35d81391e543d8/skills/superhuman-mail",
+  "verdict": "safe",
+  "trust_level": "community",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-11-05T18:11:18.507717+00:00",
+  "summary": "superhuman-mail: clean scan, no threats detected",
+  "fresh": true
+}
