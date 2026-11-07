@@ -405,3 +405,13 @@ skills/lead-pipeline-auditor/
 skills/overnight-task-runner/
 skills/seo-keyword-optimizer/
 skills/technical-seo-audit/
+
+# Hermes Runtime State, Databases & Caches
+ziaflow-hermes/**/cron/
+ziaflow-hermes/**/cache/
+ziaflow-hermes/**/*.db*
+ziaflow-hermes/**/*.lock
+ziaflow-hermes/**/provider_models_cache.json
+ziaflow-hermes/**/.skills_prompt_snapshot.json
+ziaflow-hermes/**/.usage.json
+

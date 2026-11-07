@@ -37,3 +37,21 @@
 - `inbox-superhuman`: Executive email triage, drafting, and company knowledge retrieval (Superhuman Mail, Superhuman Docs, Outlook).
 - `finance-billing`: Invoices, bookkeeping, revenue tracking, and payment requests (Square, QuickBooks).
 - `analytics-monitor`: Continuous website traffic, SEO positions, and conversion telemetry (Vercel, GA4, GSC, OpenSEO).
+
+## 5. Unified Shared Knowledge & Data Repository (`ziaflow-hermes/data/`)
+All agents must query and cite this central repository rather than guessing:
+- **SEO & Search Console Data:** `data/seo/gsc-daily-2026-08-04_2026-11-03.csv`, `data/seo/gsc-summary-2026-08-04_2026-11-03.json`, `data/seo/gsc-top-queries-2026-10-07_2026-11-03.json`, `data/seo/clarity-telemetry-audit.md`
+- **Marketing Intelligence:** `data/marketing/marketing-intelligence.md` (Striking distance targets, regional Phoenix/Arizona priorities, content roadmap)
+- **Sales Playbook:** `data/sales/sales-pipeline-playbook.md` (Close CRM stages, deal sizing, lead progression rules)
+- **Measurement & Governance:** `data/analytics/measurement-model.md` (GTM container `GTM-5Q2JZPVG`, QA mode filtering, conversion triggers)
+
+## 6. Context Management & Session Handoff Protocol
+- **Permanent Rule:** Whenever concluding long sessions, preparing for `/new`, or when context grows heavy, always compact state and discoveries into `SESSION_HANDOFF.md` at the project root (`c:\Users\jerem\Agents\SESSION_HANDOFF.md`).
+- **Standard 4-Part Structure (`session-handoff` skill):**
+  1. **Accomplished & Discovered:** Programmatic verification of all work done, data found, and issues resolved.
+  2. **Current Architecture & Configuration:** Active topology, configuration settings, and data sources.
+  3. **Immediate Next Steps:** Ordered, concrete priorities with file pointers.
+  4. **Quick-Resume Prompt:** Copy-pasteable prompt to kick off the next session seamlessly.
+- **Session Startup Rule:** On new sessions or context resets, immediately read `SESSION_HANDOFF.md` to resume continuous execution.
+
+
