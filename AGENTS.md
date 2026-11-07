@@ -25,8 +25,8 @@ To prevent repository desynchronization, broken worktrees, and split-brain task 
    Repositories (such as `astro-wind-zf-test` and `ziaflow-hermes`) must remain in their original directories under native Git tracking. Do not copy repos into monolithic bundles.
 2. **Project via NTFS Directory Junctions (`mklink /J`):**  
    Shared skills and profiles are projected directly into Hermes runtimes via transparent NTFS directory junctions:
-   - `C:\Users\jerem\AppData\Local\hermes\skills\ziaflow` ⇄ `c:\Users\jerem\Agents\ziaflow-hermes\skills`
-   - `C:\Users\jerem\AppData\Local\hermes\profiles\<name>` ⇄ `c:\Users\jerem\Agents\ziaflow-hermes\profiles\<name>`
+   - `C:\Users\jerem\AppData\Local\hermes\skills\ziaflow` ⇄ `C:\Users\jerem\ziaflow-agents\ziaflow-hermes\skills`
+   - `C:\Users\jerem\AppData\Local\hermes\profiles\<name>` ⇄ `C:\Users\jerem\ziaflow-agents\ziaflow-hermes\profiles\<name>`
 3. **Single Source of Truth:**  
    - **Backlog & Task State:**  
      - **Linear (Primary Engineering Backlog):** Git-linked sprint cycles, PR references, bug fixes, and Vercel deploy tasks.  
