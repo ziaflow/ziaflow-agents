@@ -1,0 +1,9 @@
+# Cross-source lead reconciliation
+
+- Verify the displayed account/property identity before using analytics numbers; a valid saved GA4 URL can open a different business's property.
+- Inspect reporting-view SQL definitions against the current receipt ledger. A view based on legacy contact submissions can label newer receipt-backed leads as unverified and omit explicit is_test flags.
+- Reconcile lead_submissions.id to leads.submission_id directly. Report non-test flags as metadata, not customer qualification or consent.
+- Compare provider events with daily backfills as separate evidence sets; a partial reporting webhook stream cannot be treated as an exact reconciliation of aggregate sends.
+- Do not test a POST-only webhook with GET and infer it is missing from a 404. Read route code and use appropriately authorized method-specific checks.
+- Keep GSC property totals separate from page/query totals; aggregation grains, anonymized queries, reporting periods and provider definitions can differ.
+- Label provider login blocks and team-scoped API permission failures explicitly; never replace them with historical records described as fresh reads.

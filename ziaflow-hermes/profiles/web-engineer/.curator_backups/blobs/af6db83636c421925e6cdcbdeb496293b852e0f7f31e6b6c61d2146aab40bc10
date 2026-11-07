@@ -1,0 +1,9 @@
+# Conversion-audit evidence rules
+
+- Separate observations from hypotheses: copy, links, redirects and form fields can be observed without establishing abandonment or conversion lift.
+- Compare booking promises across the homepage, contact page and destination calendar; record displayed duration and actual event destination separately.
+- Treat extracted success messages and digit-wheel strings as source artifacts until rendered visibility or source state logic confirms a defect.
+- Verify case-study links reach relevant evidence rather than a service-page redirect; never label an anonymized or unsupported claim fabricated without evidence.
+- Keep accepted, deduplicated non-test inquiries separate from CTA clicks, calendar visits and submissions that only returned HTTP 200.
+- During a read-only audit, do not submit production forms, book appointments or trigger customer messages. Use preview and message-suppressed verification for subsequent acceptance.
+- Report missing screenshot, viewport, accessibility, performance and analytics coverage explicitly rather than assigning unsupported visual scores or lift estimates.

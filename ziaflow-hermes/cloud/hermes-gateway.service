@@ -1,0 +1,17 @@
+[Unit]
+Description=Hermes Agent 24/7 Cloud Gateway (Telegram)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root
+EnvironmentFile=/root/.hermes/.env
+ExecStart=/usr/local/bin/hermes gateway
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/hermes-gateway.log
+StandardError=append:/var/log/hermes-gateway-error.log
+
+[Install]
+WantedBy=multi-user.target

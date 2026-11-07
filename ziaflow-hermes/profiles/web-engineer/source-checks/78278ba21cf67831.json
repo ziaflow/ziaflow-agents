@@ -1,0 +1,32 @@
+{
+  "identity": {
+    "root": "C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent",
+    "home": "C:\\Users\\jerem\\Agents\\ziaflow-hermes\\profiles\\web-engineer",
+    "head": "f0d94882e89ab8d4098b5bb2f166adfb9ee0a0ab",
+    "origin": "https://github.com/NousResearch/hermes-agent.git",
+    "branch": "main",
+    "channel": "stable",
+    "embedded": null,
+    "branchOverride": false,
+    "channelProtocol": 3,
+    "forwardOnly": true
+  },
+  "ts": 1793908489.3684893,
+  "status": {
+    "supported": true,
+    "hermesRoot": "C:\\Users\\jerem\\AppData\\Local\\hermes\\hermes-agent",
+    "behind": -1,
+    "commits": [],
+    "currentSha": "f0d94882e89ab8d4098b5bb2f166adfb9ee0a0ab",
+    "currentBranch": "HEAD",
+    "dirty": false,
+    "channel": "stable",
+    "fetchedAt": 1793908489368,
+    "targetSha": "b200f5bc60e31588ba2cb60e288029c4a54ba5fa",
+    "updateAvailable": true,
+    "sourceVersion": "0.22.7",
+    "buildId": null,
+    "aheadOfRelease": false,
+    "rollback": false
+  }
+}

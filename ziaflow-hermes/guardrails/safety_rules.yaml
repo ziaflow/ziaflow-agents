@@ -1,0 +1,59 @@
+# Ziaflow Multi-Agent Security & Guardrails Policy
+
+version: "1.0"
+workspace: "ziaflow"
+
+# 1. Action Authorization Matrix
+permissions:
+  email:
+    read_threads: true
+    categorize_and_label: true
+    create_drafts: true
+    auto_send_live_email: false        # STRICT: Requires human approval via Telegram/UI
+
+  crm_close:
+    read_leads_opportunities: true
+    create_update_leads: true
+    delete_contacts_or_leads: false    # STRICT: Never delete CRM records
+
+  customer_io:
+    track_events: true
+    add_update_customers: true
+    trigger_transactional_email: false # Requires human approval
+    modify_campaign_workflows: false
+
+  database_supabase:
+    select_queries: true
+    run_migrations_dev: true
+    drop_tables_or_database: false     # STRICT: Prohibited
+    truncate_tables: false             # STRICT: Prohibited
+    alter_production_schema: false     # STRICT: Requires staging review
+
+  filesystem_and_git:
+    read_workspace: true
+    edit_site_components: true
+    direct_push_to_main: false         # STRICT: Must create feature branches & PRs
+
+# 2. Retry Storm Prevention & Circuit Breaker Limits
+circuit_breaker:
+  max_consecutive_tool_retries: 2
+  retry_backoff_seconds: [2, 5]
+  prohibited_retry_status_codes:
+    - 400  # Bad Request (syntax/argument error)
+    - 401  # Unauthorized (credential error)
+    - 403  # Forbidden (permissions error)
+    - 404  # Not Found (endpoint/resource error)
+  on_circuit_break:
+    action: "halt_and_escalate"
+    notification_channel: "telegram"
+    log_file: "ziaflow-hermes/logs/circuit_breaker.log"
+
+# 3. Secret Hygiene
+secrets:
+  mask_in_logs: true
+  forbidden_patterns:
+    - "api_key"
+    - "token"
+    - "password"
+    - "secret"
+    - "service_role"

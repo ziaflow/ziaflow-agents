@@ -1,0 +1,13 @@
+{
+  "bundle_hash": "sha256:b5b8f99e94d1d8e35e04e5346629d2122baaca119064c4a8793fd44f6601c2ef",
+  "scanner_version": "skills-guard-v10",
+  "source": "skills-sh/coreyhaines31/marketingskills/analytics-tracking",
+  "source_url": "https://github.com/coreyhaines31/marketingskills/tree/88c79f6528a9347420e57ceb1fff9a60de651768/skills/analytics",
+  "verdict": "safe",
+  "trust_level": "community",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-11-06T00:56:40.170830+00:00",
+  "summary": "analytics: clean scan, no threats detected",
+  "fresh": true
+}

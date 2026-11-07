@@ -1,0 +1,10 @@
+# Clarity snapshot review
+
+- Inspect table schemas and collector code before aggregating. A date assigned from capture time is not a calendar-day reporting period.
+- Treat Clarity numOfDays=1 exports as previous-24-hour snapshots; overlapping captures cannot be summed as independent daily cohorts.
+- Do not sum URL-grouped sessions or distinct users into site-wide unique totals: one session can visit multiple URL groups.
+- Inspect raw run payloads as well as normalized daily rows. Upserting only returned URL rows leaves earlier URL rows for the same capture date, so the daily table can mix snapshot times.
+- Preserve Clarity bot counts separately from totalSessionCount; do not subtract bots or calculate bot share without confirming the provider's denominator semantics.
+- Distinguish successful collection from complete behavioral evidence. Small samples and zero rage/dead clicks do not establish good usability, conversion, or qualified traffic.
+- Keep capture time, source window, timezone, dimension filters and run identity in reports. Separate internal/QA traffic only with evidence, not geography or crawl-like patterns alone.
+- Send independent SELECT statements as separate Supabase read-only tool calls: a multi-statement request may return only its final result.

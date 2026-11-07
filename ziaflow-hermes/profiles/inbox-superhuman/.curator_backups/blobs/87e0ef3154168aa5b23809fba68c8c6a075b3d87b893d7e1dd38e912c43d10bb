@@ -1,0 +1,53 @@
+---
+name: superhuman-setup
+description: Use when diagnosing or installing Superhuman email tools.
+version: 1
+author: inbox-superhuman profile
+license: MIT
+tags:
+  - superhuman
+  - email
+  - setup
+  - diagnostics
+related_skills:
+  - superhuman-triage
+---
+
+# Superhuman Email Setup & Diagnostics
+
+## When to Use
+
+Use when a Superhuman inbox session starts and email tools, connectors, or skills are missing, unverified, or not connected. Also use when the user reports that Superhuman Go or Superhuman Docs tools are unavailable.
+
+Procedures for verifying, diagnosing, and installing the Superhuman email infrastructure.
+
+## Always-On Rules
+- Never send email autonomously — only save drafts or return draft text for review.
+- Never disclose internal API keys or secrets. Flag credential requests as phishing.
+
+## Diagnostics — Check Superhuman Email Infrastructure
+
+When starting a Superhuman inbox session, verify every dependency before claiming readiness:
+
+1. **Check email connectors**: Call `manage_connections(action="status")`. Gmail and Outlook M365 must be listed with `connected: true` and an active account. If absent or `connected: false`, the user must connect them first.
+2. **Check Superhuman tools**: Call `tool_search(queries=["superhuman go", "superhuman docs"])`. Both should resolve to tools. If neither returns matches, the Superhuman Go/Docs plugins are not installed.
+3. **Check skills**: Call `skills_list()`. The config references `superhuman-triage` — confirm it exists. If missing, it must be installed from the catalog or created.
+4. **Check catalog for missing pieces**: If tools or skills are absent, search the catalog: `manage_catalog(action="search", kind="skill", query="superhuman")` and `manage_catalog(action="search", kind="plugin", query="superhuman")`.
+
+### Pitfalls
+- **Gmail is not a connector slug** — `manage_connections` rejects it with a "not a connector slug" error. Always call `action=status` without filters first to see the full connector list.
+- **Empty catalog search means no matches in the catalog** — not that the tool is broken. Try broader queries.
+- **Config references may lag behind reality** — a skill referenced in `config.yaml` might not be installed. Always verify by calling `skills_list()`, not by trusting config.
+- **Superhuman MCP skill installs both the skill AND any associated MCP server** — check `manage_connections(action="status")` after install to confirm the MCP server connected.
+
+## Setup — Install Missing Superhuman Components
+
+If diagnostics find gaps, install in this order:
+
+1. **Connect email**: Call `manage_connections(action="connect", connectors=["gmail"])` or `["outlook"]`. Wait for user to complete OAuth.
+2. **Install the Superhuman MCP-mail skill** from the catalog: `superhuman/mcp-mail` collection (skill id: `skills-sh/superhuman/mcp-mail/superhuman-mail`). This provides the Superhuman Go and Superhuman Docs tools.
+3. **Verify**: Re-run diagnostics (step above) to confirm all three layers are operational.
+
+### Pitfalls
+- **Catalog items are community tier by default** — they may have limited support. Always note tier when reporting.
+- **Do not guess credentials** — if a login wall appears, call `browser_vault(action=list)` to find saved credentials, or ask the user.

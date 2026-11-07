@@ -1,0 +1,14 @@
+{
+  "reporting_period": "August 4, 2026 to November 3, 2026",
+  "days_count": 92,
+  "total_clicks": 16,
+  "total_impressions": 1320,
+  "overall_ctr": "1.21%",
+  "weighted_average_position": 14.14,
+  "key_anomalies_and_insights": [
+    "October 23 spike: 77 impressions, average position 2.7, 0 clicks.",
+    "October 29 spike: 75 impressions, average position 3.7, 0 clicks.",
+    "Zero-click monitoring signal: 19 consecutive zero-click days from October 16 through November 3.",
+    "Latest 28 days (Oct 7 - Nov 3) impressions surged by +113% (571 vs 268) while clicks fell from 7 to 3."
+  ]
+}
