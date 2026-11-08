@@ -415,3 +415,5 @@ ziaflow-hermes/**/provider_models_cache.json
 ziaflow-hermes/**/.skills_prompt_snapshot.json
 ziaflow-hermes/**/.usage.json
 
+.agents/skills/
+ziaflow-hermes/**/mcp-tokens/

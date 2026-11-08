@@ -16,6 +16,26 @@ import urllib.request
 import urllib.error
 from typing import Dict, Any, Optional
 
+# Optional Sentry Monitoring Integration
+try:
+    import sentry_sdk
+    ca_cert = r"C:\Users\jerem\AppData\Roaming\gcloud\roots.pem"
+    if os.path.exists(ca_cert):
+        os.environ["SSL_CERT_FILE"] = ca_cert
+    sentry_dsn = os.environ.get(
+        "SENTRY_DSN_HERMES",
+        "https://984194c0fce981f464acc1ee902ba3d5@o4512386585591808.ingest.us.sentry.io/4512387753181184"
+    )
+    sentry_sdk.init(
+        dsn=sentry_dsn,
+        traces_sample_rate=1.0,
+        ca_certs=ca_cert if os.path.exists(ca_cert) else None,
+        environment=os.environ.get("HERMES_ENV", "production"),
+        release="ziaflow-hermes@1.0.0",
+    )
+except ImportError:
+    sentry_sdk = None
+
 # Constants
 DEFAULT_TIMEOUT_SECONDS = 90
 DEFAULT_MAX_TURNS = 3
@@ -87,6 +107,23 @@ def record_handoff_state(
     record["id"] = str(uuid.uuid4())
     with open(fallback_file, "a", encoding="utf-8") as f:
         f.write(json.dumps(record) + "\n")
+
+    # Capture failure to Sentry if active
+    if error_message and sentry_sdk:
+        try:
+            with sentry_sdk.push_scope() as scope:
+                scope.set_tag("task_id", task_id)
+                scope.set_tag("source_agent", source)
+                scope.set_tag("target_agent", target)
+                scope.set_tag("handoff_type", handoff_type)
+                scope.set_extra("payload", payload)
+                sentry_sdk.capture_message(
+                    f"Agent Handoff Failed [{source} -> {target}]: {error_message}",
+                    level="error"
+                )
+        except Exception:
+            pass
+
     return record["id"]
 
 def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SECONDS) -> Dict[str, Any]:

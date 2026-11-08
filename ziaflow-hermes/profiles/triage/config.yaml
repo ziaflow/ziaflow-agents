@@ -6,10 +6,10 @@ model:
     local-coder: ollama/qwen3-coder:latest
     local-fast: ollama/qwen3.5:4b
     local-heavy: ollama/gemma4:26b
-    gemini-flash: gemini/gemini-2.5-flash
+    gemini-flash: gemini/gemini-3.8-flash
 fallback:
 - provider: gemini
-  model: gemini-2.5-flash
+  model: gemini-3.8-flash
 - provider: openai
   model: gpt-4o-mini
 display:

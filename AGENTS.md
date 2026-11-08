@@ -10,8 +10,9 @@ Agents operating within this workspace must respect runtime boundaries and desig
 
 | Runtime / Engine | Location | Primary Responsibilities | Model Selection |
 | :--- | :--- | :--- | :--- |
-| **Hermes Gateway & Dispatcher** | `AppData\Local\hermes` | 24/7 background daemon, cron briefings, scheduled triage, mobile chat gateway (Telegram/Slack). | `coordinator` (`gpt-6.1-sol`), `triage` (`qwen3.5:4b`), `analytics-monitor` (`gemini-2.5-flash`), `inbox-superhuman` (`gemini-2.5-flash`), `sales-leads` (`gemini-2.5-flash`), `web-engineer` (`gpt-6.1-sol`). |
-| **Antigravity Engine** | `c:\Users\jerem\Agents` | Deep codebase reasoning, multi-agent teamwork subagents, terminal sandboxing, MCP integrations, architectural changes. | Gemini 2.5 / 3.8 Pro, Claude 3.7 Sonnet, Codex. |
+| **Cloud Hermes Gateway (Production)** | GCP `hermes-gateway` (`34.70.205.142`, `/root/.hermes`) | 24/7 background daemon, cron briefings, scheduled triage, mobile chat gateway (Telegram/Slack). Multiplexes 6 live profiles. | `coordinator` (`gpt-6.1-sol`), `triage` (`qwen3.5:4b`), `analytics-monitor` (`gemini-3.8-flash`), `inbox-superhuman` (`gemini-3.8-flash`), `sales-leads` (`gemini-3.8-flash`), `web-engineer` (`gpt-6.1-sol`). |
+| **Hermes Gateway (Local Daemon)** | `AppData\Local\hermes` | Local testing, profile staging, and rapid desktop triage. | Mirror of `ziaflow-agents\ziaflow-hermes\profiles\`. |
+| **Antigravity Engine** | `c:\Users\jerem\Agents` | Deep codebase reasoning, multi-agent teamwork subagents, terminal sandboxing, MCP integrations, architectural changes. | Gemini 3.8 Pro, Claude 3.7 Sonnet, Codex. |
 | **Orca Runtime** | `~/.hermes` | Desktop automation, GUI workflows, isolated sandbox interactions. **Must remain decoupled** from global Hermes. | Local/Cloud as selected in Orca UI. |
 | **Ollama Local Engine** | `127.0.0.1:11434` | Zero-cost local heartbeats, rapid triage, fallback inference. | `qwen3.5:4b`, `qwen3-coder:latest`, `gemma4:26b`. |
 
@@ -23,14 +24,20 @@ To prevent repository desynchronization, broken worktrees, and split-brain task 
 
 1. **Keep Code in Native Git Repositories:**  
    Repositories (such as `astro-wind-zf-test` and `ziaflow-hermes`) must remain in their original directories under native Git tracking. Do not copy repos into monolithic bundles.
+   - **Canonical Upstream Repository:** `C:\Users\jerem\ziaflow-agents` is the single authoritative source of truth for all Ziaflow agent profiles, skills, knowledge data, and playbooks.
+   - **Secondary Engineering Workspace:** `C:\Users\jerem\Agents` serves as an active engineering integration, tool-testing, and subagent reference workspace.
 2. **Project via NTFS Directory Junctions (`mklink /J`):**  
-   Shared skills and profiles are projected directly into Hermes runtimes via transparent NTFS directory junctions:
-   - `C:\Users\jerem\AppData\Local\hermes\skills\ziaflow` ⇄ `c:\Users\jerem\Agents\ziaflow-hermes\skills`
-   - `C:\Users\jerem\AppData\Local\hermes\profiles\<name>` ⇄ `c:\Users\jerem\Agents\ziaflow-hermes\profiles\<name>`
+   Shared skills and profiles are projected directly into runtimes via transparent NTFS directory junctions:
+   - `C:\Users\jerem\AppData\Local\hermes\skills\ziaflow` ⇄ `C:\Users\jerem\ziaflow-agents\ziaflow-hermes\skills`
+   - `C:\Users\jerem\AppData\Local\hermes\profiles\<name>` ⇄ `C:\Users\jerem\ziaflow-agents\ziaflow-hermes\profiles\<name>`
+   - `C:\Users\jerem\Agents\.agents\skills` ⇄ `C:\Users\jerem\ziaflow-agents\ziaflow-hermes\skills`
 3. **Single Source of Truth:**  
-   - **Backlog & Task State:** Linear / ClickUp
+   - **Backlog & Task State:**  
+     - **Linear (Primary Engineering Backlog):** Git-linked sprint cycles, PR references, bug fixes, and Vercel deploy tasks.  
+     - **ClickUp (Business Ops & Roadmap):** Client deliverables, launch milestones, strategy, and executive roadmaps. (Sync is strictly unidirectional: Linear $\rightarrow$ ClickUp).
    - **Code & Version Control:** GitHub
-   - **Agent Personas & Playbooks:** `ziaflow-hermes/` and project-root `AGENTS.md`
+   - **Agent Personas & Playbooks:** `ziaflow-agents/ziaflow-hermes/` and project-root `AGENTS.md`
+   - **Shared Knowledge & Intelligence:** `ziaflow-agents/ziaflow-hermes/data/` (SEO, marketing, sales, and analytics benchmarks)
 
 ---
 

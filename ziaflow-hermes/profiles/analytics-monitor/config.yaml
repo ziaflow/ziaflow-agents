@@ -1,11 +1,11 @@
 model:
   provider: gemini
-  default: gemini-2.5-flash
+  default: gemini-3.8-flash
   aliases:
     local-coder: ollama/qwen3-coder:latest
     local-fast: ollama/qwen3.5:4b
     local-heavy: ollama/gemma4:26b
-    gemini-flash: gemini/gemini-2.5-flash
+    gemini-flash: gemini/gemini-3.8-flash
     claude-haiku: openrouter/anthropic/claude-3-haiku
     perplexity: openrouter/perplexity/sonar
 fallback:

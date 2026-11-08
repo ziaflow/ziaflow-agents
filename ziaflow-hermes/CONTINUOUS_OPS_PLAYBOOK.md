@@ -71,6 +71,18 @@ When running on your free GCP VM (or local gateway), you receive instant notific
 * 🔴 *Form submission error or 404 spike detected.*
 * 📈 *Weekly SEO & traffic progress summary.*
 
+### Strategy 4: Sentry Error Observability Integration
+With Sentry instrumented in `c:\Users\jerem\astro-wind-zf-test` (`sentry.server.config.js` and `sentry-test.astro`), configure `analytics-monitor` to periodically query the Sentry Issues API:
+1. Detect unhandled 500 runtime exceptions, API routing failures, or client hydration crashes post-deployment.
+2. Filter out noisy bot crawl attempts and prioritize customer-facing production errors.
+3. Automatically escalate actionable stack traces to `web-engineer` for rapid patching.
+
+### Strategy 5: Read-Only Scoping & RLS Governance (Supabase)
+To strictly adhere to Section 4.1 of `AGENTS.md`:
+* The credentials and tokens provided to background monitoring profiles (`analytics-monitor`) are restricted to **read-only RLS roles** (`anon` or a scoped `monitoring_readonly` role).
+* Service-role keys with write/mutation access are reserved exclusively for authenticated backend endpoints (`/api/contact.ts`) and verified CLI migration scripts.
+
+
 ---
 
 ## 4. Daily Execution Cheat-Sheet
