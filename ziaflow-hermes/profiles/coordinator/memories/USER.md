@@ -1,0 +1,3 @@
+Jeremy Sanchez provided his ZiaFlow Calendly page: https://calendly.com/jeremy-sanchez-ziaflow . Its consultation event is https://calendly.com/jeremy-sanchez-ziaflow/30min (displayed as 15 Minute Meeting). This does not itself authorize replacing existing website booking links.
+§
+User wants zero-downtime fallback models when primary API rate-limited. Coordinator manages multi-agent team (hermes, copywriter, seo-bot, web-engineer, analytics-monitor). Coach prefers local/zero-cost fallbacks first (Tiers 1-2), then subscription/Gemini API key for production work. Does not want context bloat; uses lean skills per task to reduce token usage.

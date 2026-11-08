@@ -424,3 +424,8 @@ ziaflow-hermes/**/plugin-update-checks/
 ziaflow-hermes/**/sessions/
 ziaflow-hermes/**/auth.json
 ziaflow-hermes/**/logs/
+\
+
+ziaflow-hermes/**/context_length_cache.yaml
+ziaflow-hermes/**/processes.json
+ziaflow-hermes/profiles/*/skills/

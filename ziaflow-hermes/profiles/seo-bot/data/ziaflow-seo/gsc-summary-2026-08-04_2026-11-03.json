@@ -1,0 +1,35 @@
+{
+  "source": "User-pasted Search Console daily table; not API verified. Filters unspecified. CTR recalculated; position approximated from rounded daily values.",
+  "metrics": {
+    "all": {
+      "days": 92,
+      "clicks": 16,
+      "impressions": 1320,
+      "ctr_percent": 1.2121212121212122,
+      "approx_position": 14.143257575757575
+    },
+    "latest28": {
+      "days": 28,
+      "clicks": 3,
+      "impressions": 571,
+      "ctr_percent": 0.5253940455341506,
+      "approx_position": 11.226619964973729
+    },
+    "previous28": {
+      "days": 28,
+      "clicks": 7,
+      "impressions": 268,
+      "ctr_percent": 2.611940298507463,
+      "approx_position": 11.455970149253732
+    },
+    "earliest28": {
+      "days": 28,
+      "clicks": 6,
+      "impressions": 380,
+      "ctr_percent": 1.5789473684210527,
+      "approx_position": 19.56605263157895
+    },
+    "impression_change_percent": 113.05970149253733,
+    "zero_click_streak_days": 19
+  }
+}

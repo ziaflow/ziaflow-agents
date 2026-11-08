@@ -1,0 +1,12 @@
+description: Copywriting Bot — You help with copy for emails, texts, website, 
+  seo
+description_auto: false
+ui_meta:
+  hermes-bots:
+    shape: blobatar
+    color: hsl(270 68% 58%)
+    imageKind: shape
+    title: Copywriting Bot
+    created: 1793931426135
+_ui_meta_revisions:
+  hermes-bots: 1

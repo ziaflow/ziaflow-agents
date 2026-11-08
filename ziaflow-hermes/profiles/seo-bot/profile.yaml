@@ -1,0 +1,10 @@
+description: SEO Bot Zia — This bot helps with SEO for ziaflow.com
+description_auto: false
+ui_meta:
+  hermes-bots:
+    shape: blobatar
+    imageKind: shape
+    title: SEO Bot Zia
+    created: 1793931489831
+_ui_meta_revisions:
+  hermes-bots: 1

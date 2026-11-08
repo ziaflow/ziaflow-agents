@@ -1,0 +1,1 @@
+Tailscale on the user's Windows machine is installed at C:\Program Files\Tailscale\tailscale.exe but was not on the shell PATH. Use that executable rather than assuming Tailscale is absent or reinstalling it.
