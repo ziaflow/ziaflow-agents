@@ -8,7 +8,7 @@ model:
     perplexity: openrouter/perplexity/sonar
 fallback:
   - provider: gemini
-    model: gemini-2.5-pro
+    model: gemini-3.8-flash
 display:
   interface: cli
   reasoning: true
@@ -18,7 +18,8 @@ skills:
   auto_load:
     - ziaflow-web-dev
     - circuit-breaker
-    - ponytail
+    - schema
+    - cro
   disabled:
     - Agents Mail
     - agent-seo-engine
@@ -101,9 +102,9 @@ skills:
     - youtube-content
     - ziaflow-resources
 terminal:
-  working_dir: C:\Users\jerem\astro-wind-zf-test
+  working_dir: C:\Users\jerem\ziaflow-agents
   timeout: 300s
-  cwd: C:/Users/jerem/astro-wind-zf-test
+  cwd: C:/Users/jerem/ziaflow-agents
 safety:
   max_turns: 12
   prohibit_drop_or_truncate_tables: true

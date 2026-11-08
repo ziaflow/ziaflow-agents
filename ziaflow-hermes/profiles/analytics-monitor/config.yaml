@@ -19,6 +19,7 @@ skills:
   - C:/Users/jerem/AppData/Local/hermes/skills
   auto_load:
   - analytics-growth-monitor
+  - technical-seo-audit
   - circuit-breaker
   disabled:
   - Agents Mail

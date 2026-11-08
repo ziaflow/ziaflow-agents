@@ -20,6 +20,10 @@ skills:
   auto_load:
   - close-crm-sync
   - customer-io-journeys
+  - lead-pipeline-auditor
+  - prospecting
+  - cold-email
+  - revops
   - circuit-breaker
   disabled:
   - Agents Mail
