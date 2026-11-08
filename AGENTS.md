@@ -10,7 +10,7 @@ Agents operating within this workspace must respect runtime boundaries and desig
 
 | Runtime / Engine | Location | Primary Responsibilities | Model Selection |
 | :--- | :--- | :--- | :--- |
-| **Hermes Gateway & Dispatcher** | `AppData\Local\hermes` | 24/7 background daemon, cron briefings, scheduled triage, mobile chat gateway (Telegram/Slack). | `coordinator` (`gpt-6.1-sol`), `triage` (`qwen3.5:4b`), `analytics-monitor` (`gemini-2.5-flash`), `inbox-superhuman` (`gemini-2.5-flash`), `sales-leads` (`gemini-2.5-flash`), `web-engineer` (`gpt-6.1-sol`). |
+| **Hermes Gateway & Dispatcher** | `AppData\Local\hermes` | 24/7 background daemon, cron briefings, scheduled triage, mobile chat gateway (Telegram/Slack). | `coordinator` (`gpt-6.1-sol`), `triage` (`qwen3.5:4b`), `analytics-monitor` (`gemini-3.8-flash`), `inbox-superhuman` (`gemini-3.8-flash`), `sales-leads` (`gemini-3.8-flash`), `web-engineer` (`gpt-6.1-sol`). |
 | **Antigravity Engine** | `c:\Users\jerem\Agents` | Deep codebase reasoning, multi-agent teamwork subagents, terminal sandboxing, MCP integrations, architectural changes. | Gemini 2.5 / 3.8 Pro, Claude 3.7 Sonnet, Codex. |
 | **Orca Runtime** | `~/.hermes` | Desktop automation, GUI workflows, isolated sandbox interactions. **Must remain decoupled** from global Hermes. | Local/Cloud as selected in Orca UI. |
 | **Ollama Local Engine** | `127.0.0.1:11434` | Zero-cost local heartbeats, rapid triage, fallback inference. | `qwen3.5:4b`, `qwen3-coder:latest`, `gemma4:26b`. |

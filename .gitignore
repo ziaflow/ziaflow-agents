@@ -415,3 +415,10 @@ ziaflow-hermes/**/provider_models_cache.json
 ziaflow-hermes/**/.skills_prompt_snapshot.json
 ziaflow-hermes/**/.usage.json
 
+
+# Additional runtime & lock ignore
+*.bak
+ziaflow-hermes/**/plugin-update-checks/
+ziaflow-hermes/**/sessions/
+ziaflow-hermes/**/auth.json
+ziaflow-hermes/**/logs/
