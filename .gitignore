@@ -407,6 +407,8 @@ skills/seo-keyword-optimizer/
 skills/technical-seo-audit/
 
 # Hermes Runtime State, Databases & Caches
+.env
+.env.local
 ziaflow-hermes/**/cron/
 ziaflow-hermes/**/cache/
 ziaflow-hermes/**/*.db*
