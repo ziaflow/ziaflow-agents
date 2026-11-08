@@ -22,6 +22,7 @@ try:
     ca_cert = r"C:\Users\jerem\AppData\Roaming\gcloud\roots.pem"
     if os.path.exists(ca_cert):
         os.environ["SSL_CERT_FILE"] = ca_cert
+        os.environ["REQUESTS_CA_BUNDLE"] = ca_cert
     sentry_dsn = os.environ.get(
         "SENTRY_DSN_HERMES",
         "https://984194c0fce981f464acc1ee902ba3d5@o4512386585591808.ingest.us.sentry.io/4512387753181184"
@@ -35,6 +36,24 @@ try:
     )
 except ImportError:
     sentry_sdk = None
+
+# Optional LangSmith Agent Fleet Tracing Integration
+try:
+    from langsmith import traceable
+    # Ensure conflict with LANGSMITH_PROJECT is eliminated
+    os.environ.pop("LANGSMITH_PROJECT", None)
+    os.environ.setdefault("LANGSMITH_TRACING", "true")
+    os.environ.setdefault("LANGSMITH_AGENT_ID", "ziaflow-fleet")
+    os.environ.setdefault("LANGSMITH_AGENT_ENVIRONMENT", "production" if os.name != "nt" else "development")
+    ca_cert = r"C:\Users\jerem\AppData\Roaming\gcloud\roots.pem"
+    if os.path.exists(ca_cert):
+        os.environ.setdefault("SSL_CERT_FILE", ca_cert)
+        os.environ.setdefault("REQUESTS_CA_BUNDLE", ca_cert)
+except ImportError:
+    def traceable(*args, **kwargs):
+        def decorator(func):
+            return func
+        return decorator
 
 # Constants
 DEFAULT_TIMEOUT_SECONDS = 90
@@ -126,6 +145,7 @@ def record_handoff_state(
 
     return record["id"]
 
+@traceable(name="hermes_task_turn", run_type="chain")
 def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SECONDS) -> Dict[str, Any]:
     """Executes a turn on a designated Hermes profile with strict timeout & exit-code enforcement."""
     cmd = [HERMES_BIN, "-p", profile, "chat", "-q", prompt]
@@ -163,6 +183,7 @@ def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SE
             "duration": time.time() - start_time
         }
 
+@traceable(name="orca_task_turn", run_type="chain")
 def run_orca_task(command: str, worktree: Optional[str] = None, timeout: int = DEFAULT_TIMEOUT_SECONDS) -> Dict[str, Any]:
     """Dispatches a task to Orca CLI / desktop runner with sandbox boundary checks."""
     # Build orca invocation command
@@ -205,6 +226,7 @@ def run_orca_task(command: str, worktree: Optional[str] = None, timeout: int = D
             "duration": time.time() - start_time
         }
 
+@traceable(name="cross_agent_dispatch", run_type="chain")
 def dispatch(
     task_id: str,
     source_agent: str,
