@@ -148,6 +148,9 @@ mcp_servers:
       - get_voice_agents
       - get_voice_agent_overview_report
       - get_voice_agent_performance_report
+  composio:
+    url: https://connect.composio.dev/mcp
+    enabled: true
 agent:
   disabled_toolsets:
   - code_execution
@@ -156,3 +159,48 @@ agent:
   - tts
   - video
   - video_gen
+platform_toolsets:
+  cli:
+  - browser
+  - clarify
+  - connections
+  - cronjob
+  - delegation
+  - file
+  - memory
+  - session_search
+  - terminal
+  - todo
+  - vision
+  - web
+known_plugin_toolsets:
+  cli:
+  - a2a
+known_builtin_toolsets:
+  cli:
+  - browser
+  - clarify
+  - code_execution
+  - computer_use
+  - connections
+  - context_engine
+  - cronjob
+  - delegation
+  - discord
+  - discord_admin
+  - file
+  - image_gen
+  - kanban
+  - memory
+  - session_search
+  - skills
+  - stt
+  - terminal
+  - todo
+  - tts
+  - video
+  - video_gen
+  - vision
+  - web
+  - x_search
+  - yuanbao

@@ -8,10 +8,10 @@ model:
     local-heavy: ollama/gemma4:26b
     gemini-flash: gemini/gemini-3.8-flash
 fallback:
-- provider: gemini
-  model: gemini-3.8-flash
-- provider: openai
-  model: gpt-4o-mini
+  - provider: gemini
+    model: gemini-3.8-flash
+  - provider: openai
+    model: gpt-4o-mini
 display:
   interface: tui
   personality: helpful-concise
@@ -22,7 +22,7 @@ context_compression:
   protect_last: 15
 plugins:
   enabled:
-  - orca-status
+    - orca-status
 telegram:
   enabled: true
   role: primary_gateway
@@ -31,117 +31,161 @@ safety:
   prohibit_direct_destructive_commands: true
 agent:
   disabled_toolsets:
-  - browser
-  - code_execution
-  - computer_use
-  - image_gen
-  - tts
-  - video
-  - video_gen
+    - browser
+    - code_execution
+    - computer_use
+    - image_gen
+    - tts
+    - video
+    - video_gen
 skills:
   external_dirs:
-  - C:/Users/jerem/AppData/Local/hermes/skills
+    - C:/Users/jerem/AppData/Local/hermes/skills
   auto_load:
-  - circuit-breaker
+    - circuit-breaker
   disabled:
-  - Agents Mail
-  - agent-seo-engine
-  - agentsmail
-  - airtable
-  - analytics
-  - analytics-growth-monitor
-  - antigravity
-  - apple-notes
-  - apple-reminders
-  - architecture-diagram
-  - arxiv
-  - ascii-video
-  - baoyu-infographic
-  - blocked-page-recovery
-  - box
-  - claude-code
-  - claude-design
-  - close-crm-sync
-  - codebase-inspection
-  - codex
-  - competitor-news-monitor
-  - computer-use
-  - conversion-optimization
-  - copy-editing
-  - copywriting
-  - cro
-  - customer-io-journeys
-  - deploy-to-vercel
-  - design-md
-  - document-to-action-items
-  - docx
-  - dogfood
-  - email-inbox-triage
-  - email-sequence
-  - engineering-status-review
-  - findmy
-  - frontend-a11y
-  - gif-search
-  - github
-  - google-workspace
-  - grounded-citations
-  - hermes-agent-skill-authoring
-  - himalaya
-  - humanizer
-  - imessage
-  - impeccable
-  - inspecting-hermes-desktop-dom
-  - lead-pipeline-auditor
-  - linear
-  - llm-wiki
-  - manim-video
-  - maps
-  - meeting-action-items
-  - microsoft-office
-  - node-inspect-debugger
-  - notion
-  - obsidian
-  - opencode
-  - overnight-task-runner
-  - p5js
-  - pdf
-  - ponytail
-  - popular-web-designs
-  - powerpoint
-  - product-price-monitor
-  - project-coordinator
-  - python-debugpy
-  - requesting-code-review
-  - revenue-platform-operations
-  - sdlc-review
-  - seo
-  - seo-aeo-audit
-  - seo-audit
-  - seo-keyword-optimizer
-  - simplify-code
-  - songsee
-  - songwriting-and-ai-music
-  - spike
-  - superhuman-mail
-  - superhuman-setup
-  - superhuman-triage
-  - systematic-debugging
-  - teams-meeting-pipeline
-  - technical-seo-audit
-  - test-driven-development
-  - vercel-cli-with-tokens
-  - vercel-composition-patterns
-  - vercel-optimize
-  - vercel-react-best-practices
-  - vercel-react-native-skills
-  - vercel-react-view-transitions
-  - web-design-guidelines
-  - webapp-testing
-  - weekly-review-planning
-  - writing-guidelines
-  - xlsx
-  - xurl
-  - youtube-content
-  - ziaflow-resources
-  - ziaflow-web-dev
+    - Agents Mail
+    - agent-seo-engine
+    - agentsmail
+    - airtable
+    - analytics
+    - analytics-growth-monitor
+    - antigravity
+    - apple-notes
+    - apple-reminders
+    - architecture-diagram
+    - arxiv
+    - ascii-video
+    - baoyu-infographic
+    - blocked-page-recovery
+    - box
+    - claude-code
+    - claude-design
+    - close-crm-sync
+    - codebase-inspection
+    - codex
+    - competitor-news-monitor
+    - computer-use
+    - conversion-optimization
+    - copy-editing
+    - copywriting
+    - cro
+    - customer-io-journeys
+    - deploy-to-vercel
+    - design-md
+    - document-to-action-items
+    - docx
+    - dogfood
+    - email-inbox-triage
+    - email-sequence
+    - engineering-status-review
+    - findmy
+    - frontend-a11y
+    - gif-search
+    - github
+    - google-workspace
+    - grounded-citations
+    - hermes-agent-skill-authoring
+    - himalaya
+    - humanizer
+    - imessage
+    - impeccable
+    - inspecting-hermes-desktop-dom
+    - lead-pipeline-auditor
+    - linear
+    - llm-wiki
+    - manim-video
+    - maps
+    - meeting-action-items
+    - microsoft-office
+    - node-inspect-debugger
+    - notion
+    - obsidian
+    - opencode
+    - overnight-task-runner
+    - p5js
+    - pdf
+    - ponytail
+    - popular-web-designs
+    - powerpoint
+    - product-price-monitor
+    - project-coordinator
+    - python-debugpy
+    - requesting-code-review
+    - revenue-platform-operations
+    - sdlc-review
+    - seo
+    - seo-aeo-audit
+    - seo-audit
+    - seo-keyword-optimizer
+    - simplify-code
+    - songsee
+    - songwriting-and-ai-music
+    - spike
+    - superhuman-mail
+    - superhuman-setup
+    - superhuman-triage
+    - systematic-debugging
+    - teams-meeting-pipeline
+    - technical-seo-audit
+    - test-driven-development
+    - vercel-cli-with-tokens
+    - vercel-composition-patterns
+    - vercel-optimize
+    - vercel-react-best-practices
+    - vercel-react-native-skills
+    - vercel-react-view-transitions
+    - web-design-guidelines
+    - webapp-testing
+    - weekly-review-planning
+    - writing-guidelines
+    - xlsx
+    - xurl
+    - youtube-content
+    - ziaflow-resources
+    - ziaflow-web-dev
 _config_version: 52
+platform_toolsets:
+  cli:
+    - clarify
+    - connections
+    - cronjob
+    - delegation
+    - file
+    - memory
+    - session_search
+    - terminal
+    - todo
+    - vision
+    - web
+known_plugin_toolsets:
+  cli:
+    - a2a
+known_builtin_toolsets:
+  cli:
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - context_engine
+    - cronjob
+    - delegation
+    - discord
+    - discord_admin
+    - file
+    - image_gen
+    - kanban
+    - memory
+    - session_search
+    - skills
+    - stt
+    - terminal
+    - todo
+    - tts
+    - video
+    - video_gen
+    - vision
+    - web
+    - x_search
+    - yuanbao

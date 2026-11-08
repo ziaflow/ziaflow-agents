@@ -137,3 +137,56 @@ agent:
   - video
   - video_gen
 _config_version: 52
+platform_toolsets:
+  cli:
+  - browser
+  - clarify
+  - code_execution
+  - connections
+  - cronjob
+  - delegation
+  - file
+  - memory
+  - session_search
+  - terminal
+  - todo
+  - vision
+  - web
+known_plugin_toolsets:
+  cli:
+  - a2a
+known_builtin_toolsets:
+  cli:
+  - browser
+  - clarify
+  - code_execution
+  - computer_use
+  - connections
+  - context_engine
+  - cronjob
+  - delegation
+  - discord
+  - discord_admin
+  - file
+  - image_gen
+  - kanban
+  - memory
+  - session_search
+  - skills
+  - stt
+  - terminal
+  - todo
+  - tts
+  - video
+  - video_gen
+  - vision
+  - web
+  - x_search
+  - yuanbao
+mcp_servers:
+  openseo:
+    url: https://app.openseo.so/mcp
+    enabled: true
+  gsc-wizard:
+    url: https://mcp.gscwizard.com/mcp
+    enabled: true
