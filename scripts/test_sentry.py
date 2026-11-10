@@ -1,21 +1,39 @@
 import os
+import sys
 import sentry_sdk
 
 ca_cert = r"C:\Users\jerem\AppData\Roaming\gcloud\roots.pem"
 if os.path.exists(ca_cert):
     os.environ["SSL_CERT_FILE"] = ca_cert
 
-dsn = os.environ.get(
-    "SENTRY_DSN_HERMES",
-    os.environ.get("SENTRY_DSN", "https://984194c0fce981f464acc1ee902ba3d5@o4512386585591808.ingest.us.sentry.io/4512387753181184")
-)
+dsn = os.environ.get("SENTRY_DSN_HERMES") or os.environ.get("SENTRY_DSN")
+if not dsn:
+    # Try loading from .env
+    env_file = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
+    if os.path.exists(env_file):
+        with open(env_file) as f:
+            for line in f:
+                line = line.strip()
+                if line.startswith("SENTRY_DSN_HERMES="):
+                    dsn = line.split("=", 1)[1].strip().strip('"\'')
+                    break
+
+if not dsn:
+    print("Error: SENTRY_DSN_HERMES or SENTRY_DSN environment variable required.")
+    sys.exit(1)
+
+def scrub_test_event(event, hint):
+    event.pop("user", None)
+    return event
 
 sentry_sdk.init(
     dsn=dsn,
     traces_sample_rate=1.0,
+    send_default_pii=False,
     environment=os.environ.get("HERMES_ENV", "development"),
-    release="ziaflow-agents@1.0.0",
+    release=os.environ.get("SENTRY_RELEASE", "ziaflow-agents@1.0.0"),
     ca_certs=ca_cert if os.path.exists(ca_cert) else None,
+    before_send=scrub_test_event,
 )
 
 print("Sentry initialized with Tracing enabled (traces_sample_rate=1.0).")

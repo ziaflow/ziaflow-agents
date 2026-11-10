@@ -7,40 +7,55 @@ try {
 
 const dsn =
   process.env.SENTRY_DSN_AGENT_MONITORING ||
-  "https://8a006f2b35c7a9d7b94273826e7f563c@o4512386585591808.ingest.us.sentry.io/4512386802515968";
+  process.env.SENTRY_DSN_AGENTS ||
+  process.env.SENTRY_DSN;
+
+if (!dsn) {
+  console.error("Error: SENTRY_DSN_AGENT_MONITORING or SENTRY_DSN_AGENTS must be set in environment.");
+  process.exit(1);
+}
 
 Sentry.init({
   dsn,
   tracesSampleRate: 1.0,
+  sendDefaultPii: false,
   environment: process.env.NODE_ENV || "development",
   release: process.env.SENTRY_RELEASE || "ziaflow-agents@1.0.0",
+  beforeSend(event) {
+    // Ensure no personal data is attached
+    if (event.user && event.user.email) {
+      delete event.user.email;
+      delete event.user.username;
+    }
+    return event;
+  },
 });
 
 async function runAgentMonitoringVerification() {
   console.log("Initializing Sentry AI Agent Monitoring verification...");
 
-  // 1. Set user for conversation attribution
+  // 1. Synthetic user attribution (no personal PII)
   Sentry.setUser({
-    id: "user_jeremy_sanchez",
-    email: "jeremy@ziaflow.com",
-    username: "Jeremy Sanchez",
+    id: "synthetic_agent_runner",
+    segment: "ziaflow_worker",
   });
-  console.log("✓ Sentry user attribution configured (jeremy@ziaflow.com).");
+  console.log("✓ Sentry synthetic user attribution configured.");
 
   const conversationId = "conv_ziaflow_fleet_" + Date.now();
 
-  // 2. Wrap execution in Sentry trace with AI agent conventions
+  // 2. Wrap execution in Sentry trace with Sentry AI Agent conventions
   await Sentry.startSpan(
     {
       name: "AI Agent Interaction: Ziaflow Coordinator",
       op: "gen_ai.agent",
+      attributes: {
+        "gen_ai.conversation.id": conversationId,
+        "gen_ai.system": "langchain",
+        "gen_ai.agent.name": "coordinator",
+        "gen_ai.request.model": "gemini-3.8-flash",
+      },
     },
     async (span) => {
-      span?.setAttribute("gen_ai.conversation.id", conversationId);
-      span?.setAttribute("gen_ai.system", "langchain");
-      span?.setAttribute("gen_ai.agent.name", "coordinator");
-      span?.setAttribute("gen_ai.request.model", "gemini-3.8-flash");
-
       console.log(`✓ Sentry conversation span started with ID: ${conversationId}`);
 
       const messages = [
@@ -53,11 +68,15 @@ async function runAgentMonitoringVerification() {
         {
           name: "LLM Step: Prompt Processing",
           op: "gen_ai.chat",
+          attributes: {
+            "gen_ai.conversation.id": conversationId,
+            "gen_ai.agent.name": "coordinator",
+            "gen_ai.usage.input_tokens": 45,
+            "gen_ai.usage.output_tokens": 18,
+            "gen_ai.response.model": "gemini-3.8-flash",
+          },
         },
         async (stepSpan) => {
-          stepSpan?.setAttribute("gen_ai.conversation.id", conversationId);
-          stepSpan?.setAttribute("gen_ai.usage.input_tokens", 45);
-          stepSpan?.setAttribute("gen_ai.usage.output_tokens", 18);
           console.log("✓ Child LLM span processed with token accounting.");
         }
       );

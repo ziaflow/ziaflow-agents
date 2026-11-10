@@ -417,3 +417,6 @@ ziaflow-hermes/**/.usage.json
 
 .agents/skills/
 ziaflow-hermes/**/mcp-tokens/
+
+# Lockfiles - pnpm is single authoritative package manager
+package-lock.json
