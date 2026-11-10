@@ -185,11 +185,12 @@ def record_handoff_state(
         try:
             with sentry_sdk.push_scope() as scope:
                 scope.set_tag("task_id", task_id)
+                scope.set_tag("correlation_id", task_id)
                 scope.set_tag("source_agent", source)
                 scope.set_tag("target_agent", target)
                 scope.set_tag("handoff_type", handoff_type)
                 sentry_sdk.capture_message(
-                    f"Agent Handoff Failed [{source} -> {target}]: {error_message}",
+                    "Agent handoff failed",
                     level="error"
                 )
         except Exception:
@@ -197,7 +198,22 @@ def record_handoff_state(
 
     return record["id"]
 
-def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SECONDS) -> Dict[str, Any]:
+def build_observability_env(task_id: str, profile: str) -> Dict[str, str]:
+    """Correlates child traces without placing prompts or outputs in metadata."""
+    env = os.environ.copy()
+    try:
+        metadata = json.loads(env.get("LANGSMITH_METADATA", "{}"))
+    except (TypeError, json.JSONDecodeError):
+        metadata = {}
+    if not isinstance(metadata, dict):
+        metadata = {}
+    metadata.update({"correlation_id": task_id, "profile": profile})
+    env["LANGSMITH_METADATA"] = json.dumps(metadata)
+    env["SENTRY_CORRELATION_ID"] = task_id
+    return env
+
+
+def run_hermes_task(task_id: str, profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SECONDS) -> Dict[str, Any]:
     """Executes a turn on a designated Hermes profile with strict timeout & exit-code enforcement."""
     cmd = [
         HERMES_BIN,
@@ -214,7 +230,8 @@ def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SE
             capture_output=True,
             text=True,
             timeout=timeout,
-            shell=use_shell
+            shell=use_shell,
+            env=build_observability_env(task_id, profile)
         )
         duration = time.time() - start_time
         return {
@@ -375,7 +392,7 @@ def dispatch(
 
     # 2. Execute target runtime
     if target_agent == "hermes":
-        result = run_hermes_task(profile=profile_or_target, prompt=instruction, timeout=timeout)
+        result = run_hermes_task(task_id=task_id, profile=profile_or_target, prompt=instruction, timeout=timeout)
     elif target_agent == "orca":
         result = run_orca_task(command=instruction, worktree=profile_or_target, timeout=timeout)
     elif target_agent == "antigravity":
