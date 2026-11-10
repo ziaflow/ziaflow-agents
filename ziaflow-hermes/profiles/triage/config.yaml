@@ -7,11 +7,11 @@ model:
     local-fast: ollama/qwen3.5:4b
     local-heavy: ollama/gemma4:26b
     gemini-flash: gemini/gemini-3.8-flash
-fallback:
+fallback_providers:
+  - provider: openai-codex
+    model: gpt-5.6-luna
   - provider: gemini
-    model: gemini-3.8-flash
-  - provider: openai
-    model: gpt-4o-mini
+    model: gemini-2.5-flash
 display:
   interface: tui
   personality: helpful-concise
@@ -30,6 +30,7 @@ safety:
   max_turns: 6
   prohibit_direct_destructive_commands: true
 agent:
+  api_max_retries: 2
   disabled_toolsets:
     - browser
     - code_execution

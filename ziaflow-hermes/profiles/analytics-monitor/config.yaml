@@ -1,6 +1,6 @@
 model:
-  provider: gemini
-  default: gemini-3.8-flash
+  provider: openai-codex
+  default: gpt-5.6-luna
   aliases:
     local-coder: ollama/qwen3-coder:latest
     local-fast: ollama/qwen3.5:4b
@@ -8,9 +8,12 @@ model:
     gemini-flash: gemini/gemini-3.8-flash
     claude-haiku: openrouter/anthropic/claude-3-haiku
     perplexity: openrouter/perplexity/sonar
-fallback:
-- provider: openai
-  model: gpt-4o-mini
+fallback_providers:
+- provider: custom
+  model: qwen3.5:4b
+  base_url: http://127.0.0.1:11434/v1
+- provider: gemini
+  model: gemini-2.5-flash
 display:
   interface: cli
   reasoning: false
@@ -130,6 +133,7 @@ platform_hints:
       a tile, and any other file arrives as a file the user can save or share. Send
       the file rather than asking the user to open a path.'
 agent:
+  api_max_retries: 2
   disabled_toolsets:
   - computer_use
   - image_gen

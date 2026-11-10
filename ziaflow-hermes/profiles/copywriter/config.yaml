@@ -1,5 +1,6 @@
 _config_version: 52
 agent:
+  api_max_retries: 2
   fast_auto_seconds: 60
   max_turns: 8
   reasoning_effort: low
@@ -144,6 +145,10 @@ model:
     gemini-flash: gemini/gemini-3.8-flash
     claude-haiku: openrouter/anthropic/claude-3-haiku
     perplexity: openrouter/perplexity/sonar
+fallback_providers:
+  - provider: custom
+    model: qwen3.5:4b
+    base_url: http://127.0.0.1:11434/v1
 onboarding:
   run: false
   seen:

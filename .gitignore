@@ -438,3 +438,6 @@ ziaflow-hermes/**/models_dev_cache.json
 ziaflow-hermes/spawn-ledger.json
 ziaflow-hermes/installs/
 ziaflow-hermes/SOUL.md
+
+ziaflow-hermes/**/runtime/
+ziaflow-hermes/**/.codex_gpt55_autoraise_notice

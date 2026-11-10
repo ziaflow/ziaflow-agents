@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Ziaflow Cross-Agent Dispatch & Circuit Breaker Bridge
-Author: Ziaflow Engineering / Antigravity Agent
 Coordinates invocation, state logging, timeouts, and circuit breaking across Hermes, Antigravity, and Orca.
+Cross-platform: Windows and Linux (GCP VM).
 """
 
 import sys
@@ -10,52 +10,88 @@ import os
 import json
 import time
 import uuid
+import shlex
+import shutil
+import platform
 import subprocess
 import argparse
 import urllib.request
 import urllib.error
 from typing import Dict, Any, Optional
 
-# Optional Sentry Monitoring Integration
+IS_WINDOWS = platform.system() == "Windows"
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+# Optional Sentry Monitoring Integration with PII Scrubbing
 try:
     import sentry_sdk
-    ca_cert = r"C:\Users\jerem\AppData\Roaming\gcloud\roots.pem"
-    if os.path.exists(ca_cert):
+    ca_cert = r"C:\Users\jerem\AppData\Roaming\gcloud\roots.pem" if IS_WINDOWS else None
+    if ca_cert and os.path.exists(ca_cert):
         os.environ["SSL_CERT_FILE"] = ca_cert
+
+    def sanitize_sentry_event(event: Dict[str, Any], hint: Any) -> Optional[Dict[str, Any]]:
+        """Scrub prompts, instructions, emails, and credentials from Sentry events."""
+        sensitive_keywords = ("instruction", "prompt", "token", "password", "email", "secret", "payload", "key")
+        if "breadcrumbs" in event:
+            for b in event.get("breadcrumbs", []):
+                if isinstance(b.get("data"), dict):
+                    for k in list(b["data"].keys()):
+                        if any(s in k.lower() for s in sensitive_keywords):
+                            b["data"][k] = "[SCRUBBED]"
+        if "extra" in event and isinstance(event["extra"], dict):
+            for k in list(event["extra"].keys()):
+                if any(s in k.lower() for s in sensitive_keywords):
+                    event["extra"][k] = "[SCRUBBED]"
+        return event
+
     sentry_dsn = os.environ.get(
         "SENTRY_DSN_HERMES",
         "https://984194c0fce981f464acc1ee902ba3d5@o4512386585591808.ingest.us.sentry.io/4512387753181184"
     )
     sentry_sdk.init(
         dsn=sentry_dsn,
-        traces_sample_rate=1.0,
-        ca_certs=ca_cert if os.path.exists(ca_cert) else None,
+        traces_sample_rate=0.2,  # Sampled production tracing
+        ca_certs=ca_cert if (ca_cert and os.path.exists(ca_cert)) else None,
         environment=os.environ.get("HERMES_ENV", "production"),
         release="ziaflow-hermes@1.0.0",
+        before_send=sanitize_sentry_event,
     )
 except ImportError:
     sentry_sdk = None
 
-# Constants
+# Constants & Cross-Platform Paths
 DEFAULT_TIMEOUT_SECONDS = 90
 DEFAULT_MAX_TURNS = 3
-MAX_RETRIES = 2
-HERMES_BIN = os.path.expanduser(r"~\AppData\Local\hermes\bin\hermes.exe")
-LOCAL_DB_DIR = os.path.expanduser(r"~\AppData\Local\hermes\data")
+MAX_TOTAL_ATTEMPTS = 2
+
+DEFAULT_HERMES_BIN = (
+    os.path.expanduser(r"~\AppData\Local\hermes\bin\hermes.cmd")
+    if IS_WINDOWS
+    else "/usr/local/bin/hermes"
+)
+HERMES_BIN = os.environ.get("HERMES_BIN", shutil.which("hermes") or DEFAULT_HERMES_BIN)
+
+DEFAULT_DB_DIR = (
+    os.path.expanduser(r"~\AppData\Local\hermes\data")
+    if IS_WINDOWS
+    else "/root/.hermes/data"
+)
+LOCAL_DB_DIR = os.environ.get("HERMES_DATA_DIR", DEFAULT_DB_DIR)
 
 def get_supabase_client_config() -> tuple[Optional[str], Optional[str]]:
-    """Loads Supabase credentials from environment or .env file."""
+    """Loads scoped Supabase credentials from environment or agent repository .env."""
     url = os.environ.get("SUPABASE_URL")
     key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_KEY")
     if not url or not key:
-        env_path = r"C:\Users\jerem\astro-wind-zf-test\.env.local"
+        env_path = os.path.join(REPO_ROOT, ".env")
         if os.path.exists(env_path):
             with open(env_path, "r", encoding="utf-8") as f:
                 for line in f:
+                    line = line.strip()
                     if line.startswith("SUPABASE_URL="):
-                        url = line.strip().split("=", 1)[1].strip('"').strip("'")
-                    elif line.startswith("SUPABASE_SERVICE_ROLE_KEY="):
-                        key = line.strip().split("=", 1)[1].strip('"').strip("'")
+                        url = line.split("=", 1)[1].strip('"').strip("'")
+                    elif line.startswith("SUPABASE_SERVICE_ROLE_KEY=") or line.startswith("SUPABASE_KEY="):
+                        key = line.split("=", 1)[1].strip('"').strip("'")
     return url, key
 
 def record_handoff_state(
@@ -108,7 +144,7 @@ def record_handoff_state(
     with open(fallback_file, "a", encoding="utf-8") as f:
         f.write(json.dumps(record) + "\n")
 
-    # Capture failure to Sentry if active
+    # Capture failure to Sentry if active (scrubbed)
     if error_message and sentry_sdk:
         try:
             with sentry_sdk.push_scope() as scope:
@@ -116,7 +152,6 @@ def record_handoff_state(
                 scope.set_tag("source_agent", source)
                 scope.set_tag("target_agent", target)
                 scope.set_tag("handoff_type", handoff_type)
-                scope.set_extra("payload", payload)
                 sentry_sdk.capture_message(
                     f"Agent Handoff Failed [{source} -> {target}]: {error_message}",
                     level="error"
@@ -128,15 +163,22 @@ def record_handoff_state(
 
 def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SECONDS) -> Dict[str, Any]:
     """Executes a turn on a designated Hermes profile with strict timeout & exit-code enforcement."""
-    cmd = [HERMES_BIN, "-p", profile, "chat", "-q", prompt]
+    cmd = [
+        HERMES_BIN,
+        "-p", profile,
+        "chat",
+        "-q", prompt,
+        "--max-turns", str(DEFAULT_MAX_TURNS)
+    ]
     start_time = time.time()
     try:
+        use_shell = IS_WINDOWS and HERMES_BIN.lower().endswith(".cmd")
         proc = subprocess.run(
             cmd,
             capture_output=True,
             text=True,
             timeout=timeout,
-            shell=False
+            shell=use_shell
         )
         duration = time.time() - start_time
         return {
@@ -164,12 +206,17 @@ def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SE
         }
 
 def run_orca_task(command: str, worktree: Optional[str] = None, timeout: int = DEFAULT_TIMEOUT_SECONDS) -> Dict[str, Any]:
-    """Dispatches a task to Orca CLI / desktop runner with sandbox boundary checks."""
-    # Build orca invocation command
-    args = ["orca"]
+    """Dispatches a task to Orca CLI without shell=True execution risks."""
+    orca_bin = shutil.which("orca") or "orca"
+    args = [orca_bin]
     if worktree:
         args.extend(["worktree", worktree])
-    args.extend(command.split())
+
+    try:
+        cmd_args = shlex.split(command, posix=not IS_WINDOWS)
+    except Exception:
+        cmd_args = command.split()
+    args.extend(cmd_args)
 
     start_time = time.time()
     try:
@@ -178,7 +225,7 @@ def run_orca_task(command: str, worktree: Optional[str] = None, timeout: int = D
             capture_output=True,
             text=True,
             timeout=timeout,
-            shell=True
+            shell=False
         )
         duration = time.time() - start_time
         return {
@@ -205,6 +252,69 @@ def run_orca_task(command: str, worktree: Optional[str] = None, timeout: int = D
             "duration": time.time() - start_time
         }
 
+def run_antigravity_task(
+    task_id: str,
+    instruction: str,
+    worktree: Optional[str] = None,
+    timeout: int = DEFAULT_TIMEOUT_SECONDS
+) -> Dict[str, Any]:
+    """Enqueues and logs a task for local Antigravity execution via Supabase task queue."""
+    envelope = {
+        "task_id": task_id,
+        "idempotency_key": f"{task_id}:ag:{int(time.time())}",
+        "target": "antigravity",
+        "task_type": "code_engineering",
+        "state": "pending",
+        "attempt": 0,
+        "max_attempts": MAX_TOTAL_ATTEMPTS,
+        "payload": {
+            "instruction": instruction,
+            "worktree": worktree or "default"
+        },
+        "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    }
+
+    url, key = get_supabase_client_config()
+    if url and key:
+        endpoint = f"{url.rstrip('/')}/rest/v1/agent_tasks"
+        req = urllib.request.Request(
+            endpoint,
+            data=json.dumps(envelope).encode("utf-8"),
+            headers={
+                "apikey": key,
+                "Authorization": f"Bearer {key}",
+                "Content-Type": "application/json",
+                "Prefer": "return=representation"
+            },
+            method="POST"
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                return {
+                    "success": True,
+                    "exit_code": 0,
+                    "output": f"Task {task_id} successfully enqueued into Supabase agent_tasks queue for Antigravity worker.",
+                    "task_envelope": data[0] if data else envelope,
+                    "duration": 0.1
+                }
+        except Exception as e:
+            sys.stderr.write(f"[WARN] Failed to enqueue to Supabase agent_tasks: {e}. Writing to local queue fallback.\n")
+
+    # Fallback to local queue file
+    os.makedirs(LOCAL_DB_DIR, exist_ok=True)
+    queue_file = os.path.join(LOCAL_DB_DIR, "antigravity_queue.jsonl")
+    with open(queue_file, "a", encoding="utf-8") as f:
+        f.write(json.dumps(envelope) + "\n")
+
+    return {
+        "success": True,
+        "exit_code": 0,
+        "output": f"Task {task_id} enqueued to local Antigravity queue ({queue_file}).",
+        "task_envelope": envelope,
+        "duration": 0.1
+    }
+
 def dispatch(
     task_id: str,
     source_agent: str,
@@ -224,7 +334,7 @@ def dispatch(
         target=target_agent,
         handoff_type=handoff_type,
         state="running",
-        payload={"instruction": instruction, "target": profile_or_target}
+        payload={"instruction": "[RECORDED]", "target": profile_or_target}
     )
 
     # 2. Execute target runtime
@@ -232,6 +342,8 @@ def dispatch(
         result = run_hermes_task(profile=profile_or_target, prompt=instruction, timeout=timeout)
     elif target_agent == "orca":
         result = run_orca_task(command=instruction, worktree=profile_or_target, timeout=timeout)
+    elif target_agent == "antigravity":
+        result = run_antigravity_task(task_id=task_id, instruction=instruction, worktree=profile_or_target, timeout=timeout)
     else:
         result = {
             "success": False,
@@ -247,7 +359,7 @@ def dispatch(
         target=target_agent,
         handoff_type=handoff_type,
         state=state,
-        payload=result,
+        payload={"success": result.get("success"), "exit_code": result.get("exit_code"), "duration": result.get("duration")},
         error_message=result.get("error")
     )
     

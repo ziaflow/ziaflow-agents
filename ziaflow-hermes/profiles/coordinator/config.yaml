@@ -1,6 +1,6 @@
 model:
-  default: gemini-3.8-flash
-  provider: gemini
+  default: gpt-5.6-terra
+  provider: openai-codex
   aliases:
     local-coder: ollama/qwen3-coder:latest
     local-fast: ollama/qwen3.5:4b
@@ -32,6 +32,7 @@ mcp_servers:
         - search
     enabled: true
 agent:
+  api_max_retries: 2
   disabled_toolsets:
     - image_gen
     - tts
@@ -149,20 +150,20 @@ skills:
     - ziaflow-web-dev
 auxiliary:
   compression:
-    provider: gemini
-    model: gemini-3.8-flash
+    provider: openai-codex
+    model: gpt-5.6-luna
   flush_memories:
-    provider: gemini
-    model: gemini-3.8-flash
+    provider: openai-codex
+    model: gpt-5.6-luna
   session_search:
-    provider: gemini
-    model: gemini-3.8-flash
+    provider: openai-codex
+    model: gpt-5.6-luna
   title_generation:
-    provider: gemini
-    model: gemini-3.8-flash
+    provider: openai-codex
+    model: gpt-5.6-luna
   approval:
-    provider: gemini
-    model: gemini-3.8-flash
+    provider: openai-codex
+    model: gpt-5.6-terra
 fallback_providers:
   - provider: custom
     model: qwen3.5:4b

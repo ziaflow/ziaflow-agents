@@ -91,12 +91,12 @@ gcloud compute instances create hermes-gateway \
    ```
    *Press `Ctrl + O` and `Enter` to save, then `Ctrl + X` to exit.*
 
-5. Upload the Ziaflow profiles and memory from your laptop to the VM:
+5. Upload the Ziaflow profiles and memory from your laptop to the VM (from canonical `ziaflow-agents` repo):
    ```powershell
    # Run from your laptop terminal (using gcloud compute scp):
-   gcloud compute scp --recurse c:\Users\jerem\Agents\ziaflow-hermes\profiles hermes-gateway:/root/.hermes/ --zone=us-central1-a
-   gcloud compute scp --recurse c:\Users\jerem\Agents\ziaflow-hermes\skills hermes-gateway:/root/.hermes/ --zone=us-central1-a
-   gcloud compute scp c:\Users\jerem\Agents\ziaflow-hermes\memory\MEMORY.md hermes-gateway:/root/.hermes/ --zone=us-central1-a
+   gcloud compute scp --recurse C:\Users\jerem\ziaflow-agents\ziaflow-hermes\profiles hermes-gateway:/tmp/staging/ --zone=us-central1-a
+   gcloud compute scp --recurse C:\Users\jerem\ziaflow-agents\ziaflow-hermes\skills hermes-gateway:/tmp/staging/ --zone=us-central1-a
+   # Then on the VM copy into /root/.hermes/ or deploy via git
    ```
    *(Or simply copy-paste the text of `MEMORY.md` and profile YAMLs via `nano` directly in the browser SSH).*
 

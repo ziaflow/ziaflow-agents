@@ -6,9 +6,12 @@ model:
     local-coder: ollama/qwen3-coder:latest
     claude-haiku: openrouter/anthropic/claude-3-haiku
     perplexity: openrouter/perplexity/sonar
-fallback:
+fallback_providers:
+- provider: custom
+  model: qwen3-coder:latest
+  base_url: http://127.0.0.1:11434/v1
 - provider: gemini
-  model: gemini-3.8-flash
+  model: gemini-2.5-flash
 display:
   interface: cli
   reasoning: true
@@ -117,6 +120,7 @@ platform_hints:
       a tile, and any other file arrives as a file the user can save or share. Send
       the file rather than asking the user to open a path.'
 agent:
+  api_max_retries: 2
   disabled_toolsets:
   - image_gen
   - tts
