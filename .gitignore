@@ -429,3 +429,12 @@ ziaflow-hermes/**/logs/
 ziaflow-hermes/**/context_length_cache.yaml
 ziaflow-hermes/**/processes.json
 ziaflow-hermes/profiles/*/skills/
+
+ziaflow-hermes/**/assets/
+ziaflow-hermes/**/lsp/
+ziaflow-hermes/**/source-checks/
+ziaflow-hermes/**/*.etag
+ziaflow-hermes/**/models_dev_cache.json
+ziaflow-hermes/spawn-ledger.json
+ziaflow-hermes/installs/
+ziaflow-hermes/SOUL.md
