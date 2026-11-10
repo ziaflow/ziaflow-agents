@@ -5,6 +5,8 @@ Coordinates invocation, state logging, timeouts, and circuit breaking across Her
 Cross-platform: Windows and Linux (GCP VM).
 """
 
+from __future__ import annotations
+
 import sys
 import os
 import json
@@ -30,33 +32,67 @@ try:
         os.environ["SSL_CERT_FILE"] = ca_cert
 
     def sanitize_sentry_event(event: Dict[str, Any], hint: Any) -> Optional[Dict[str, Any]]:
-        """Scrub prompts, instructions, emails, and credentials from Sentry events."""
-        sensitive_keywords = ("instruction", "prompt", "token", "password", "email", "secret", "payload", "key")
-        if "breadcrumbs" in event:
-            for b in event.get("breadcrumbs", []):
-                if isinstance(b.get("data"), dict):
-                    for k in list(b["data"].keys()):
-                        if any(s in k.lower() for s in sensitive_keywords):
-                            b["data"][k] = "[SCRUBBED]"
+        """Deep scrub of prompts, instructions, emails, credentials, request headers and PII."""
+        sensitive_keywords = ("instruction", "prompt", "token", "password", "email", "secret", "payload", "key", "auth", "credential")
+        
+        # Strip user and request PII
+        event.pop("user", None)
+        if "request" in event and isinstance(event["request"], dict):
+            event["request"].pop("headers", None)
+            event["request"].pop("cookies", None)
+            event["request"].pop("query_string", None)
+            event["request"].pop("data", None)
+
+        # Scrub breadcrumbs
+        if "breadcrumbs" in event and isinstance(event["breadcrumbs"], dict):
+            for b in event["breadcrumbs"].get("values", []):
+                if isinstance(b, dict):
+                    msg = b.get("message", "")
+                    if any(s in msg.lower() for s in sensitive_keywords):
+                        b["message"] = "[SCRUBBED]"
+                    if isinstance(b.get("data"), dict):
+                        for k in list(b["data"].keys()):
+                            if any(s in k.lower() for s in sensitive_keywords):
+                                b["data"][k] = "[SCRUBBED]"
+
+        # Scrub extra payload
         if "extra" in event and isinstance(event["extra"], dict):
             for k in list(event["extra"].keys()):
                 if any(s in k.lower() for s in sensitive_keywords):
                     event["extra"][k] = "[SCRUBBED]"
+
+        # Scrub exception values
+        if "exception" in event and isinstance(event["exception"], dict):
+            for val in event["exception"].get("values", []):
+                if isinstance(val, dict) and "value" in val:
+                    val_str = str(val["value"])
+                    if any(s in val_str.lower() for s in sensitive_keywords):
+                        val["value"] = "[SCRUBBED_EXCEPTION_DETAIL]"
+
+        # Scrub logentry
+        if "logentry" in event and isinstance(event["logentry"], dict):
+            msg = str(event["logentry"].get("message", ""))
+            if any(s in msg.lower() for s in sensitive_keywords):
+                event["logentry"]["message"] = "[SCRUBBED_LOG_MESSAGE]"
+
         return event
 
-    sentry_dsn = os.environ.get(
-        "SENTRY_DSN_HERMES",
-        "https://984194c0fce981f464acc1ee902ba3d5@o4512386585591808.ingest.us.sentry.io/4512387753181184"
-    )
-    sentry_sdk.init(
-        dsn=sentry_dsn,
-        traces_sample_rate=0.2,  # Sampled production tracing
-        ca_certs=ca_cert if (ca_cert and os.path.exists(ca_cert)) else None,
-        environment=os.environ.get("HERMES_ENV", "production"),
-        release="ziaflow-hermes@1.0.0",
-        before_send=sanitize_sentry_event,
-    )
-except ImportError:
+    sentry_dsn = os.environ.get("SENTRY_DSN_HERMES")
+    if sentry_dsn:
+        sentry_sdk.init(
+            dsn=sentry_dsn,
+            traces_sample_rate=0.2,  # Sampled production tracing
+            ca_certs=ca_cert if (ca_cert and os.path.exists(ca_cert)) else None,
+            environment=os.environ.get("HERMES_ENV") or ("development" if IS_WINDOWS else "production"),
+            release=os.environ.get("SENTRY_RELEASE") or os.environ.get("HERMES_RELEASE") or "ziaflow-hermes@1.0.0",
+            send_default_pii=False,
+            include_local_variables=False,
+            max_request_body_size="never",
+            before_send=sanitize_sentry_event,
+        )
+    else:
+        sentry_sdk = None
+except Exception:
     sentry_sdk = None
 
 # Constants & Cross-Platform Paths

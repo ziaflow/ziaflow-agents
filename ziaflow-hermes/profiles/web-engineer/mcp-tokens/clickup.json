@@ -1,8 +1,0 @@
-{
-  "access_token": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwia2lkIjoiMSJ9..65epR_GGwBzkEeSX.J_gqd9IOwx3dB10Ighfp9qqZxeZPLoLx1e2zHR1qkUaNFj1ejTrMpKTi5JUrA3aOBlHaMpLkkvlPOiP1L4qr1aP-x44N1qlNuOP1K0KAn40RU0yBdQ1J3gksqZugB-aRySr6mIpXeZ0LM9DzwI2bY_wsz2GcpDU6eWrjXjIxdF8mgEZyAMNPXseimkb9Wj3OtB1eWiJIEeBYGLtvhwqmBKdqSM-KUzw-OzxM6QXv5rLrNbe1kGTiVJH_nNsluK-UqWX9K8ezqwY4x0IcFCY4JcU1FKdC7HKLhRV1yOWsEiA6sTa597s8Z3KkI1AbrY_WgOyPsCOsYCSYgYIJJrBm1ZFFsJGYa5UXRZJw.ibeq7nIvy3xNgmhIwAeQaw",
-  "token_type": "Bearer",
-  "expires_in": 315360000,
-  "scope": "read write",
-  "expires_at": 2109293088.503507,
-  "hermes_issuer": "https://mcp.clickup.com"
-}

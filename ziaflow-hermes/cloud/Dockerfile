@@ -17,8 +17,13 @@ RUN git clone https://github.com/NousResearch/hermes-agent.git /app/hermes-agent
 
 # Install Python dependencies
 WORKDIR /app/hermes-agent
+COPY requirements.txt /app/hermes-agent/requirements-custom.txt
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -e .
+    pip install --no-cache-dir -e . && \
+    pip install --no-cache-dir -r requirements-custom.txt
+
+# Python imports sitecustomize automatically, so this covers the gateway and workers.
+COPY sentry_bootstrap.py /app/observability/sitecustomize.py
 
 # Create symlink for global hermes command
 RUN ln -s /app/hermes-agent/bin/hermes /usr/local/bin/hermes || true
@@ -26,6 +31,7 @@ RUN ln -s /app/hermes-agent/bin/hermes /usr/local/bin/hermes || true
 # Set environment
 ENV PYTHONUNBUFFERED=1
 ENV HERMES_HOME=/root/.hermes
+ENV PYTHONPATH=/app/observability
 
 # Volume mount point for persistent configuration, memory, and database
 VOLUME ["/root/.hermes"]

@@ -16,6 +16,13 @@ services:
       - SUPERHUMAN_API_TOKEN=${SUPERHUMAN_API_TOKEN}
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
       - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - SENTRY_DSN_HERMES=${SENTRY_DSN_HERMES:-}
+      - HERMES_ENV=${HERMES_ENV:-production}
+      - SENTRY_RELEASE=${SENTRY_RELEASE:-}
+      - HERMES_RELEASE=${HERMES_RELEASE:-}
+      - LANGSMITH_TRACING=${LANGSMITH_TRACING:-false}
+      - LANGSMITH_API_KEY=${LANGSMITH_API_KEY:-}
+      - LANGSMITH_PROJECT=${LANGSMITH_PROJECT:-ziaflow-fleet}
     volumes:
       # Mount persistent volume for Hermes memories, SQLite state.db, and profiles
       - hermes_data:/root/.hermes

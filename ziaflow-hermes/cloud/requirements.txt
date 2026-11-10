@@ -1,0 +1,3 @@
+# Ziaflow Cloud Hermes Requirements
+sentry-sdk>=2.74.0,<3.0.0
+langsmith>=0.14.0

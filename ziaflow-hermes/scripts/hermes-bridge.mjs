@@ -4,6 +4,11 @@
  * Provides queueing, status checking, and task dispatching between Cloud Hermes and Local Antigravity.
  */
 
+// Load Sentry instrumentation if available
+try {
+  await import('../instrument.js');
+} catch {}
+
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

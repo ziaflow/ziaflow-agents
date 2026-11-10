@@ -424,7 +424,7 @@ ziaflow-hermes/**/plugin-update-checks/
 ziaflow-hermes/**/sessions/
 ziaflow-hermes/**/auth.json
 ziaflow-hermes/**/logs/
-\
+ziaflow-hermes/**/mcp-tokens/
 
 ziaflow-hermes/**/context_length_cache.yaml
 ziaflow-hermes/**/processes.json
@@ -441,3 +441,8 @@ ziaflow-hermes/SOUL.md
 
 ziaflow-hermes/**/runtime/
 ziaflow-hermes/**/.codex_gpt55_autoraise_notice
+
+# LangGraph Server
+langgraph_server/.env
+langgraph_server/.venv/
+langgraph_server/__pycache__/
