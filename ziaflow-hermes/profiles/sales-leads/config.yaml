@@ -21,6 +21,8 @@ skills:
   - close-crm-sync
   - customer-io-journeys
   - circuit-breaker
+  - prospecting
+  - cold-email
   disabled:
   - Agents Mail
   - agent-seo-engine
@@ -149,6 +151,7 @@ agent:
   - code_execution
   - computer_use
   - image_gen
+  - kanban
   - tts
   - video
   - video_gen

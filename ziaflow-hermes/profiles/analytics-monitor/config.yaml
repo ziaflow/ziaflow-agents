@@ -20,6 +20,7 @@ skills:
   auto_load:
   - analytics-growth-monitor
   - circuit-breaker
+  - technical-seo-audit
   disabled:
   - Agents Mail
   - agent-seo-engine
@@ -132,6 +133,7 @@ agent:
   disabled_toolsets:
   - computer_use
   - image_gen
+  - kanban
   - tts
   - video
   - video_gen
