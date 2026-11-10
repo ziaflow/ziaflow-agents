@@ -14,6 +14,7 @@ import subprocess
 import argparse
 import urllib.request
 import urllib.error
+from contextlib import nullcontext
 from typing import Dict, Any, Optional
 
 # Optional Sentry Monitoring Integration
@@ -150,38 +151,40 @@ def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SE
     """Executes a turn on a designated Hermes profile with strict timeout & exit-code enforcement."""
     cmd = [HERMES_BIN, "-p", profile, "chat", "-q", prompt]
     start_time = time.time()
-    try:
-        proc = subprocess.run(
-            cmd,
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-            shell=False
-        )
-        duration = time.time() - start_time
-        return {
-            "success": proc.returncode == 0,
-            "exit_code": proc.returncode,
-            "output": proc.stdout.strip(),
-            "error": proc.stderr.strip() if proc.returncode != 0 else None,
-            "duration": round(duration, 2)
-        }
-    except subprocess.TimeoutExpired:
-        return {
-            "success": False,
-            "exit_code": -1,
-            "output": None,
-            "error": f"Hermes profile '{profile}' timed out after {timeout} seconds (Circuit Breaker Tripped).",
-            "duration": timeout
-        }
-    except Exception as e:
-        return {
-            "success": False,
-            "exit_code": 1,
-            "output": None,
-            "error": str(e),
-            "duration": time.time() - start_time
-        }
+    span = sentry_sdk.start_span(op="agent.turn", description=f"hermes:{profile}") if sentry_sdk else nullcontext()
+    with span:
+        try:
+            proc = subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+                shell=False
+            )
+            duration = time.time() - start_time
+            return {
+                "success": proc.returncode == 0,
+                "exit_code": proc.returncode,
+                "output": proc.stdout.strip(),
+                "error": proc.stderr.strip() if proc.returncode != 0 else None,
+                "duration": round(duration, 2)
+            }
+        except subprocess.TimeoutExpired:
+            return {
+                "success": False,
+                "exit_code": -1,
+                "output": None,
+                "error": f"Hermes profile '{profile}' timed out after {timeout} seconds (Circuit Breaker Tripped).",
+                "duration": timeout
+            }
+        except Exception as e:
+            return {
+                "success": False,
+                "exit_code": 1,
+                "output": None,
+                "error": str(e),
+                "duration": time.time() - start_time
+            }
 
 @traceable(name="orca_task_turn", run_type="chain")
 def run_orca_task(command: str, worktree: Optional[str] = None, timeout: int = DEFAULT_TIMEOUT_SECONDS) -> Dict[str, Any]:
@@ -193,38 +196,40 @@ def run_orca_task(command: str, worktree: Optional[str] = None, timeout: int = D
     args.extend(command.split())
 
     start_time = time.time()
-    try:
-        proc = subprocess.run(
-            args,
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-            shell=True
-        )
-        duration = time.time() - start_time
-        return {
-            "success": proc.returncode == 0,
-            "exit_code": proc.returncode,
-            "output": proc.stdout.strip(),
-            "error": proc.stderr.strip() if proc.returncode != 0 else None,
-            "duration": round(duration, 2)
-        }
-    except subprocess.TimeoutExpired:
-        return {
-            "success": False,
-            "exit_code": -1,
-            "output": None,
-            "error": f"Orca task timed out after {timeout} seconds.",
-            "duration": timeout
-        }
-    except Exception as e:
-        return {
-            "success": False,
-            "exit_code": 1,
-            "output": None,
-            "error": str(e),
-            "duration": time.time() - start_time
-        }
+    span = sentry_sdk.start_span(op="agent.turn", description="orca:task") if sentry_sdk else nullcontext()
+    with span:
+        try:
+            proc = subprocess.run(
+                args,
+                capture_output=True,
+                text=True,
+                timeout=timeout,
+                shell=True
+            )
+            duration = time.time() - start_time
+            return {
+                "success": proc.returncode == 0,
+                "exit_code": proc.returncode,
+                "output": proc.stdout.strip(),
+                "error": proc.stderr.strip() if proc.returncode != 0 else None,
+                "duration": round(duration, 2)
+            }
+        except subprocess.TimeoutExpired:
+            return {
+                "success": False,
+                "exit_code": -1,
+                "output": None,
+                "error": f"Orca task timed out after {timeout} seconds.",
+                "duration": timeout
+            }
+        except Exception as e:
+            return {
+                "success": False,
+                "exit_code": 1,
+                "output": None,
+                "error": str(e),
+                "duration": time.time() - start_time
+            }
 
 @traceable(name="cross_agent_dispatch", run_type="chain")
 def dispatch(
@@ -249,31 +254,50 @@ def dispatch(
         payload={"instruction": instruction, "target": profile_or_target}
     )
 
-    # 2. Execute target runtime
-    if target_agent == "hermes":
-        result = run_hermes_task(profile=profile_or_target, prompt=instruction, timeout=timeout)
-    elif target_agent == "orca":
-        result = run_orca_task(command=instruction, worktree=profile_or_target, timeout=timeout)
-    else:
-        result = {
-            "success": False,
-            "exit_code": 1,
-            "error": f"Unsupported target agent '{target_agent}'"
-        }
-
-    # 3. Update audit log
-    state = "completed" if result.get("success") else "failed"
-    record_handoff_state(
-        task_id=task_id,
-        source=source_agent,
-        target=target_agent,
-        handoff_type=handoff_type,
-        state=state,
-        payload=result,
-        error_message=result.get("error")
+    tracer = (
+        sentry_sdk.start_transaction(
+            op="agent.dispatch",
+            name=f"dispatch:{source_agent}->{target_agent}"
+        )
+        if sentry_sdk
+        else nullcontext()
     )
-    
-    return result
+
+    with tracer:
+        if sentry_sdk:
+            sentry_sdk.set_tag("task_id", task_id)
+            sentry_sdk.set_tag("source_agent", source_agent)
+            sentry_sdk.set_tag("target_agent", target_agent)
+            sentry_sdk.set_tag("handoff_type", handoff_type)
+
+        # 2. Execute target runtime
+        if target_agent == "hermes":
+            result = run_hermes_task(profile=profile_or_target, prompt=instruction, timeout=timeout)
+        elif target_agent == "orca":
+            result = run_orca_task(command=instruction, worktree=profile_or_target, timeout=timeout)
+        else:
+            result = {
+                "success": False,
+                "exit_code": 1,
+                "error": f"Unsupported target agent '{target_agent}'"
+            }
+
+        # 3. Update audit log
+        state = "completed" if result.get("success") else "failed"
+        record_handoff_state(
+            task_id=task_id,
+            source=source_agent,
+            target=target_agent,
+            handoff_type=handoff_type,
+            state=state,
+            payload=result,
+            error_message=result.get("error")
+        )
+        
+        if sentry_sdk:
+            sentry_sdk.flush(timeout=2.0)
+
+        return result
 
 def main():
     parser = argparse.ArgumentParser(description="Ziaflow Cross-Agent Dispatch Bridge")

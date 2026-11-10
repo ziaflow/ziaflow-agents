@@ -10,9 +10,9 @@ Agents operating within this workspace must respect runtime boundaries and desig
 
 | Runtime / Engine | Location | Primary Responsibilities | Model Selection |
 | :--- | :--- | :--- | :--- |
-| **Cloud Hermes Gateway (Production)** | GCP `hermes-gateway` (`34.70.205.142`, `/root/.hermes`) | 24/7 background daemon, cron briefings, scheduled triage, mobile chat gateway (Telegram/Slack). Multiplexes 6 live profiles. | `coordinator` (`gpt-6.1-sol`), `triage` (`qwen3.5:4b`), `analytics-monitor` (`gemini-3.8-flash`), `inbox-superhuman` (`gemini-3.8-flash`), `sales-leads` (`gemini-3.8-flash`), `web-engineer` (`gpt-6.1-sol`). |
-| **Hermes Gateway (Local Daemon)** | `AppData\Local\hermes` | Local testing, profile staging, and rapid desktop triage. | Mirror of `ziaflow-agents\ziaflow-hermes\profiles\`. |
-| **Antigravity Engine** | `c:\Users\jerem\Agents` | Deep codebase reasoning, multi-agent teamwork subagents, terminal sandboxing, MCP integrations, architectural changes. | Gemini 3.8 Pro, Claude 3.7 Sonnet, Codex. |
+| **Cloud Hermes Gateway (Production)** | GCP `hermes-gateway` (`34.70.205.142`, `/root/.hermes`) | 24/7 background daemon, cron briefings, scheduled triage, mobile chat gateway (Telegram/Slack). Multiplexes 10 live profiles: `coordinator` (Lead Orchestrator), `web-engineer`, `copywriter`, `finance-billing`, `project-manager`, `seo-bot`, `sales-leads`, `inbox-superhuman`, `analytics-monitor`, `triage`. | Tier 1-3 models (Codex Sol/Luna, Gemini 3.8 Flash/Pro, Ollama). |
+| **Hermes Gateway (Local Daemon)** | `AppData\Local\hermes` | Interactive daytime assistant at the laptop, real-time command dispatch, profile staging. | Mirror of `ziaflow-agents\ziaflow-hermes\profiles\` via NTFS Directory Junctions. |
+| **Antigravity Engine** | `c:\Users\jerem\Agents` | Deep codebase reasoning, multi-agent teamwork subagents, terminal sandboxing, MCP integrations (`hermes-fleet`), architectural changes. | Gemini 3.8 Pro, Claude 3.7 Sonnet, Codex. |
 | **Orca Runtime** | `~/.hermes` | Desktop automation, GUI workflows, isolated sandbox interactions. **Must remain decoupled** from global Hermes. | Local/Cloud as selected in Orca UI. |
 | **Ollama Local Engine** | `127.0.0.1:11434` | Zero-cost local heartbeats, rapid triage, fallback inference. | `qwen3.5:4b`, `qwen3-coder:latest`, `gemma4:26b`. |
 

@@ -10,11 +10,34 @@ async function main() {
   }
 
   try {
-    Sentry.captureMessage("ZiaFlow Agents Engine Initialized", "info");
-    console.log("✓ Sentry info message queued.");
+    await Sentry.startSpan(
+      {
+        name: "Ziaflow Agents Engine Verification",
+        op: "test.verification",
+      },
+      async (span) => {
+        span?.setAttribute("agent.role", "engineering-subagent");
+        span?.setAttribute("system.platform", process.platform);
 
-    // Trigger a captured test exception
-    throw new Error("Sentry Test Error from ZiaFlow Agents project");
+        Sentry.captureMessage("ZiaFlow Agents Engine Initialized", "info");
+        console.log("✓ Sentry info message queued inside trace.");
+
+        // Child span for operation
+        await Sentry.startSpan(
+          {
+            name: "Agent Sub-Operation Step",
+            op: "agent.step",
+          },
+          async (subSpan) => {
+            subSpan?.setAttribute("step.action", "verify_tracing");
+            console.log("✓ Sentry nested trace span active.");
+          }
+        );
+
+        // Trigger a captured test exception within trace
+        throw new Error("Sentry Test Error from ZiaFlow Agents project");
+      }
+    );
   } catch (err) {
     const eventId = Sentry.captureException(err);
     console.log(`✓ Test exception captured. Event ID: ${eventId}`);

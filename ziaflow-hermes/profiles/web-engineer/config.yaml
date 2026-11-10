@@ -1,14 +1,18 @@
 model:
-  provider: openai-codex
-  default: gpt-6.1-sol
-  base_url: https://chatgpt.com/backend-api/codex
+  provider: gemini
+  default: gemini-3.8-flash
   aliases:
+    pro: gemini/gemini-3.8-pro
+    flash: gemini/gemini-3.8-flash
+    codex: openai-codex/gpt-6.1-sol
     local-coder: ollama/qwen3-coder:latest
     claude-haiku: openrouter/anthropic/claude-3-haiku
     perplexity: openrouter/perplexity/sonar
 fallback:
   - provider: gemini
-    model: gemini-2.5-pro
+    model: gemini-3.8-pro
+  - provider: custom
+    model: qwen3.5:4b
 display:
   interface: cli
   reasoning: true
