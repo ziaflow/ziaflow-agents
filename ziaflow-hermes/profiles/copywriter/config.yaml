@@ -13,30 +13,30 @@ auth:
   codex_login_flow: device_code
 auxiliary:
   approval:
-    model: gemini-2.5-flash
+    model: gemini-3.8-flash
     provider: gemini
   compression:
-    model: gemini-2.5-flash
+    model: gemini-3.8-flash
     provider: gemini
   flush_memories:
-    model: gemini-2.5-flash
+    model: gemini-3.8-flash
     provider: gemini
   mcp:
-    model: gemini-2.5-flash
+    model: gemini-3.8-flash
     provider: gemini
   session_search:
-    model: gemini-2.5-flash
+    model: gemini-3.8-flash
     provider: gemini
   title_generation:
-    model: gemini-2.5-flash
+    model: gemini-3.8-flash
     provider: gemini
     model_upgrade_enabled: false
     prefer_fast_model: true
   vision:
-    model: gemini-2.5-flash
+    model: gemini-3.8-flash
     provider: gemini
   web_extract:
-    model: gemini-2.5-flash
+    model: gemini-3.8-flash
     provider: gemini
   background_review:
     enabled: false
@@ -50,7 +50,7 @@ compression:
   checkpoint_required: false
   codex_app_server_auto: native
   codex_gpt55_autoraise: true
-  codex_responses_compact_threshold:
+  codex_responses_compact_threshold: null
   codex_responses_native: false
   enabled: true
   hygiene_max_turn_hold_seconds: 10
@@ -121,7 +121,7 @@ kanban:
   review_dispatch: true
 local_runtime:
   enabled: true
-max_concurrent_sessions:
+max_concurrent_sessions: null
 memory:
   memory_char_limit: 2200
   memory_enabled: true
@@ -130,25 +130,25 @@ memory:
   user_char_limit: 1375
   user_profile_enabled: true
 model:
+  provider: openai-codex
+  default: gpt-5.6-luna
   api_mode: codex_responses
   base_url: https://chatgpt.com/backend-api/codex
-  default: gpt-5.6-luna
-  provider: openai-codex
   aliases:
     fast: openai-codex/gpt-5.6-luna
     balanced: openai-codex/gpt-5.6-terra
     heavy: openai-codex/gpt-6.1-sol
     local: custom/qwen3.5:4b
-    local-coder: ollama/qwen3-coder:latest
-    local-fast: ollama/qwen3.5:4b
-    local-heavy: ollama/gemma4:26b
     gemini-flash: gemini/gemini-3.8-flash
-    claude-haiku: openrouter/anthropic/claude-3-haiku
-    perplexity: openrouter/perplexity/sonar
+    local-coder: ollama/qwen3-coder:latest
 fallback_providers:
-  - provider: custom
-    model: qwen3.5:4b
-    base_url: http://127.0.0.1:11434/v1
+- provider: openai-codex
+  model: gpt-5.6-terra
+- provider: gemini
+  model: gemini-3.8-flash
+- provider: custom
+  model: qwen3.5:4b
+  base_url: http://127.0.0.1:11434/v1
 onboarding:
   run: false
   seen:
@@ -156,52 +156,32 @@ onboarding:
     busy_input_prompt: true
     openclaw_residue_cleanup: true
 platform_toolsets:
-  cli:
-    - a2a
-    - browser
-    - clarify
-    - code_execution
-    - connections
-    - cronjob
-    - delegation
-    - file
-    - image_gen
-    - kanban
-    - memory
-    - session_search
-    - terminal
-    - todo
-    - tts
-    - video
-    - video_gen
-    - vision
-    - web
-    - x_search
+  cli: []
   discord:
-    - hermes-discord
+  - hermes-discord
   google_chat:
-    - hermes-google_chat
+  - hermes-google_chat
   qqbot:
-    - hermes-qqbot
+  - hermes-qqbot
   signal:
-    - hermes-signal
+  - hermes-signal
   slack:
-    - hermes-slack
+  - hermes-slack
   teams:
-    - hermes-teams
+  - hermes-teams
   telegram:
-    - hermes-telegram
+  - hermes-telegram
   whatsapp:
-    - hermes-whatsapp
+  - hermes-whatsapp
   yuanbao:
-    - hermes-yuanbao
+  - hermes-yuanbao
 plugins:
   clone_timeout_seconds: 300
   enabled:
-    - agent-analytics
-    - agent-mail-gateway
-    - hermes-activity
-    - orca-status
+  - agent-analytics
+  - agent-mail-gateway
+  - hermes-activity
+  - orca-status
   disabled: []
 prompt_caching:
   cache_ttl: 5m
@@ -210,55 +190,55 @@ runtime:
 skills:
   creation_nudge_interval: 15
   disabled:
-    - airtable
-    - antigravity
-    - architecture-diagram
-    - arxiv
-    - ascii-video
-    - baoyu-infographic
-    - blocked-page-recovery
-    - box
-    - claude-code
-    - claude-design
-    - competitor-news-monitor
-    - design-md
-    - document-to-action-items
-    - docx
-    - gif-search
-    - google-workspace
-    - grounded-citations
-    - hermes-agent-skill-authoring
-    - himalaya
-    - humanizer
-    - inspecting-hermes-desktop-dom
-    - llm-wiki
-    - manim-video
-    - maps
-    - meeting-action-items
-    - node-inspect-debugger
-    - notion
-    - obsidian
-    - opencode
-    - p5js
-    - pdf
-    - popular-web-designs
-    - powerpoint
-    - product-price-monitor
-    - requesting-code-review
-    - sdlc-review
-    - simplify-code
-    - songsee
-    - songwriting-and-ai-music
-    - spike
-    - systematic-debugging
-    - teams-meeting-pipeline
-    - test-driven-development
-    - weekly-review-planning
-    - xlsx
-    - youtube-content
+  - airtable
+  - antigravity
+  - architecture-diagram
+  - arxiv
+  - ascii-video
+  - baoyu-infographic
+  - blocked-page-recovery
+  - box
+  - claude-code
+  - claude-design
+  - competitor-news-monitor
+  - design-md
+  - document-to-action-items
+  - docx
+  - gif-search
+  - google-workspace
+  - grounded-citations
+  - hermes-agent-skill-authoring
+  - himalaya
+  - humanizer
+  - inspecting-hermes-desktop-dom
+  - llm-wiki
+  - manim-video
+  - maps
+  - meeting-action-items
+  - node-inspect-debugger
+  - notion
+  - obsidian
+  - opencode
+  - p5js
+  - pdf
+  - popular-web-designs
+  - powerpoint
+  - product-price-monitor
+  - requesting-code-review
+  - sdlc-review
+  - simplify-code
+  - songsee
+  - songwriting-and-ai-music
+  - spike
+  - systematic-debugging
+  - teams-meeting-pipeline
+  - test-driven-development
+  - weekly-review-planning
+  - xlsx
+  - youtube-content
   auto_load:
-    - copywriting
-    - circuit-breaker
+  - copywriting
+  - circuit-breaker
 tools:
   tool_search:
     enabled: auto
@@ -292,13 +272,13 @@ terminal:
   lifetime_seconds: 300
   timeout: 180
   client_env_passthrough:
-    - ORCA_AGENT_PANE
-    - ORCA_AGENT_LAUNCH
-    - ORCA_TAB_ID
-    - ORCA_WORKTREE_ID
-    - ORCA_AGENT_HOOK_ENDPOINT
-    - ORCA_AGENT_HOOK_ENV
-    - ORCA_AGENT_HOOK_VERSION
+  - ORCA_AGENT_PANE
+  - ORCA_AGENT_LAUNCH
+  - ORCA_TAB_ID
+  - ORCA_WORKTREE_ID
+  - ORCA_AGENT_HOOK_ENDPOINT
+  - ORCA_AGENT_HOOK_ENV
+  - ORCA_AGENT_HOOK_VERSION
 tool_loop_guardrails:
   hard_stop_after:
     exact_failure: 5
@@ -311,8 +291,7 @@ tool_loop_guardrails:
     idempotent_no_progress: 2
     same_tool_failure: 3
   warnings_enabled: true
-toolsets:
-  - clarify
+toolsets: []
 updates:
   backup_keep: 5
   check: true
@@ -322,12 +301,12 @@ moa:
   presets:
     default:
       reference_models:
-        - provider: llamacpp
-          model: NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB
-          enabled: true
-        - provider: llamacpp
-          model: Qwen3.6-35B-A3B-UD-Q4_K_M
-          enabled: true
+      - provider: llamacpp
+        model: NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB
+        enabled: true
+      - provider: llamacpp
+        model: Qwen3.6-35B-A3B-UD-Q4_K_M
+        enabled: true
       aggregator:
         provider: ollama-launch
         model: qwen2.5-coder:7b
@@ -335,12 +314,12 @@ moa:
       fanout: user_turn
       enabled: false
   reference_models:
-    - provider: llamacpp
-      model: NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB
-      enabled: true
-    - provider: llamacpp
-      model: Qwen3.6-35B-A3B-UD-Q4_K_M
-      enabled: true
+  - provider: llamacpp
+    model: NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB
+    enabled: true
+  - provider: llamacpp
+    model: Qwen3.6-35B-A3B-UD-Q4_K_M
+    enabled: true
   aggregator:
     provider: ollama-launch
     model: qwen2.5-coder:7b
@@ -361,35 +340,35 @@ lsp:
   install_strategy: manual
 known_plugin_toolsets:
   cli:
-    - a2a
+  - a2a
 known_builtin_toolsets:
   cli:
-    - browser
-    - clarify
-    - code_execution
-    - computer_use
-    - connections
-    - context_engine
-    - cronjob
-    - delegation
-    - discord
-    - discord_admin
-    - file
-    - image_gen
-    - kanban
-    - memory
-    - session_search
-    - skills
-    - stt
-    - terminal
-    - todo
-    - tts
-    - video
-    - video_gen
-    - vision
-    - web
-    - x_search
-    - yuanbao
+  - browser
+  - clarify
+  - code_execution
+  - computer_use
+  - connections
+  - context_engine
+  - cronjob
+  - delegation
+  - discord
+  - discord_admin
+  - file
+  - image_gen
+  - kanban
+  - memory
+  - session_search
+  - skills
+  - stt
+  - terminal
+  - todo
+  - tts
+  - video
+  - video_gen
+  - vision
+  - web
+  - x_search
+  - yuanbao
 webapp:
   enabled: true
   host: 0.0.0.0
@@ -419,4 +398,8 @@ dashboard:
     secret: gGn26o5rKo0WWEprZIMVCN534hS0fkCgCHEUgKP0Mkk
 platform_hints:
   gui:
-    append: 'You are chatting with the user through Hermex, a native iPhone app for Hermes. Markdown renders. To send the user a file from this machine, write MEDIA:/absolute/path/to/file in your reply: images show inline, audio plays in the chat, video opens from a tile, and any other file arrives as a file the user can save or share. Send the file rather than asking the user to open a path.'
+    append: 'You are chatting with the user through Hermex, a native iPhone app for
+      Hermes. Markdown renders. To send the user a file from this machine, write MEDIA:/absolute/path/to/file
+      in your reply: images show inline, audio plays in the chat, video opens from
+      a tile, and any other file arrives as a file the user can save or share. Send
+      the file rather than asking the user to open a path.'

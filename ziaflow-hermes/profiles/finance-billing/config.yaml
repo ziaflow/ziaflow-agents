@@ -4,11 +4,16 @@ model:
   base_url: http://127.0.0.1:11434/v1
   aliases:
     fast: openai-codex/gpt-5.6-luna
-    balanced: openai-codex/gpt-5.6-terra
     heavy: openai-codex/gpt-6.1-sol
+    balanced: openai-codex/gpt-5.6-terra
+    gemini-flash: gemini/gemini-3.8-flash
+    local-coder: ollama/qwen3-coder:latest
+    local-heavy: ollama/gemma4:26b
 fallback_providers:
-  - provider: openai-codex
-    model: gpt-5.6-terra
+- provider: openai-codex
+  model: gpt-5.6-luna
+- provider: gemini
+  model: gemini-3.8-flash
 agent:
   api_max_retries: 2
 display:
@@ -19,57 +24,72 @@ safety:
   prohibit_direct_send: true
 skills:
   auto_load:
-    - circuit-breaker
+  - circuit-breaker
 tools:
   tool_search:
     enabled: auto
     listing: false
 _config_version: 53
 platform_toolsets:
-  cli:
-    - browser
-    - clarify
-    - code_execution
-    - connections
-    - cronjob
-    - delegation
-    - file
-    - image_gen
-    - memory
-    - session_search
-    - terminal
-    - todo
-    - tts
-    - vision
-    - web
+  cli: []
 known_plugin_toolsets:
   cli:
-    - a2a
+  - a2a
 known_builtin_toolsets:
   cli:
-    - browser
-    - clarify
-    - code_execution
-    - computer_use
-    - connections
-    - context_engine
-    - cronjob
-    - delegation
-    - discord
-    - discord_admin
-    - file
-    - image_gen
-    - kanban
-    - memory
-    - session_search
-    - skills
-    - stt
-    - terminal
-    - todo
-    - tts
-    - video
-    - video_gen
-    - vision
-    - web
-    - x_search
-    - yuanbao
+  - browser
+  - clarify
+  - code_execution
+  - computer_use
+  - connections
+  - context_engine
+  - cronjob
+  - delegation
+  - discord
+  - discord_admin
+  - file
+  - image_gen
+  - kanban
+  - memory
+  - session_search
+  - skills
+  - stt
+  - terminal
+  - todo
+  - tts
+  - video
+  - video_gen
+  - vision
+  - web
+  - x_search
+  - yuanbao
+toolsets: []
+auxiliary:
+  approval:
+    model: gemini-3.8-flash
+    provider: gemini
+  compression:
+    model: gemini-3.8-flash
+    provider: gemini
+  flush_memories:
+    model: gemini-3.8-flash
+    provider: gemini
+  mcp:
+    model: gemini-3.8-flash
+    provider: gemini
+  session_search:
+    model: gemini-3.8-flash
+    provider: gemini
+  title_generation:
+    model: gemini-3.8-flash
+    provider: gemini
+    model_upgrade_enabled: false
+    prefer_fast_model: true
+  vision:
+    model: gemini-3.8-flash
+    provider: gemini
+  web_extract:
+    model: gemini-3.8-flash
+    provider: gemini
+  background_review:
+    enabled: false

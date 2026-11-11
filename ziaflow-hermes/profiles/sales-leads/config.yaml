@@ -1,125 +1,129 @@
 model:
   provider: openai-codex
   default: gpt-5.6-luna
+  api_mode: codex_responses
+  base_url: https://chatgpt.com/backend-api/codex
   aliases:
-    local-coder: ollama/qwen3-coder:latest
-    local-fast: ollama/qwen3.5:4b
-    local-heavy: ollama/gemma4:26b
+    fast: openai-codex/gpt-5.6-luna
+    balanced: openai-codex/gpt-5.6-terra
+    heavy: openai-codex/gpt-6.1-sol
+    local: custom/qwen3.5:4b
     gemini-flash: gemini/gemini-3.8-flash
-    claude-haiku: openrouter/anthropic/claude-3-haiku
-    perplexity: openrouter/perplexity/sonar
+    local-coder: ollama/qwen3-coder:latest
 fallback_providers:
-  - provider: custom
-    model: qwen3.5:4b
-    base_url: http://127.0.0.1:11434/v1
-  - provider: gemini
-    model: gemini-2.5-flash
+- provider: openai-codex
+  model: gpt-5.6-terra
+- provider: gemini
+  model: gemini-3.8-flash
+- provider: custom
+  model: qwen3.5:4b
+  base_url: http://127.0.0.1:11434/v1
 display:
   interface: cli
   reasoning: true
 skills:
   external_dirs:
-    - C:/Users/jerem/AppData/Local/hermes/skills
+  - C:/Users/jerem/AppData/Local/hermes/skills
   auto_load:
-    - prospecting
-    - circuit-breaker
+  - prospecting
+  - circuit-breaker
   disabled:
-    - Agents Mail
-    - agent-seo-engine
-    - agentsmail
-    - airtable
-    - analytics
-    - analytics-growth-monitor
-    - antigravity
-    - apple-notes
-    - apple-reminders
-    - architecture-diagram
-    - arxiv
-    - ascii-video
-    - baoyu-infographic
-    - blocked-page-recovery
-    - box
-    - claude-code
-    - claude-design
-    - codebase-inspection
-    - codex
-    - competitor-news-monitor
-    - computer-use
-    - conversion-optimization
-    - copy-editing
-    - cro
-    - deploy-to-vercel
-    - design-md
-    - document-to-action-items
-    - docx
-    - dogfood
-    - email-inbox-triage
-    - email-sequence
-    - engineering-status-review
-    - findmy
-    - frontend-a11y
-    - gif-search
-    - github
-    - google-workspace
-    - grounded-citations
-    - hermes-agent-skill-authoring
-    - himalaya
-    - humanizer
-    - imessage
-    - impeccable
-    - inspecting-hermes-desktop-dom
-    - linear
-    - llm-wiki
-    - manim-video
-    - maps
-    - meeting-action-items
-    - microsoft-office
-    - node-inspect-debugger
-    - notion
-    - obsidian
-    - opencode
-    - orca-cli
-    - overnight-task-runner
-    - p5js
-    - pdf
-    - ponytail
-    - popular-web-designs
-    - powerpoint
-    - product-price-monitor
-    - project-coordinator
-    - python-debugpy
-    - requesting-code-review
-    - revenue-platform-operations
-    - sdlc-review
-    - seo
-    - seo-aeo-audit
-    - seo-audit
-    - seo-keyword-optimizer
-    - simplify-code
-    - songsee
-    - songwriting-and-ai-music
-    - spike
-    - superhuman-mail
-    - superhuman-setup
-    - superhuman-triage
-    - systematic-debugging
-    - teams-meeting-pipeline
-    - technical-seo-audit
-    - test-driven-development
-    - vercel-cli-with-tokens
-    - vercel-composition-patterns
-    - vercel-optimize
-    - vercel-react-best-practices
-    - vercel-react-native-skills
-    - vercel-react-view-transitions
-    - web-design-guidelines
-    - webapp-testing
-    - weekly-review-planning
-    - xlsx
-    - xurl
-    - youtube-content
-    - ziaflow-resources
-    - ziaflow-web-dev
+  - Agents Mail
+  - agent-seo-engine
+  - agentsmail
+  - airtable
+  - analytics
+  - analytics-growth-monitor
+  - antigravity
+  - apple-notes
+  - apple-reminders
+  - architecture-diagram
+  - arxiv
+  - ascii-video
+  - baoyu-infographic
+  - blocked-page-recovery
+  - box
+  - claude-code
+  - claude-design
+  - codebase-inspection
+  - codex
+  - competitor-news-monitor
+  - computer-use
+  - conversion-optimization
+  - copy-editing
+  - cro
+  - deploy-to-vercel
+  - design-md
+  - document-to-action-items
+  - docx
+  - dogfood
+  - email-inbox-triage
+  - email-sequence
+  - engineering-status-review
+  - findmy
+  - frontend-a11y
+  - gif-search
+  - github
+  - google-workspace
+  - grounded-citations
+  - hermes-agent-skill-authoring
+  - himalaya
+  - humanizer
+  - imessage
+  - impeccable
+  - inspecting-hermes-desktop-dom
+  - linear
+  - llm-wiki
+  - manim-video
+  - maps
+  - meeting-action-items
+  - microsoft-office
+  - node-inspect-debugger
+  - notion
+  - obsidian
+  - opencode
+  - orca-cli
+  - overnight-task-runner
+  - p5js
+  - pdf
+  - ponytail
+  - popular-web-designs
+  - powerpoint
+  - product-price-monitor
+  - project-coordinator
+  - python-debugpy
+  - requesting-code-review
+  - revenue-platform-operations
+  - sdlc-review
+  - seo
+  - seo-aeo-audit
+  - seo-audit
+  - seo-keyword-optimizer
+  - simplify-code
+  - songsee
+  - songwriting-and-ai-music
+  - spike
+  - superhuman-mail
+  - superhuman-setup
+  - superhuman-triage
+  - systematic-debugging
+  - teams-meeting-pipeline
+  - technical-seo-audit
+  - test-driven-development
+  - vercel-cli-with-tokens
+  - vercel-composition-patterns
+  - vercel-optimize
+  - vercel-react-best-practices
+  - vercel-react-native-skills
+  - vercel-react-view-transitions
+  - web-design-guidelines
+  - webapp-testing
+  - weekly-review-planning
+  - xlsx
+  - xurl
+  - youtube-content
+  - ziaflow-resources
+  - ziaflow-web-dev
 safety:
   max_turns: 3
   require_confirmation_for_campaign_enrollment: true
@@ -132,78 +136,96 @@ mcp_servers:
     enabled: false
     tools:
       exclude:
-        - close_product_knowledge_search
-        - customized_builtin_labels
-        - search
-        - fetch
-        - paginate_search
-        - enrich_field
-        - schedule_voice_agent_call
-        - apply_voice_agent_update
-        - propose_voice_agent_update
-        - find_voice_agents
-        - find_agent_configs
-        - get_voice_agents
-        - get_voice_agent_overview_report
-        - get_voice_agent_performance_report
+      - close_product_knowledge_search
+      - customized_builtin_labels
+      - search
+      - fetch
+      - paginate_search
+      - enrich_field
+      - schedule_voice_agent_call
+      - apply_voice_agent_update
+      - propose_voice_agent_update
+      - find_voice_agents
+      - find_agent_configs
+      - get_voice_agents
+      - get_voice_agent_overview_report
+      - get_voice_agent_performance_report
   composio:
     url: https://connect.composio.dev/mcp
     enabled: false
 agent:
   api_max_retries: 2
   disabled_toolsets:
-    - code_execution
-    - computer_use
-    - image_gen
-    - tts
-    - video
-    - video_gen
+  - code_execution
+  - computer_use
+  - image_gen
+  - tts
+  - video
+  - video_gen
 tools:
   tool_search:
     enabled: auto
     listing: false
 platform_toolsets:
-  cli:
-    - browser
-    - clarify
-    - connections
-    - cronjob
-    - delegation
-    - file
-    - memory
-    - session_search
-    - terminal
-    - todo
-    - vision
-    - web
+  cli: []
 known_plugin_toolsets:
   cli:
-    - a2a
+  - a2a
 known_builtin_toolsets:
   cli:
-    - browser
-    - clarify
-    - code_execution
-    - computer_use
-    - connections
-    - context_engine
-    - cronjob
-    - delegation
-    - discord
-    - discord_admin
-    - file
-    - image_gen
-    - kanban
-    - memory
-    - session_search
-    - skills
-    - stt
-    - terminal
-    - todo
-    - tts
-    - video
-    - video_gen
-    - vision
-    - web
-    - x_search
-    - yuanbao
+  - browser
+  - clarify
+  - code_execution
+  - computer_use
+  - connections
+  - context_engine
+  - cronjob
+  - delegation
+  - discord
+  - discord_admin
+  - file
+  - image_gen
+  - kanban
+  - memory
+  - session_search
+  - skills
+  - stt
+  - terminal
+  - todo
+  - tts
+  - video
+  - video_gen
+  - vision
+  - web
+  - x_search
+  - yuanbao
+toolsets: []
+auxiliary:
+  approval:
+    model: gemini-3.8-flash
+    provider: gemini
+  compression:
+    model: gemini-3.8-flash
+    provider: gemini
+  flush_memories:
+    model: gemini-3.8-flash
+    provider: gemini
+  mcp:
+    model: gemini-3.8-flash
+    provider: gemini
+  session_search:
+    model: gemini-3.8-flash
+    provider: gemini
+  title_generation:
+    model: gemini-3.8-flash
+    provider: gemini
+    model_upgrade_enabled: false
+    prefer_fast_model: true
+  vision:
+    model: gemini-3.8-flash
+    provider: gemini
+  web_extract:
+    model: gemini-3.8-flash
+    provider: gemini
+  background_review:
+    enabled: false

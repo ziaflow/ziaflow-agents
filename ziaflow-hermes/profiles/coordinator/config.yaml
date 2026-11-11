@@ -1,14 +1,14 @@
 model:
-  default: qwen3.5:4b
   provider: custom
+  default: qwen3.5:4b
   base_url: http://127.0.0.1:11434/v1
   aliases:
-    local-coder: ollama/qwen3-coder:latest
-    local-fast: ollama/qwen3.5:4b
-    local-heavy: ollama/gemma4:26b
+    fast: openai-codex/gpt-5.6-luna
+    heavy: openai-codex/gpt-6.1-sol
+    balanced: openai-codex/gpt-5.6-terra
     gemini-flash: gemini/gemini-3.8-flash
-    claude-haiku: openrouter/anthropic/claude-3-haiku
-    perplexity: openrouter/perplexity/sonar
+    local-coder: ollama/qwen3-coder:latest
+    local-heavy: ollama/gemma4:26b
 _config_version: 53
 platform_hints:
   gui:
@@ -159,27 +159,39 @@ skills:
   - ziaflow-resources
   - ziaflow-web-dev
 auxiliary:
-  compression:
-    provider: gemini
-    model: gemini-2.5-flash
-  flush_memories:
-    provider: gemini
-    model: gemini-2.5-flash
-  session_search:
-    provider: gemini
-    model: gemini-2.5-flash
-  title_generation:
-    provider: gemini
-    model: gemini-2.5-flash
   approval:
+    model: gemini-3.8-flash
     provider: gemini
-    model: gemini-2.5-flash
+  compression:
+    model: gemini-3.8-flash
+    provider: gemini
+  flush_memories:
+    model: gemini-3.8-flash
+    provider: gemini
+  mcp:
+    model: gemini-3.8-flash
+    provider: gemini
+  session_search:
+    model: gemini-3.8-flash
+    provider: gemini
+  title_generation:
+    model: gemini-3.8-flash
+    provider: gemini
+    model_upgrade_enabled: false
+    prefer_fast_model: true
+  vision:
+    model: gemini-3.8-flash
+    provider: gemini
+  web_extract:
+    model: gemini-3.8-flash
+    provider: gemini
+  background_review:
+    enabled: false
 fallback_providers:
-- provider: custom
-  model: qwen3.5:4b
-  base_url: http://127.0.0.1:11434/v1
+- provider: openai-codex
+  model: gpt-5.6-luna
 - provider: gemini
-  model: gemini-2.5-flash
+  model: gemini-3.8-flash
 compression:
   protect_last_n: 8
   threshold: 0.4
@@ -188,20 +200,7 @@ tools:
     enabled: auto
     listing: false
 platform_toolsets:
-  cli:
-  - browser
-  - clarify
-  - code_execution
-  - connections
-  - cronjob
-  - delegation
-  - file
-  - memory
-  - session_search
-  - skills
-  - terminal
-  - todo
-  - web
+  cli: []
 known_plugin_toolsets:
   cli:
   - a2a
@@ -233,3 +232,4 @@ known_builtin_toolsets:
   - web
   - x_search
   - yuanbao
+toolsets: []
