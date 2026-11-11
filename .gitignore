@@ -446,3 +446,4 @@ ziaflow-hermes/**/.codex_gpt55_autoraise_notice
 langgraph_server/.env
 langgraph_server/.venv/
 langgraph_server/__pycache__/
+.worktrees/

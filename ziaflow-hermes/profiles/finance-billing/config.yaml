@@ -15,9 +15,16 @@ display:
   interface: cli
   reasoning: false
 safety:
-  max_turns: 6
+  max_turns: 3
   prohibit_direct_send: true
-_config_version: 52
+skills:
+  auto_load:
+    - circuit-breaker
+tools:
+  tool_search:
+    enabled: auto
+    listing: false
+_config_version: 53
 platform_toolsets:
   cli:
     - browser

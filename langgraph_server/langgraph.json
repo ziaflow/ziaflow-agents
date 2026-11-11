@@ -1,0 +1,8 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "coordinator": "./src/coordinator_graph.py:graph",
+    "fleet": "./src/fleet_graph.py:graph"
+  },
+  "env": ".env"
+}

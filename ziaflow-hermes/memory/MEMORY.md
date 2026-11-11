@@ -39,11 +39,10 @@
 - `analytics-monitor`: Continuous website traffic, SEO positions, and conversion telemetry (Vercel, GA4, GSC, OpenSEO).
 
 ## 5. Unified Shared Knowledge & Data Repository (`ziaflow-hermes/data/`)
-All agents must query and cite this central repository rather than guessing:
-- **SEO & Search Console Data:** `data/seo/gsc-daily-2026-08-04_2026-11-03.csv`, `data/seo/gsc-summary-2026-08-04_2026-11-03.json`, `data/seo/gsc-top-queries-2026-10-07_2026-11-03.json`, `data/seo/clarity-telemetry-audit.md`
-- **Marketing Intelligence:** `data/marketing/marketing-intelligence.md` (Striking distance targets, regional Phoenix/Arizona priorities, content roadmap)
-- **Sales Playbook:** `data/sales/sales-pipeline-playbook.md` (Close CRM stages, deal sizing, lead progression rules)
-- **Measurement & Governance:** `data/analytics/measurement-model.md` (GTM container `GTM-5Q2JZPVG`, QA mode filtering, conversion triggers)
+Load only `data/index.yaml` first. It contains source, owner, reporting period,
+refresh time, evidence type, and file location. Fetch a referenced dataset only
+when the task needs it. Treat `unpopulated` entries as “data unavailable,” never
+as zero. Only the designated writer updates a dataset; other agents propose changes.
 
 ## 6. Context Management & Session Handoff Protocol
 - **Permanent Rule:** Whenever concluding long sessions, preparing for `/new`, or when context grows heavy, always compact state and discoveries into `SESSION_HANDOFF.md` at the project root (`c:\Users\jerem\Agents\SESSION_HANDOFF.md`).

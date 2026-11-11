@@ -27,7 +27,7 @@ telegram:
   enabled: true
   role: primary_gateway
 safety:
-  max_turns: 6
+  max_turns: 3
   prohibit_direct_destructive_commands: true
 agent:
   api_max_retries: 2
@@ -145,7 +145,11 @@ skills:
     - youtube-content
     - ziaflow-resources
     - ziaflow-web-dev
-_config_version: 52
+_config_version: 53
+tools:
+  tool_search:
+    enabled: auto
+    listing: false
 platform_toolsets:
   cli:
     - clarify

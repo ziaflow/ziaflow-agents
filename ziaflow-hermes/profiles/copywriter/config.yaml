@@ -1,8 +1,8 @@
-_config_version: 52
+_config_version: 53
 agent:
   api_max_retries: 2
   fast_auto_seconds: 60
-  max_turns: 8
+  max_turns: 3
   reasoning_effort: low
   service_tier: ''
   verbose: false
@@ -13,31 +13,31 @@ auth:
   codex_login_flow: device_code
 auxiliary:
   approval:
-    model: gpt-5.6-terra
-    provider: openai-codex
+    model: gemini-2.5-flash
+    provider: gemini
   compression:
-    model: gpt-5.6-luna
-    provider: openai-codex
+    model: gemini-2.5-flash
+    provider: gemini
   flush_memories:
-    model: gpt-5.6-luna
-    provider: openai-codex
+    model: gemini-2.5-flash
+    provider: gemini
   mcp:
-    model: gpt-5.6-terra
-    provider: openai-codex
+    model: gemini-2.5-flash
+    provider: gemini
   session_search:
-    model: gpt-5.6-luna
-    provider: openai-codex
+    model: gemini-2.5-flash
+    provider: gemini
   title_generation:
-    model: gpt-5.6-luna
-    provider: openai-codex
+    model: gemini-2.5-flash
+    provider: gemini
     model_upgrade_enabled: false
     prefer_fast_model: true
   vision:
-    model: gpt-6.1-sol
-    provider: openai-codex
+    model: gemini-2.5-flash
+    provider: gemini
   web_extract:
-    model: gpt-5.6-terra
-    provider: openai-codex
+    model: gemini-2.5-flash
+    provider: gemini
   background_review:
     enabled: false
 browser:
@@ -132,7 +132,7 @@ memory:
 model:
   api_mode: codex_responses
   base_url: https://chatgpt.com/backend-api/codex
-  default: gpt-6.1-sol
+  default: gpt-5.6-luna
   provider: openai-codex
   aliases:
     fast: openai-codex/gpt-5.6-luna
@@ -258,9 +258,11 @@ skills:
     - youtube-content
   auto_load:
     - copywriting
-    - writing-guidelines
-    - cro
     - circuit-breaker
+tools:
+  tool_search:
+    enabled: auto
+    listing: false
 streaming:
   enabled: false
 stt:
@@ -353,7 +355,7 @@ mcp_servers:
   vercel:
     url: https://mcp.vercel.com
     auth: oauth
-    enabled: true
+    enabled: false
 lsp:
   enabled: false
   install_strategy: manual

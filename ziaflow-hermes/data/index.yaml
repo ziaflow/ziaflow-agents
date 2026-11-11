@@ -1,0 +1,80 @@
+version: 1
+policy:
+  default_access: read
+  unpopulated_result: data unavailable
+  credentials_allowed: false
+  customer_records_allowed: false
+  task_queue: separate
+datasets:
+  - id: analytics-measurement-model
+    evidence_type: reference
+    status: verified_file
+    owner: analytics-monitor
+    writer: analytics-monitor
+    source: internal measurement governance
+    reporting_period: null
+    last_refresh: null
+    path: data/analytics/measurement-model.md
+  - id: marketing-intelligence
+    evidence_type: recommendation
+    status: verified_file
+    owner: coordinator
+    writer: coordinator
+    source: internal marketing analysis
+    reporting_period: null
+    last_refresh: null
+    path: data/marketing/marketing-intelligence.md
+  - id: sales-pipeline-playbook
+    evidence_type: reference
+    status: verified_file
+    owner: sales-leads
+    writer: sales-leads
+    source: internal sales operations
+    reporting_period: null
+    last_refresh: null
+    path: data/sales/sales-pipeline-playbook.md
+  - id: gsc-daily
+    evidence_type: observed
+    status: verified_file
+    owner: analytics-monitor
+    writer: analytics-monitor
+    source: Google Search Console
+    property: null
+    filters: null
+    dimensions: [date]
+    reporting_period: {start: 2026-08-04, end: 2026-11-03}
+    last_refresh: null
+    path: data/seo/gsc-daily-2026-08-04_2026-11-03.csv
+  - id: gsc-summary
+    evidence_type: observed
+    status: verified_file
+    owner: analytics-monitor
+    writer: analytics-monitor
+    source: Google Search Console
+    property: null
+    filters: null
+    dimensions: []
+    reporting_period: {start: 2026-08-04, end: 2026-11-03}
+    last_refresh: null
+    path: data/seo/gsc-summary-2026-08-04_2026-11-03.json
+  - id: gsc-top-queries
+    evidence_type: observed
+    status: verified_file
+    owner: seo-bot
+    writer: analytics-monitor
+    source: Google Search Console
+    property: null
+    filters: null
+    dimensions: [query]
+    reporting_period: {start: 2026-10-07, end: 2026-11-03}
+    last_refresh: null
+    path: data/seo/gsc-top-queries-2026-10-07_2026-11-03.json
+  - id: clarity-telemetry-audit
+    evidence_type: mixed
+    status: verified_file
+    owner: analytics-monitor
+    writer: analytics-monitor
+    source: internal telemetry audit
+    reporting_period: null
+    last_refresh: null
+    path: data/seo/clarity-telemetry-audit.md
