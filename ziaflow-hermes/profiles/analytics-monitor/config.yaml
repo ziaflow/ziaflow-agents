@@ -136,3 +136,9 @@ agent:
   - video
   - video_gen
 _config_version: 52
+mcp_servers:
+  composio:
+    url: https://connect.composio.dev/mcp
+    headers:
+      x-consumer-api-key: ck_nzeAvXdKJ984QWoDfkZf
+    enabled: true

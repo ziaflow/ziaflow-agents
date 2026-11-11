@@ -144,6 +144,11 @@ mcp_servers:
       - get_voice_agents
       - get_voice_agent_overview_report
       - get_voice_agent_performance_report
+  composio:
+    url: https://connect.composio.dev/mcp
+    headers:
+      x-consumer-api-key: ck_nzeAvXdKJ984QWoDfkZf
+    enabled: true
 agent:
   disabled_toolsets:
   - code_execution

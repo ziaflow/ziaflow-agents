@@ -7,99 +7,99 @@ model:
     claude-haiku: openrouter/anthropic/claude-3-haiku
     perplexity: openrouter/perplexity/sonar
 fallback:
-  - provider: gemini
-    model: gemini-2.5-pro
+- provider: gemini
+  model: gemini-2.5-pro
 display:
   interface: cli
   reasoning: true
 skills:
   external_dirs:
-    - C:/Users/jerem/AppData/Local/hermes/skills
+  - C:/Users/jerem/AppData/Local/hermes/skills
   auto_load:
-    - ziaflow-web-dev
-    - circuit-breaker
-    - ponytail
+  - ziaflow-web-dev
+  - circuit-breaker
+  - ponytail
   disabled:
-    - Agents Mail
-    - agent-seo-engine
-    - agentsmail
-    - airtable
-    - analytics
-    - analytics-growth-monitor
-    - antigravity
-    - apple-notes
-    - apple-reminders
-    - architecture-diagram
-    - arxiv
-    - ascii-video
-    - baoyu-infographic
-    - box
-    - claude-code
-    - claude-design
-    - close-crm-sync
-    - competitor-news-monitor
-    - computer-use
-    - conversion-optimization
-    - copy-editing
-    - copywriting
-    - cro
-    - customer-io-journeys
-    - design-md
-    - document-to-action-items
-    - docx
-    - email-inbox-triage
-    - email-sequence
-    - engineering-status-review
-    - findmy
-    - gif-search
-    - google-workspace
-    - grounded-citations
-    - hermes-agent-skill-authoring
-    - himalaya
-    - humanizer
-    - imessage
-    - impeccable
-    - inspecting-hermes-desktop-dom
-    - lead-pipeline-auditor
-    - linear
-    - llm-wiki
-    - manim-video
-    - maps
-    - meeting-action-items
-    - microsoft-office
-    - node-inspect-debugger
-    - notion
-    - obsidian
-    - opencode
-    - orca-cli
-    - overnight-task-runner
-    - p5js
-    - pdf
-    - popular-web-designs
-    - powerpoint
-    - product-price-monitor
-    - project-coordinator
-    - python-debugpy
-    - revenue-platform-operations
-    - sdlc-review
-    - seo
-    - seo-aeo-audit
-    - seo-audit
-    - seo-keyword-optimizer
-    - songsee
-    - songwriting-and-ai-music
-    - superhuman-mail
-    - superhuman-setup
-    - superhuman-triage
-    - teams-meeting-pipeline
-    - technical-seo-audit
-    - vercel-react-native-skills
-    - weekly-review-planning
-    - writing-guidelines
-    - xlsx
-    - xurl
-    - youtube-content
-    - ziaflow-resources
+  - Agents Mail
+  - agent-seo-engine
+  - agentsmail
+  - airtable
+  - analytics
+  - analytics-growth-monitor
+  - antigravity
+  - apple-notes
+  - apple-reminders
+  - architecture-diagram
+  - arxiv
+  - ascii-video
+  - baoyu-infographic
+  - box
+  - claude-code
+  - claude-design
+  - close-crm-sync
+  - competitor-news-monitor
+  - computer-use
+  - conversion-optimization
+  - copy-editing
+  - copywriting
+  - cro
+  - customer-io-journeys
+  - design-md
+  - document-to-action-items
+  - docx
+  - email-inbox-triage
+  - email-sequence
+  - engineering-status-review
+  - findmy
+  - gif-search
+  - google-workspace
+  - grounded-citations
+  - hermes-agent-skill-authoring
+  - himalaya
+  - humanizer
+  - imessage
+  - impeccable
+  - inspecting-hermes-desktop-dom
+  - lead-pipeline-auditor
+  - linear
+  - llm-wiki
+  - manim-video
+  - maps
+  - meeting-action-items
+  - microsoft-office
+  - node-inspect-debugger
+  - notion
+  - obsidian
+  - opencode
+  - orca-cli
+  - overnight-task-runner
+  - p5js
+  - pdf
+  - popular-web-designs
+  - powerpoint
+  - product-price-monitor
+  - project-coordinator
+  - python-debugpy
+  - revenue-platform-operations
+  - sdlc-review
+  - seo
+  - seo-aeo-audit
+  - seo-audit
+  - seo-keyword-optimizer
+  - songsee
+  - songwriting-and-ai-music
+  - superhuman-mail
+  - superhuman-setup
+  - superhuman-triage
+  - teams-meeting-pipeline
+  - technical-seo-audit
+  - vercel-react-native-skills
+  - weekly-review-planning
+  - writing-guidelines
+  - xlsx
+  - xurl
+  - youtube-content
+  - ziaflow-resources
 terminal:
   working_dir: C:\Users\jerem\astro-wind-zf-test
   timeout: 300s
@@ -110,13 +110,17 @@ safety:
   prohibit_git_push_force: true
 platform_hints:
   gui:
-    append: 'You are chatting with the user through Hermex, a native iPhone app for Hermes. Markdown renders. To send the user a file from this machine, write MEDIA:/absolute/path/to/file in your reply: images show inline, audio plays in the chat, video opens from a tile, and any other file arrives as a file the user can save or share. Send the file rather than asking the user to open a path.'
+    append: 'You are chatting with the user through Hermex, a native iPhone app for
+      Hermes. Markdown renders. To send the user a file from this machine, write MEDIA:/absolute/path/to/file
+      in your reply: images show inline, audio plays in the chat, video opens from
+      a tile, and any other file arrives as a file the user can save or share. Send
+      the file rather than asking the user to open a path.'
 agent:
   disabled_toolsets:
-    - image_gen
-    - tts
-    - video
-    - video_gen
+  - image_gen
+  - tts
+  - video
+  - video_gen
 _config_version: 52
 mcp_servers:
   context7:
@@ -125,6 +129,11 @@ mcp_servers:
   clickup:
     url: https://mcp.clickup.com/mcp
     auth: oauth
+    enabled: true
+  composio:
+    url: https://connect.composio.dev/mcp
+    headers:
+      x-consumer-api-key: ck_nzeAvXdKJ984QWoDfkZf
     enabled: true
 browser:
   use_real_profile: true

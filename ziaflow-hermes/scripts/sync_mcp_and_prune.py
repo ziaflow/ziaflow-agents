@@ -15,10 +15,15 @@ ANTIGRAVITY_CONFIG_DIR = os.path.expanduser(r"~/.gemini")
 
 # Master MCP Catalog (Source of Truth for Ziaflow)
 SHARED_MCPS = {
+    "composio": {
+        "url": "https://connect.composio.dev/mcp",
+        "headers": {"x-consumer-api-key": "ck_nzeAvXdKJ984QWoDfkZf"},
+        "enabled": True
+    },
     "supabase": {
         "command": "npx",
         "args": ["-y", "@supabase/mcp-server"],
-        "env": {"SUPABASE_PROJECT_REF": "pjoxlhxghwugocuuhxsa"}
+        "env": {"SUPABASE_PROJECT_REF": "ruhnueopjedaywiqhpgi"}
     },
     "vercel": {
         "command": "npx",
@@ -42,19 +47,19 @@ PROFILE_TOOL_RULES = {
         "allowed_tools": ["terminal", "kanban", "skills"]
     },
     "web-engineer": {
-        "allowed_mcps": ["supabase", "vercel", "linear"],
+        "allowed_mcps": ["composio", "supabase", "vercel", "linear"],
         "allowed_tools": ["terminal", "file", "code_execution", "git", "kanban"]
     },
     "sales-leads": {
-        "allowed_mcps": ["close", "linear"],
+        "allowed_mcps": ["composio", "close", "linear"],
         "allowed_tools": ["terminal", "kanban"]
     },
     "inbox-superhuman": {
-        "allowed_mcps": ["superhuman"],
+        "allowed_mcps": ["composio", "superhuman"],
         "allowed_tools": ["terminal", "kanban"]
     },
     "coordinator": {
-        "allowed_mcps": ["linear", "superhuman"],
+        "allowed_mcps": ["composio", "linear", "superhuman"],
         "allowed_tools": ["kanban", "skills", "terminal"]
     }
 }
