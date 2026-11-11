@@ -1,4 +1,4 @@
-import * as Sentry from "@sentry/astro";
+import * as Sentry from "@sentry/node";
 
 try {
   process.loadEnvFile?.();
@@ -29,7 +29,18 @@ if (dsn) {
       }
 
       // Scrub sensitive keywords from breadcrumbs
-      const sensitiveKeywords = ["instruction", "prompt", "token", "password", "email", "secret", "payload", "key"];
+      const sensitiveKeywords = [
+        "instruction",
+        "prompt",
+        "token",
+        "password",
+        "email",
+        "secret",
+        "payload",
+        "key",
+        "auth",
+        "credential",
+      ];
       if (event.breadcrumbs && Array.isArray(event.breadcrumbs)) {
         for (const b of event.breadcrumbs) {
           if (b.message && sensitiveKeywords.some((k) => b.message.toLowerCase().includes(k))) {

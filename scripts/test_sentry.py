@@ -8,15 +8,15 @@ if os.path.exists(ca_cert):
 
 dsn = os.environ.get("SENTRY_DSN_HERMES") or os.environ.get("SENTRY_DSN")
 if not dsn:
-    # Try loading from .env
     env_file = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
     if os.path.exists(env_file):
         with open(env_file) as f:
             for line in f:
                 line = line.strip()
-                if line.startswith("SENTRY_DSN_HERMES="):
+                if line.startswith("SENTRY_DSN_HERMES=") or line.startswith("SENTRY_DSN="):
                     dsn = line.split("=", 1)[1].strip().strip('"\'')
-                    break
+                    if dsn:
+                        break
 
 if not dsn:
     print("Error: SENTRY_DSN_HERMES or SENTRY_DSN environment variable required.")
@@ -36,21 +36,20 @@ sentry_sdk.init(
     before_send=scrub_test_event,
 )
 
-print("Sentry initialized with Tracing enabled (traces_sample_rate=1.0).")
+print("[✓] Sentry initialized with Tracing enabled (traces_sample_rate=1.0).")
 
 with sentry_sdk.start_transaction(op="agent.execution", name="Ziaflow Agents Pipeline Verification"):
     with sentry_sdk.start_span(op="agent.task", description="Verification Step - Division Calculation") as span:
         span.set_data("component", "test_runner")
         span.set_data("runtime", "python")
-        print("Sentry transaction and span active. Triggering test exception...")
+        print("[✓] Sentry transaction and span active. Triggering test exception...")
 
         try:
             division_by_zero = 1 / 0
         except ZeroDivisionError as e:
             event_id = sentry_sdk.capture_exception(e)
-            print(f"Captured exception in Sentry trace! Event ID: {event_id}")
+            print(f"[✓] Captured exception in Sentry trace! Event ID: {event_id}")
 
-# Flush events to Sentry ingest endpoint
 print("Flushing Sentry transport buffer...")
 sentry_sdk.flush()
-print("Sentry trace & exception buffer flushed successfully.")
+print("[✓] Sentry trace & exception buffer flushed successfully.")
