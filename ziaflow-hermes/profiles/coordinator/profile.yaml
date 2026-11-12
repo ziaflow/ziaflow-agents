@@ -1,0 +1,3 @@
+description: 'Master Hermes Gateway orchestrator: schedules crons, dispatches tasks,
+  and coordinates multi-agent handoffs.'
+description_auto: false

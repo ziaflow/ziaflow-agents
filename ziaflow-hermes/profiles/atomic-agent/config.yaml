@@ -1,0 +1,31 @@
+model:
+  provider: ollama
+  default: qwen3.5:4b
+  aliases:
+    fast-cloud: gemini/gemini-2.5-flash
+    coder: ollama/qwen3-coder:latest
+mcp_servers:
+  composio:
+    url: https://connect.composio.dev/mcp
+    headers:
+      x-consumer-api-key: ck_nzeAvXdKJ984QWoDfkZf
+    enabled: true
+  context7:
+    url: https://mcp.context7.com/mcp
+    enabled: true
+skills:
+  external_dirs:
+  - C:/Users/jerem/AppData/Local/hermes/skills
+  - C:/Users/jerem/Agents/shared/skills
+  - C:/Users/jerem/Agents/.agents/skills
+  auto_load:
+  - circuit-breaker
+agent:
+  disabled_toolsets:
+  - image_gen
+  - video_gen
+  - video
+  - tts
+  - computer_use
+  api_max_retries: 2
+  max_turns: 6

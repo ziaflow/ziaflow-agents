@@ -1,0 +1,28 @@
+model:
+  provider: gemini
+  default: gemini-2.5-flash
+  aliases:
+    reasoning: openai-codex/gpt-6.1-sol
+mcp_servers:
+  composio:
+    url: https://connect.composio.dev/mcp
+    headers:
+      x-consumer-api-key: ck_nzeAvXdKJ984QWoDfkZf
+    enabled: true
+  context7:
+    url: https://mcp.context7.com/mcp
+    enabled: true
+skills:
+  external_dirs:
+  - C:/Users/jerem/AppData/Local/hermes/skills
+  - C:/Users/jerem/Agents/shared/skills
+  - C:/Users/jerem/Agents/.agents/skills
+  auto_load:
+  - circuit-breaker
+  - linear-workflow
+agent:
+  disabled_toolsets:
+  - tts
+  - video_gen
+  api_max_retries: 2
+  max_turns: 6

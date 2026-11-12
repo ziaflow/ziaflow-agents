@@ -1,0 +1,33 @@
+model:
+  provider: gemini
+  default: gemini-3.8-pro
+  aliases:
+    fast: gemini/gemini-2.5-flash
+    sonnet: openrouter/anthropic/claude-3.7-sonnet
+mcp_servers:
+  composio:
+    url: https://connect.composio.dev/mcp
+    headers:
+      x-consumer-api-key: ck_nzeAvXdKJ984QWoDfkZf
+    enabled: true
+  context7:
+    url: https://mcp.context7.com/mcp
+    enabled: true
+skills:
+  external_dirs:
+  - C:/Users/jerem/AppData/Local/hermes/skills
+  - C:/Users/jerem/Agents/shared/skills
+  - C:/Users/jerem/Agents/.agents/skills
+  auto_load:
+  - circuit-breaker
+  - writing-plans
+  - executing-plans
+  - ponytail
+agent:
+  disabled_toolsets:
+  - image_gen
+  - video_gen
+  - video
+  - tts
+  api_max_retries: 2
+  max_turns: 6

@@ -2,12 +2,7 @@ model:
   provider: gemini
   default: gemini-2.5-flash
   aliases:
-    local-coder: ollama/qwen3-coder:latest
-    local-fast: ollama/qwen3.5:4b
-    local-heavy: ollama/gemma4:26b
-    gemini-flash: gemini/gemini-2.5-flash
-    claude-haiku: openrouter/anthropic/claude-3-haiku
-    perplexity: openrouter/perplexity/sonar
+    heavy: openai-codex/gpt-6.1-sol
 fallback:
 - provider: openai
   model: gpt-4o
@@ -17,6 +12,8 @@ display:
 skills:
   external_dirs:
   - C:/Users/jerem/AppData/Local/hermes/skills
+  - C:/Users/jerem/Agents/shared/skills
+  - C:/Users/jerem/Agents/.agents/skills
   auto_load:
   - superhuman-triage
   - superhuman-mail
@@ -125,7 +122,18 @@ agent:
   - code_execution
   - computer_use
   - image_gen
-  - tts
-  - video
   - video_gen
+  - video
+  - tts
+  api_max_retries: 2
+  max_turns: 6
 _config_version: 52
+mcp_servers:
+  composio:
+    url: https://connect.composio.dev/mcp
+    headers:
+      x-consumer-api-key: ck_nzeAvXdKJ984QWoDfkZf
+    enabled: true
+  context7:
+    url: https://mcp.context7.com/mcp
+    enabled: true
