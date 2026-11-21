@@ -9,7 +9,7 @@ import sys
 import json
 import requests
 
-COMPOSIO_API_KEY = os.environ.get("COMPOSIO_API_KEY", "ck_nzeAvXdKJ984QWoDfkZf")
+COMPOSIO_API_KEY = os.environ.get("COMPOSIO_API_KEY", "")
 COMPOSIO_MCP_URL = "https://connect.composio.dev/mcp"
 
 def get_headers():

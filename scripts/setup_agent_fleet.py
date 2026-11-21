@@ -15,7 +15,7 @@ HERMES_HOME = Path("C:/Users/jerem/AppData/Local/hermes")
 COMPOSIO_MCP_CONFIG = {
     "url": "https://connect.composio.dev/mcp",
     "headers": {
-        "x-consumer-api-key": "ck_nzeAvXdKJ984QWoDfkZf"
+        "x-consumer-api-key": os.environ.get("COMPOSIO_API_KEY", "")
     },
     "enabled": True
 }

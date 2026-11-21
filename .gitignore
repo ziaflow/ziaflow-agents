@@ -407,6 +407,8 @@ skills/seo-keyword-optimizer/
 skills/technical-seo-audit/
 
 # Hermes Runtime State, Databases & Caches
+shared/nous_auth*
+shared/*.lock
 .env
 .env.local
 *.bak
