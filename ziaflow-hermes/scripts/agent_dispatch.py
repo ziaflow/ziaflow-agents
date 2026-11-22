@@ -388,7 +388,9 @@ def dispatch(
         }
 
     # 3. Update audit log
-    state = "completed" if result.get("success") else "failed"
+    # Queue acceptance is not evidence that Antigravity executed the work.
+    state = ("queued" if target_agent == "antigravity" else "completed") if result.get("success") else "failed"
+    result["handoff_state"] = state
     record_handoff_state(
         task_id=task_id,
         source=source_agent,
