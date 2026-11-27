@@ -20,7 +20,6 @@ import argparse
 import urllib.request
 import urllib.error
 import hashlib
-import re
 from typing import Dict, Any, Optional
 
 IS_WINDOWS = platform.system() == "Windows"
@@ -381,12 +380,15 @@ def handoff_request(method: str, query: str, data: Optional[Dict[str, Any]] = No
         return json.loads(response.read().decode())
 
 
-def safe_output(value: Any) -> str:
-    # shortcut: pattern redaction cannot identify every secret, use structured evidence for sensitive tasks.
-    text = str(value or "")[:4000]
-    text = re.sub(r'(?i)(bearer\s+|(?:api[_-]?key|token|password|secret)\s*[:=]\s*)[^\s,;]+', r'\1[REDACTED]', text)
-    text = re.sub(r'\b(?:sk-[A-Za-z0-9_-]{12,}|eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)\b', '[REDACTED]', text)
-    return text
+def structured_result(result: Dict[str, Any]) -> Dict[str, Any]:
+    exit_code = result.get("exit_code")
+    duration = result.get("duration")
+    return {
+        "success": result.get("success") is True,
+        "exit_code": exit_code if type(exit_code) is int and -255 <= exit_code <= 255 else None,
+        "duration": duration if type(duration) in (int, float) and 0 <= duration <= DEFAULT_TIMEOUT_SECONDS else None,
+        "output": "READY" if result.get("output") == "READY" else None,
+    }
 
 
 def claim_assignment(task_id: str, source: str, target: str, kind: str, profile: str,
@@ -440,7 +442,7 @@ def linear_writeback(claim: dict, issue: str) -> dict:
         return claim
     claim = rows[0]
     marker = f"[ziaflow-dispatch-result:{claim['id']}]"
-    body = f"{marker}\nExecution completed.\n\n{payload.get('output', '')}"
+    body = f"{marker}\nExecution completed.\n\n{payload.get('output') or ''}"
     orca = os.environ.get("ORCA_CLI_COMMAND") or ("orca" if IS_WINDOWS else "orca-ide")
     args = [orca, "linear", "comment", "add", issue, "--body-file", "-", "--json"]
     if previous == "retryable":
@@ -472,6 +474,7 @@ def dispatch(
     execution: str = "initial",
     linear_issue: Optional[str] = None,
     event_type: str = "assignment",
+    authorized: bool = False,
 ) -> Dict[str, Any]:
     """Dispatch and audit a task; queue acceptance is not execution success.
 
@@ -479,7 +482,7 @@ def dispatch(
     The CLI returns 2 for queue acceptance and 1 for dispatch failure.
     """
     _validate_timeout(timeout)
-    if event_type != "assignment" or "[ziaflow-dispatch-result:" in instruction:
+    if authorized is not True or event_type != "assignment" or "[ziaflow-dispatch-result:" in instruction:
         return {"success": False, "error": "Only authorized assignments can be dispatched"}
     if not task_id or not execution or (linear_issue and linear_issue != task_id):
         return {"success": False, "error": "Invalid assignment identity"}
@@ -520,8 +523,7 @@ def dispatch(
     # 3. Update audit log
     state = "queued" if result.get("status") == "queued" else ("completed" if result.get("success") else ("uncertain" if result.get("exit_code") == -1 else "failed"))
     payload = dict(claim["payload"])
-    payload.update({"success": result.get("success"), "exit_code": result.get("exit_code"),
-                    "duration": result.get("duration"), "output": safe_output(result.get("output"))})
+    payload.update(structured_result(result))
     try:
         claim = update_claim(claim, state, payload)
         if state == "completed" and linear_issue:
@@ -548,6 +550,7 @@ def main():
     parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SECONDS, help="Timeout in seconds")
     parser.add_argument("--execution", default="initial", help="Explicitly authorized execution identifier")
     parser.add_argument("--linear-issue", help="Original Linear issue ID for result comment")
+    parser.add_argument("--authorized", action="store_true", help="Assert this assignment was explicitly authorized")
 
     args = parser.parse_args()
     result = dispatch(
@@ -557,7 +560,7 @@ def main():
         handoff_type=args.type,
         profile_or_target=args.profile,
         instruction=args.prompt,
-        timeout=args.timeout, execution=args.execution, linear_issue=args.linear_issue
+        timeout=args.timeout, execution=args.execution, linear_issue=args.linear_issue, authorized=args.authorized
     )
 
     print(json.dumps(result, indent=2))

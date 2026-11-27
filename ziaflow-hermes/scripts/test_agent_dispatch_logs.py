@@ -35,7 +35,7 @@ class DispatchLogsTest(unittest.TestCase):
         secret = "person@example.com secret prompt response"
         claim = {"id": "claim", "state": "running", "retry_count": 0, "payload": {}}
         with mock.patch.object(logger, "info") as log, mock.patch.object(module, "claim_assignment", return_value=(claim, "claimed")), mock.patch.object(module, "update_claim", side_effect=lambda row, state, payload: dict(row, state=state, payload=payload)), mock.patch.object(module, "run_hermes_task", return_value={"success": False, "error": secret}):
-            module.dispatch(secret, secret, "hermes", secret, secret, secret)
+            module.dispatch(secret, secret, "hermes", secret, secret, secret, authorized=True)
         self.assertEqual(log.call_count, 2)
         self.assertEqual([call.kwargs["attributes"] for call in log.call_args_list], [
             {"dispatch.state": "running", "dispatch.target": "hermes"},
@@ -144,7 +144,7 @@ def offline_init(**kwargs):
     kwargs['transport'] = FileTransport()
     return original_init(**kwargs)
 sentry_sdk.init = offline_init
-sys.argv = [sys.argv[1], '--task-id', 'id', '--source', 'system', '--target', 'antigravity', '--type', 'test', '--profile', 'test', '--prompt', 'private']
+sys.argv = [sys.argv[1], '--task-id', 'id', '--source', 'system', '--target', 'antigravity', '--type', 'test', '--profile', 'test', '--prompt', 'private', '--authorized']
 runpy.run_path(sys.argv[0], run_name='__main__')
 """
             env = {key: value for key, value in os.environ.items() if key in ("SYSTEMROOT", "WINDIR", "PATH", "TEMP", "TMP")}
@@ -176,7 +176,7 @@ runpy.run_path(sys.argv[0], run_name='__main__')
         for target, result, expected in [("orca", {"success": True}, "completed"), ("antigravity", {"success": True, "status": "queued"}, "queued"), ("unexpected secret", {"success": False}, "failed")]:
             claim = {"id": "claim", "state": "running", "retry_count": 0, "payload": {}}
             with self.subTest(target=target), mock.patch.object(module, "claim_assignment", return_value=(claim, "claimed")), mock.patch.object(module, "update_claim", side_effect=lambda row, state, payload: dict(row, state=state, payload=payload)), mock.patch.object(module, "log_dispatch") as log, mock.patch.object(module, "run_orca_task", return_value=result), mock.patch.object(module, "run_antigravity_task", return_value=result):
-                module.dispatch("id", "system", target, "type", "profile", "prompt")
+                module.dispatch("id", "system", target, "type", "profile", "prompt", authorized=True)
                 self.assertEqual(log.call_args_list[-1].args, (expected, target))
         module.sentry_sdk = object()
         module.sentry_logs_enabled = True

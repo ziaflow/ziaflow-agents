@@ -56,7 +56,7 @@ class DispatchAcceptance(unittest.TestCase):
         self.store = Store()
         self.addCleanup(self.store.db.close)
         self.request = mock.patch.object(dispatcher, "handoff_request", side_effect=self.store.request)
-        self.request.start()
+        self.request_mock = self.request.start()
         self.addCleanup(self.request.stop)
         self.execution = mock.patch.object(dispatcher, "run_hermes_task", return_value={
             "success": True, "exit_code": 0, "output": "READY", "duration": 0})
@@ -64,6 +64,7 @@ class DispatchAcceptance(unittest.TestCase):
         self.addCleanup(self.execution.stop)
 
     def dispatch(self, **kwargs):
+        kwargs.setdefault("authorized", True)
         return dispatcher.dispatch("ZIA-12", "system", "hermes", "read-only",
                                    "coordinator", "echo READY", **kwargs)
 
@@ -99,6 +100,12 @@ class DispatchAcceptance(unittest.TestCase):
         self.dispatch(event_type="comment")
         self.assertEqual(self.execute.call_count, 0)
 
+    def test_missing_authorization_does_not_claim_or_execute(self):
+        result = self.dispatch(authorized=False)
+        self.assertFalse(result["success"])
+        self.request_mock.assert_not_called()
+        self.execute.assert_not_called()
+
     def test_missing_claim_store_fails_closed(self):
         self.request.stop()
         with mock.patch.object(dispatcher, "handoff_request", side_effect=OSError()):
@@ -128,10 +135,22 @@ class DispatchAcceptance(unittest.TestCase):
         self.assertIn("READY", write.call_args.kwargs["input"])
         self.assertEqual(self.store.row()["payload"]["writeback"], "sent")
 
-    def test_secret_patterns_are_redacted(self):
-        self.execute.return_value["output"] = "READY token=private-value"
+    def test_ambiguous_write_without_replay_id_stops(self):
+        response = {"ok": False, "error": {"code": "linear_write_unconfirmed", "data": {}}}
+        with mock.patch.object(dispatcher.subprocess, "run", return_value=subprocess.CompletedProcess([], 1, json.dumps(response), "")) as write:
+            self.dispatch(linear_issue="ZIA-12")
+            self.dispatch(linear_issue="ZIA-12")
+        self.assertEqual(write.call_count, 1)
+        self.assertEqual(self.execute.call_count, 1)
+        self.assertEqual(self.store.row()["payload"]["writeback"], "unconfirmed")
+
+    def test_arbitrary_output_and_unapproved_fields_are_not_persisted(self):
+        self.execute.return_value.update(output="private@example.com unlabeled-sensitive-value", extra="private")
         self.dispatch()
-        self.assertEqual(self.store.row()["payload"]["output"], "READY token=[REDACTED]")
+        payload = self.store.row()["payload"]
+        self.assertIsNone(payload["output"])
+        self.assertNotIn("extra", payload)
+        self.assertNotIn("private", json.dumps(payload))
 
 
 if __name__ == "__main__":

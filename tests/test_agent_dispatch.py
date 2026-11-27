@@ -97,7 +97,7 @@ class AgentDispatchTests(unittest.TestCase):
              mock.patch.object(agent_dispatch, "update_claim", side_effect=update) as audit, \
              mock.patch.object(agent_dispatch, "run_antigravity_task", return_value=queued):
             result = agent_dispatch.dispatch(
-                "task-1", "system", "antigravity", "code", "default", "prompt", 12
+                "task-1", "system", "antigravity", "code", "default", "prompt", 12, authorized=True
             )
         self.assertFalse(result["success"])
         self.assertTrue(result["accepted"])
@@ -107,7 +107,7 @@ class AgentDispatchTests(unittest.TestCase):
              mock.patch.object(agent_dispatch, "update_claim", side_effect=update) as audit, \
              mock.patch.object(agent_dispatch, "run_hermes_task", return_value=completed):
             agent_dispatch.dispatch(
-                "task-2", "system", "hermes", "triage", "triage", "prompt", 12
+                "task-2", "system", "hermes", "triage", "triage", "prompt", 12, authorized=True
             )
         self.assertEqual("completed", audit.call_args.args[1])
 
