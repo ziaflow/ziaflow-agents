@@ -4,6 +4,7 @@ import importlib.util
 import os
 from pathlib import Path
 import unittest
+import urllib.request
 from unittest import mock
 from urllib.parse import urlparse
 import uuid
@@ -25,7 +26,16 @@ class LocalPostgrestTest(unittest.TestCase):
         self.assertEqual(parsed.port, 55433)
         issue = "synthetic-" + str(uuid.uuid4())
         result = {"success": True, "exit_code": 0, "output": "READY", "duration": 0}
+        open_url = urllib.request.urlopen
+
+        def local_postgrest(request, **kwargs):
+            # Standalone PostgREST has no Supabase proxy or API-key authentication.
+            request.full_url = request.full_url.replace('/rest/v1/', '/', 1)
+            request.remove_header('Authorization')
+            return open_url(request, **kwargs)
+
         with mock.patch.object(dispatcher, "get_supabase_client_config", return_value=(url, "synthetic")), \
+             mock.patch.object(dispatcher.urllib.request, "urlopen", side_effect=local_postgrest), \
              mock.patch.object(dispatcher, "run_hermes_task", return_value=result) as execute:
             def submit(_):
                 return dispatcher.dispatch(issue, "system", "hermes", "read-only",
