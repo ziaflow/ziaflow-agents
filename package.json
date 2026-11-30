@@ -1,7 +1,7 @@
 {
     "type": "module",
     "scripts": {
-        "lint": "eslint",
+        "lint": "eslint instrument.js scripts",
         "validate-plugin": "claude plugin validate .",
         "test:sentry": "node scripts/test-sentry.js"
     },

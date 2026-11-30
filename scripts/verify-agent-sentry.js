@@ -1,9 +1,10 @@
 import * as Sentry from "@sentry/astro";
-import { HumanMessage, SystemMessage } from "@langchain/core/messages";
 
 try {
   process.loadEnvFile?.();
-} catch {}
+} catch {
+  // Node versions without loadEnvFile will use their existing environment.
+}
 
 const dsn =
   process.env.SENTRY_DSN_AGENT_MONITORING ||
@@ -55,13 +56,8 @@ async function runAgentMonitoringVerification() {
         "gen_ai.request.model": "gemini-3.8-flash",
       },
     },
-    async (span) => {
+    async () => {
       console.log(`✓ Sentry conversation span started with ID: ${conversationId}`);
-
-      const messages = [
-        new SystemMessage("You are the Ziaflow Fleet Coordinator AI."),
-        new HumanMessage("Verify agent monitoring and tracing telemetry."),
-      ];
 
       // Child span for tool / sub-invocation
       await Sentry.startSpan(
@@ -76,7 +72,7 @@ async function runAgentMonitoringVerification() {
             "gen_ai.response.model": "gemini-3.8-flash",
           },
         },
-        async (stepSpan) => {
+        async () => {
           console.log("✓ Child LLM span processed with token accounting.");
         }
       );

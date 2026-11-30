@@ -2,7 +2,9 @@ import * as Sentry from "@sentry/node";
 
 try {
   process.loadEnvFile?.();
-} catch {}
+} catch {
+  // Node versions without loadEnvFile will use their existing environment.
+}
 
 const dsn =
   process.env.SENTRY_DSN_AGENT_MONITORING ||

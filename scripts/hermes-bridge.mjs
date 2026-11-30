@@ -7,7 +7,9 @@
 // Load Sentry instrumentation if available
 try {
   await import('../instrument.js');
-} catch {}
+} catch {
+  // Instrumentation is optional.
+}
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -113,7 +115,7 @@ async function checkStatus(asJson = false) {
       if (res.ok) {
         tasks = await res.json();
       }
-    } catch (err) {
+    } catch {
       // fallback
     }
   }
@@ -121,7 +123,7 @@ async function checkStatus(asJson = false) {
   if (tasks.length === 0 && fs.existsSync(LOCAL_QUEUE_FILE)) {
     const lines = fs.readFileSync(LOCAL_QUEUE_FILE, 'utf8').trim().split('\n');
     tasks = lines.map(line => {
-      try { return JSON.parse(line); } catch (e) { return null; }
+      try { return JSON.parse(line); } catch { return null; }
     }).filter(Boolean);
   }
 

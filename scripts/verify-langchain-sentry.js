@@ -1,9 +1,10 @@
 import * as Sentry from "@sentry/node";
-import { HumanMessage, SystemMessage, AIMessage } from "@langchain/core/messages";
 
 try {
   process.loadEnvFile?.();
-} catch {}
+} catch {
+  // Node versions without loadEnvFile will use their existing environment.
+}
 
 const dsn =
   process.env.SENTRY_DSN_AGENT_MONITORING ||
@@ -32,7 +33,6 @@ async function main() {
   // Set synthetic user
   Sentry.setUser({ id: "ziaflow_worker_node" });
 
-  const profiles = ["coordinator", "web-engineer", "analytics-monitor"];
   const selectedProfile = process.argv[2] || "coordinator";
   const conversationId = `conv_${selectedProfile}_${Date.now()}`;
 
@@ -47,7 +47,7 @@ async function main() {
         "gen_ai.request.model": "gemini-3.8-flash",
       },
     },
-    async (agentSpan) => {
+    async () => {
       console.log(`[✓] Root Agent Span active for @${selectedProfile} (${conversationId})`);
 
       // 1. Emulate Model Invocation Span
@@ -65,7 +65,7 @@ async function main() {
             "gen_ai.usage.total_tokens": 200,
           },
         },
-        async (chatSpan) => {
+        async () => {
           console.log(`[✓] Emulated LLM invocation: 200 tokens via gemini-3.8-flash`);
         }
       );
@@ -82,7 +82,7 @@ async function main() {
             "gen_ai.tool.call_id": `tool_call_${Date.now()}`,
           },
         },
-        async (toolSpan) => {
+        async () => {
           console.log(`[✓] Emulated Tool call span: terminal_exec`);
         }
       );

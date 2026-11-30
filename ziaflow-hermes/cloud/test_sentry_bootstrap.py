@@ -1,4 +1,10 @@
+import os
+import sys
 import unittest
+
+cloud_dir = os.path.dirname(os.path.abspath(__file__))
+if cloud_dir not in sys.path:
+    sys.path.insert(0, cloud_dir)
 
 from sentry_bootstrap import scrub_event
 
