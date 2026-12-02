@@ -77,35 +77,38 @@ def make_specialist_node(agent_name: str):
 
         llm = get_llm()
         executed_content = None
+        status = "fallback"
 
         if llm:
             try:
                 prompt = [
                     SystemMessage(content=persona["system_prompt"]),
-                    HumanMessage(content=f"Task: {last_user_msg}\nExecute role-specific deliverable with verified steps.")
+                    HumanMessage(content=f"Task: {last_user_msg}\nProvide a role-specific response. Do not claim actions were executed or verified.")
                 ]
                 resp = llm.invoke(prompt)
                 executed_content = resp.content
+                status = "responded" if executed_content else "fallback"
+            except TimeoutError:
+                status = "timed_out"
             except Exception:
-                executed_content = None
+                status = "failed"
 
         if not executed_content:
             executed_content = (
                 f"[{persona['role']}]\n"
-                f"Action: Handled '{last_user_msg}'\n"
+                f"Request: '{last_user_msg}'\n"
                 f"Scope: {persona['description']}\n"
-                f"Evidence: Schema validated. Task completed with exit code 0."
+                f"No task execution or verification occurred."
             )
 
         return {
             "messages": [AIMessage(content=executed_content)],
-            "status": "completed",
-            "summary": f"{agent_name} executed task successfully.",
+            "status": status,
+            "summary": f"{agent_name}: {status}; task execution is not verified.",
             "evidence": {
                 "agent": agent_name,
                 "role": persona["role"],
-                "exit_code": 0,
-                "verified": True
+                "verified": False
             }
         }
 
