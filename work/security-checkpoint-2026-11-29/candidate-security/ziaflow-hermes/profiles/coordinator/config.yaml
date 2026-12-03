@@ -1,0 +1,235 @@
+model:
+  provider: custom
+  default: qwen3.5:4b
+  base_url: http://127.0.0.1:11434/v1
+  aliases:
+    fast: openai-codex/gpt-5.6-luna
+    heavy: openai-codex/gpt-6.1-sol
+    balanced: openai-codex/gpt-5.6-terra
+    gemini-flash: gemini/gemini-3.8-flash
+    local-coder: ollama/qwen3-coder:latest
+    local-heavy: ollama/gemma4:26b
+_config_version: 53
+platform_hints:
+  gui:
+    append: 'You are chatting with the user through Hermex, a native iPhone app for
+      Hermes. Markdown renders. To send the user a file from this machine, write MEDIA:/absolute/path/to/file
+      in your reply: images show inline, audio plays in the chat, video opens from
+      a tile, and any other file arrives as a file the user can save or share. Send
+      the file rather than asking the user to open a path.'
+mcp_servers:
+  superhuman-docs:
+    url: https://docs.superhuman.com/apis/mcp
+    connect_timeout: 600
+    auth: oauth
+    tools:
+      include:
+      - content_read
+      - document_outline
+      - control_read
+      - name_match
+      - page_describe
+      - table_columns_read
+      - table_rows_read
+      - tool_guide
+      - url_convert
+      - whoami
+      - search
+    enabled: false
+  composio:
+    url: https://connect.composio.dev/mcp
+    headers:
+      x-consumer-api-key: ${COMPOSIO_API_KEY}
+    enabled: true
+agent:
+  api_max_retries: 2
+  max_turns: 3
+  disabled_toolsets:
+  - image_gen
+  - tts
+  - video
+  - video_gen
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+    offer_version: 2
+browser:
+  use_real_profile: true
+skills:
+  external_dirs:
+  - C:/Users/jerem/AppData/Local/hermes/skills
+  auto_load:
+  - project-coordinator
+  - circuit-breaker
+  disabled:
+  - Agents Mail
+  - agent-seo-engine
+  - agentsmail
+  - airtable
+  - analytics
+  - analytics-growth-monitor
+  - antigravity
+  - apple-notes
+  - apple-reminders
+  - architecture-diagram
+  - arxiv
+  - ascii-video
+  - baoyu-infographic
+  - blocked-page-recovery
+  - box
+  - claude-code
+  - claude-design
+  - close-crm-sync
+  - codebase-inspection
+  - codex
+  - competitor-news-monitor
+  - computer-use
+  - conversion-optimization
+  - copy-editing
+  - copywriting
+  - cro
+  - customer-io-journeys
+  - deploy-to-vercel
+  - design-md
+  - docx
+  - dogfood
+  - email-inbox-triage
+  - email-sequence
+  - findmy
+  - frontend-a11y
+  - gif-search
+  - github
+  - google-workspace
+  - grounded-citations
+  - hermes-agent-skill-authoring
+  - himalaya
+  - humanizer
+  - imessage
+  - impeccable
+  - inspecting-hermes-desktop-dom
+  - lead-pipeline-auditor
+  - llm-wiki
+  - manim-video
+  - maps
+  - microsoft-office
+  - node-inspect-debugger
+  - notion
+  - obsidian
+  - opencode
+  - orca-cli
+  - overnight-task-runner
+  - p5js
+  - pdf
+  - ponytail
+  - popular-web-designs
+  - powerpoint
+  - product-price-monitor
+  - python-debugpy
+  - requesting-code-review
+  - revenue-platform-operations
+  - sdlc-review
+  - seo
+  - seo-aeo-audit
+  - seo-audit
+  - seo-keyword-optimizer
+  - simplify-code
+  - songsee
+  - songwriting-and-ai-music
+  - spike
+  - superhuman-mail
+  - superhuman-setup
+  - superhuman-triage
+  - systematic-debugging
+  - teams-meeting-pipeline
+  - technical-seo-audit
+  - test-driven-development
+  - vercel-cli-with-tokens
+  - vercel-composition-patterns
+  - vercel-optimize
+  - vercel-react-best-practices
+  - vercel-react-native-skills
+  - vercel-react-view-transitions
+  - web-design-guidelines
+  - webapp-testing
+  - writing-guidelines
+  - xlsx
+  - xurl
+  - youtube-content
+  - ziaflow-resources
+  - ziaflow-web-dev
+auxiliary:
+  approval:
+    model: gemini-3.8-flash
+    provider: gemini
+  compression:
+    model: gemini-3.8-flash
+    provider: gemini
+  flush_memories:
+    model: gemini-3.8-flash
+    provider: gemini
+  mcp:
+    model: gemini-3.8-flash
+    provider: gemini
+  session_search:
+    model: gemini-3.8-flash
+    provider: gemini
+  title_generation:
+    model: gemini-3.8-flash
+    provider: gemini
+    model_upgrade_enabled: false
+    prefer_fast_model: true
+  vision:
+    model: gemini-3.8-flash
+    provider: gemini
+  web_extract:
+    model: gemini-3.8-flash
+    provider: gemini
+  background_review:
+    enabled: false
+fallback_providers:
+- provider: openai-codex
+  model: gpt-5.6-luna
+- provider: gemini
+  model: gemini-3.8-flash
+compression:
+  protect_last_n: 8
+  threshold: 0.4
+tools:
+  tool_search:
+    enabled: auto
+    listing: false
+platform_toolsets:
+  cli: []
+known_plugin_toolsets:
+  cli:
+  - a2a
+known_builtin_toolsets:
+  cli:
+  - browser
+  - clarify
+  - code_execution
+  - computer_use
+  - connections
+  - context_engine
+  - cronjob
+  - delegation
+  - discord
+  - discord_admin
+  - file
+  - image_gen
+  - kanban
+  - memory
+  - session_search
+  - skills
+  - stt
+  - terminal
+  - todo
+  - tts
+  - video
+  - video_gen
+  - vision
+  - web
+  - x_search
+  - yuanbao
+toolsets: []

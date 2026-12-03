@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
+import { join } from 'node:path';
+
+const project = join(process.env.USERPROFILE, 'ziaflow superhuman platform', 'workflow.js');
+const { createRun, assessTable } = await import(pathToFileURL(project));
+const request = 'Please contact me about a fictional contract question.';
+const run = createRun({ request, context: 'Fictional legal intake.', source: 'Fictional Superhuman Mail example' }, 'DEMO-001', new Date('2026-12-01T23:00:00Z'));
+const columns = ['Status', 'Record Type', 'Owner', 'Next Action', 'Due Date', 'Acceptance Evidence'].map(name => ({ id: name, name }));
+const row = (name, due) => ({ name, values: { Status: 'Open', 'Record Type': 'Active', Owner: 'Jordan Example (fictional)', 'Next Action': 'Review inquiry and prepare a response', 'Due Date': due, 'Acceptance Evidence': '' } });
+const table = { columns, rows: [row('A', '2026-11-30'), row('B', '2026-12-02')] };
+const reference = new Date('2026-12-01T23:00:00Z');
+const overdue = assessTable(table, 'record A', reference);
+const upcoming = assessTable(table, 'record B', reference);
+assert.match(overdue, /; overdue\.$/);
+assert.match(upcoming, /; not overdue\.$/);
+assert.equal(run.proposal.owner, 'Unassigned — confirm owner');
+console.log('FICTIONAL REHEARSAL — fixed clock: Dec 1, 2026, 4:00 PM America/Phoenix');
+console.log(`Captured locally: ${run.id} — ${run.request}`);
+console.log('Human assigns Jordan Example; the application does not assign the owner.');
+console.log(`A — response due Nov 30, 5:00 PM: ${overdue}`);
+console.log(`B — response due Dec 2, 5:00 PM: ${upcoming}`);
+console.log('Assessment compares dates only; no Mail, Docs or Go connection was used.');

@@ -1,3 +1,2 @@
-description: Triages Jeremy's email and prepares verified Superhuman drafts; 
-  never sends email autonomously.
-description_auto: false
+description: Performs inbound and outbound email operations across Gmail, Outlook, and Agent Mail — triages, drafts, sends on approval, archives, tracks follow-ups.
+description_auto: true

@@ -1,0 +1,55 @@
+diff --git a/tools/environments/local.py b/tools/environments/local.py
+index 259065c04d..bbecdcc170 100644
+--- a/tools/environments/local.py
++++ b/tools/environments/local.py
+@@ -14,6 +14,7 @@ import sys
+ import tempfile
+ import threading
+ import time
++import uuid
+ from collections.abc import Mapping
+ from pathlib import Path
+ 
+@@ -1292,6 +1293,11 @@ class LocalEnvironment(BaseEnvironment):
+         if login:
+             cmd_string = _append_dropped_path_entries(cmd_string, run_env.get("PATH", ""))
+             cmd_string = _prepend_shell_init(cmd_string, _resolve_shell_init_files())
++        if _IS_WINDOWS:
++            # Git Bash truncates long -c arguments; keep stdin available to the command.
++            script_var = f"__hermes_script_{uuid.uuid4().hex}"
++            run_env[script_var] = cmd_string
++            cmd_string = f'eval "unset {script_var}"$\'\n\'"${script_var}"'
+         args = [bash, *(["-l"] if login else []), "-c", cmd_string]
+         # Not spawn_owned: an awaited command needs no spawn-ledger entry; own_process_groups below hands
+         # its group to the owner-death supervisor and _wait_for_process releases it.
+diff --git a/tests/tools/test_terminal_windows_long_script.py b/tests/tools/test_terminal_windows_long_script.py
+new file mode 100644
+index 0000000000..d7c1ef9fac
+--- /dev/null
++++ b/tests/tools/test_terminal_windows_long_script.py
+@@ -0,0 +1,25 @@
++"""Git Bash must execute long session wrappers without truncating them."""
++
++import pytest
++
++from tools.environments.local import LocalEnvironment
++
++
++@pytest.mark.platforms("windows")
++def test_long_wrapper_preserves_input_and_session_state(tmp_path, monkeypatch, real_bash):
++    monkeypatch.setenv("HERMES_RUNTIME_DIR", str(tmp_path / "runtime"))
++    monkeypatch.setattr("tools.environments.local._find_bash", lambda: real_bash)
++    monkeypatch.setattr("tools.environments.local._resolve_hermes_bin_dir", lambda: None)
++    env = LocalEnvironment(cwd=str(tmp_path))
++    try:
++        env._snapshot_passthrough_names.update(f"TEST_VARIABLE_{i:02d}" for i in range(24))
++        result = env.execute('read -r value; echo "$value"; export HERMES_TEST_VALUE=kept', stdin_data="READY\n")
++        assert result["returncode"] == 0
++        assert result["output"] == "READY\n"
++        assert result["pipeline_status"] == [0]
++
++        result = env.execute('printf "%s" "$HERMES_TEST_VALUE"')
++        assert result["returncode"] == 0
++        assert result["output"] == "kept"
++    finally:
++        env.cleanup()
