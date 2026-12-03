@@ -1,0 +1,30 @@
+name: Python regression
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Run offline regression tests
+        run: |
+          set -euo pipefail
+          python -B -m unittest discover -s ziaflow-hermes/cloud -p 'test_sentry_bootstrap.py' -v
+          for test in test_agent_dispatch.py test_agent_dispatch_status.py test_linear_dispatch_acceptance.py test_offline_observability.py test_runtime_telemetry.py test_runtime_telemetry_export.py; do
+            if [ -f "tests/$test" ]; then
+              python -B -m unittest discover -s tests -p "$test" -v
+            fi
+          done
+          if [ -f ziaflow-hermes/scripts/test_agent_dispatch_logs.py ]; then
+            python -B -m unittest discover -s ziaflow-hermes/scripts -p test_agent_dispatch_logs.py -v
+          fi
