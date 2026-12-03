@@ -10,6 +10,7 @@ from __future__ import annotations
 import sys
 import os
 import json
+import math
 import time
 import uuid
 import shlex
@@ -28,68 +29,77 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fi
 try:
     import sentry_sdk
     ca_cert = r"C:\Users\jerem\AppData\Roaming\gcloud\roots.pem" if IS_WINDOWS else None
-    if ca_cert and os.path.exists(ca_cert):
-        os.environ["SSL_CERT_FILE"] = ca_cert
 
     def sanitize_sentry_event(event: Dict[str, Any], hint: Any) -> Optional[Dict[str, Any]]:
-        """Deep scrub of prompts, instructions, emails, credentials, request headers and PII."""
-        sensitive_keywords = ("instruction", "prompt", "token", "password", "email", "secret", "payload", "key", "auth", "credential")
-        
-        # Strip user and request PII
-        event.pop("user", None)
-        if "request" in event and isinstance(event["request"], dict):
-            event["request"].pop("headers", None)
-            event["request"].pop("cookies", None)
-            event["request"].pop("query_string", None)
-            event["request"].pop("data", None)
+        """Keep structural telemetry and numeric usage while removing content and identity."""
+        token_keys = {
+            "input_tokens", "output_tokens", "cache_tokens", "cached_tokens",
+            "cache_read_tokens", "cache_write_tokens", "total_tokens",
+            "prompt_tokens", "completion_tokens",
+        }
+        correlation_keys = {"job", "job_id", "profile", "runtime", "release", "environment"}
+        safe_text_keys = correlation_keys | {
+            "category", "event_id", "exclusive_time", "handled", "level", "logger",
+            "mechanism", "module", "op", "parent_span_id", "platform", "span_id",
+            "start_timestamp", "status", "synthetic", "timestamp", "trace_id", "type",
+        }
+        redacted_text_keys = {"description", "error", "message", "name", "transaction", "value"}
+        sensitive_parts = {
+            "api_key", "auth", "authorization", "body", "content", "cookie", "credential", "email",
+            "input", "output", "password", "payload", "prompt", "request",
+            "response", "secret", "token", "user",
+        }
 
-        # Scrub breadcrumbs
-        if "breadcrumbs" in event and isinstance(event["breadcrumbs"], dict):
-            for b in event["breadcrumbs"].get("values", []):
-                if isinstance(b, dict):
-                    msg = b.get("message", "")
-                    if any(s in msg.lower() for s in sensitive_keywords):
-                        b["message"] = "[SCRUBBED]"
-                    if isinstance(b.get("data"), dict):
-                        for k in list(b["data"].keys()):
-                            if any(s in k.lower() for s in sensitive_keywords):
-                                b["data"][k] = "[SCRUBBED]"
+        def scrub(value: Any, parent_key: str = "") -> Any:
+            if isinstance(value, dict):
+                clean = {}
+                for raw_key, item in value.items():
+                    key = str(raw_key).lower().replace("-", "_").replace(".", "_")
+                    is_token_usage = any(key == token or key.endswith(f"_{token}") for token in token_keys)
+                    if is_token_usage and isinstance(item, (int, float)) and not isinstance(item, bool):
+                        if math.isfinite(item):
+                            clean[raw_key] = item
+                        continue
+                    if any(part in key for part in sensitive_parts):
+                        continue
+                    if isinstance(item, (dict, list, tuple)):
+                        clean[raw_key] = scrub(item, key)
+                    elif key in safe_text_keys and not (isinstance(item, float) and not math.isfinite(item)):
+                        clean[raw_key] = item
+                    elif key in redacted_text_keys:
+                        clean[raw_key] = "[REDACTED]"
+                return clean
+            if isinstance(value, (list, tuple)):
+                return [scrub(item, parent_key) for item in value if isinstance(item, (dict, list, tuple))]
+            return value if parent_key in safe_text_keys else "[REDACTED]"
 
-        # Scrub extra payload
-        if "extra" in event and isinstance(event["extra"], dict):
-            for k in list(event["extra"].keys()):
-                if any(s in k.lower() for s in sensitive_keywords):
-                    event["extra"][k] = "[SCRUBBED]"
-
-        # Scrub exception values
-        if "exception" in event and isinstance(event["exception"], dict):
-            for val in event["exception"].get("values", []):
-                if isinstance(val, dict) and "value" in val:
-                    val_str = str(val["value"])
-                    if any(s in val_str.lower() for s in sensitive_keywords):
-                        val["value"] = "[SCRUBBED_EXCEPTION_DETAIL]"
-
-        # Scrub logentry
-        if "logentry" in event and isinstance(event["logentry"], dict):
-            msg = str(event["logentry"].get("message", ""))
-            if any(s in msg.lower() for s in sensitive_keywords):
-                event["logentry"]["message"] = "[SCRUBBED_LOG_MESSAGE]"
-
-        return event
+        return scrub(event)
 
     sentry_dsn = os.environ.get("SENTRY_DSN_HERMES")
     if sentry_dsn:
-        sentry_sdk.init(
+        sentry_options = dict(
             dsn=sentry_dsn,
             traces_sample_rate=0.2,  # Sampled production tracing
             ca_certs=ca_cert if (ca_cert and os.path.exists(ca_cert)) else None,
-            environment=os.environ.get("HERMES_ENV") or ("development" if IS_WINDOWS else "production"),
-            release=os.environ.get("SENTRY_RELEASE") or os.environ.get("HERMES_RELEASE") or "ziaflow-hermes@1.0.0",
             send_default_pii=False,
             include_local_variables=False,
             max_request_body_size="never",
+            data_collection={"gen_ai": {"inputs": False, "outputs": False}},
             before_send=sanitize_sentry_event,
+            before_send_transaction=sanitize_sentry_event,
         )
+        if environment := os.environ.get("HERMES_ENV"):
+            sentry_options["environment"] = environment
+        if release := os.environ.get("SENTRY_RELEASE") or os.environ.get("HERMES_RELEASE"):
+            sentry_options["release"] = release
+        tags = {
+            key: value for key, name in (
+                ("job", "HERMES_JOB_ID"), ("profile", "HERMES_PROFILE"), ("runtime", "HERMES_RUNTIME")
+            ) if (value := os.environ.get(name))
+        }
+        if tags:
+            sentry_options["initial_scope"] = {"tags": tags}
+        sentry_sdk.init(**sentry_options)
     else:
         sentry_sdk = None
 except Exception:
@@ -113,6 +123,19 @@ DEFAULT_DB_DIR = (
     else "/root/.hermes/data"
 )
 LOCAL_DB_DIR = os.environ.get("HERMES_DATA_DIR", DEFAULT_DB_DIR)
+
+def validate_timeout(timeout: float) -> float:
+    """Reject unsafe overrides before any worker process can be created."""
+    if isinstance(timeout, bool):
+        raise ValueError("timeout must be a positive finite number no greater than 90 seconds")
+    try:
+        value = float(timeout)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("timeout must be a positive finite number no greater than 90 seconds") from exc
+    if not math.isfinite(value) or value <= 0 or value > DEFAULT_TIMEOUT_SECONDS:
+        raise ValueError("timeout must be a positive finite number no greater than 90 seconds")
+    return value
+
 
 def get_supabase_client_config() -> tuple[Optional[str], Optional[str]]:
     """Loads scoped Supabase credentials from environment or agent repository .env."""
@@ -184,10 +207,13 @@ def record_handoff_state(
     if error_message and sentry_sdk:
         try:
             with sentry_sdk.push_scope() as scope:
-                scope.set_tag("task_id", task_id)
-                scope.set_tag("source_agent", source)
-                scope.set_tag("target_agent", target)
-                scope.set_tag("handoff_type", handoff_type)
+                scope.set_tag("job", task_id)
+                scope.set_tag("profile", payload.get("profile") or target)
+                scope.set_tag("runtime", payload.get("runtime") or target)
+                if release := os.environ.get("SENTRY_RELEASE") or os.environ.get("HERMES_RELEASE"):
+                    scope.set_tag("release", release)
+                if environment := os.environ.get("HERMES_ENV"):
+                    scope.set_tag("environment", environment)
                 sentry_sdk.capture_message(
                     f"Agent Handoff Failed [{source} -> {target}]: {error_message}",
                     level="error"
@@ -197,8 +223,22 @@ def record_handoff_state(
 
     return record["id"]
 
-def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SECONDS) -> Dict[str, Any]:
+def run_hermes_task(
+    profile: str,
+    prompt: str,
+    timeout: float = DEFAULT_TIMEOUT_SECONDS,
+    job_id: Optional[str] = None,
+) -> Dict[str, Any]:
     """Executes a turn on a designated Hermes profile with strict timeout & exit-code enforcement."""
+    timeout = validate_timeout(timeout)
+    if IS_WINDOWS and HERMES_BIN.lower().endswith((".cmd", ".bat")):
+        return {
+            "success": False,
+            "exit_code": 1,
+            "output": None,
+            "error": "Hermes worker launch rejected: select a native executable, not a .cmd or .bat wrapper.",
+            "duration": 0,
+        }
     cmd = [
         HERMES_BIN,
         "-p", profile,
@@ -206,15 +246,19 @@ def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SE
         "-q", prompt,
         "--max-turns", str(DEFAULT_MAX_TURNS)
     ]
+    child_env = os.environ.copy()
+    child_env.update({"HERMES_PROFILE": profile, "HERMES_RUNTIME": "hermes"})
+    if job_id is not None:
+        child_env["HERMES_JOB_ID"] = str(job_id)
     start_time = time.time()
     try:
-        use_shell = IS_WINDOWS and HERMES_BIN.lower().endswith(".cmd")
         proc = subprocess.run(
             cmd,
             capture_output=True,
             text=True,
             timeout=timeout,
-            shell=use_shell
+            shell=False,
+            env=child_env,
         )
         duration = time.time() - start_time
         return {
@@ -241,8 +285,9 @@ def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SE
             "duration": time.time() - start_time
         }
 
-def run_orca_task(command: str, worktree: Optional[str] = None, timeout: int = DEFAULT_TIMEOUT_SECONDS) -> Dict[str, Any]:
+def run_orca_task(command: str, worktree: Optional[str] = None, timeout: float = DEFAULT_TIMEOUT_SECONDS) -> Dict[str, Any]:
     """Dispatches a task to Orca CLI without shell=True execution risks."""
+    timeout = validate_timeout(timeout)
     orca_bin = shutil.which("orca") or "orca"
     args = [orca_bin]
     if worktree:
@@ -358,9 +403,10 @@ def dispatch(
     handoff_type: str,
     profile_or_target: str,
     instruction: str,
-    timeout: int = DEFAULT_TIMEOUT_SECONDS
+    timeout: float = DEFAULT_TIMEOUT_SECONDS
 ) -> Dict[str, Any]:
     """Unified dispatch pipeline with state audit and deterministic circuit breakers."""
+    timeout = validate_timeout(timeout)
     print(f"[*] Dispatching task {task_id}: {source_agent} -> {target_agent} ({handoff_type})")
     
     # 1. Record pending state
@@ -375,7 +421,7 @@ def dispatch(
 
     # 2. Execute target runtime
     if target_agent == "hermes":
-        result = run_hermes_task(profile=profile_or_target, prompt=instruction, timeout=timeout)
+        result = run_hermes_task(profile=profile_or_target, prompt=instruction, timeout=timeout, job_id=task_id)
     elif target_agent == "orca":
         result = run_orca_task(command=instruction, worktree=profile_or_target, timeout=timeout)
     elif target_agent == "antigravity":
@@ -395,7 +441,13 @@ def dispatch(
         target=target_agent,
         handoff_type=handoff_type,
         state=state,
-        payload={"success": result.get("success"), "exit_code": result.get("exit_code"), "duration": result.get("duration")},
+        payload={
+            "success": result.get("success"),
+            "exit_code": result.get("exit_code"),
+            "duration": result.get("duration"),
+            "profile": profile_or_target,
+            "runtime": target_agent,
+        },
         error_message=result.get("error")
     )
     
@@ -409,7 +461,7 @@ def main():
     parser.add_argument("--type", required=True, help="Handoff type (e.g., gui_verification, code_refactor, triage)")
     parser.add_argument("--profile", required=True, help="Target profile or worktree name")
     parser.add_argument("--prompt", required=True, help="Task instruction or command string")
-    parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT_SECONDS, help="Timeout in seconds")
+    parser.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT_SECONDS, help="Timeout in seconds (0 < timeout <= 90)")
 
     args = parser.parse_args()
     result = dispatch(
