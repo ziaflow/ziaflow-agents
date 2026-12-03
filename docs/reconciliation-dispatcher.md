@@ -12,6 +12,10 @@ Base: `010f19e52f4ac55cb9a5b8cca2c2094c15e8d203`.
   acceptance must identify the submitted task. A timeout, malformed response or
   partial configuration is uncertain, never a reason to append a second local
   queue entry. The snapshot's time-based idempotency key is not used.
+- Privacy snapshot `28de49cc8c432bde32efc30b6919bcdd5394df86`: propagate
+  the durable claim ID and profile to the child process as correlation metadata,
+  and reject Windows batch wrappers instead of enabling a shell. A native
+  executable must be configured on Windows before execution.
 
 The `--authorized` flag is a caller assertion, not authentication. Trigger
 provenance and real PostgREST permissions remain unverified. Tests use mocks or

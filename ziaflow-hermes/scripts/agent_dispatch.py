@@ -198,9 +198,11 @@ def record_handoff_state(
 
     return record["id"]
 
-def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SECONDS) -> Dict[str, Any]:
+def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SECONDS, job_id: Optional[str] = None) -> Dict[str, Any]:
     """Executes a turn on a designated Hermes profile with strict timeout & exit-code enforcement."""
     _validate_timeout(timeout)
+    if IS_WINDOWS and HERMES_BIN.lower().endswith((".cmd", ".bat")):
+        return {"success": False, "exit_code": 1, "error": "Hermes requires a native executable on Windows.", "duration": 0}
     cmd = [
         HERMES_BIN,
         "-p", profile,
@@ -210,13 +212,17 @@ def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SE
     ]
     start_time = time.time()
     try:
-        use_shell = IS_WINDOWS and HERMES_BIN.lower().endswith(".cmd")
+        child_env = os.environ.copy()
+        child_env.update({"HERMES_PROFILE": profile, "HERMES_RUNTIME": "hermes"})
+        if job_id is not None:
+            child_env["HERMES_JOB_ID"] = str(job_id)
         proc = subprocess.run(
             cmd,
             capture_output=True,
             text=True,
             timeout=timeout,
-            shell=use_shell
+            shell=False,
+            env=child_env,
         )
         duration = time.time() - start_time
         return {
@@ -247,6 +253,8 @@ def run_orca_task(command: str, worktree: Optional[str] = None, timeout: int = D
     """Dispatches a task to Orca CLI without shell=True execution risks."""
     _validate_timeout(timeout)
     orca_bin = shutil.which("orca") or "orca"
+    if IS_WINDOWS and orca_bin.lower().endswith((".cmd", ".bat")):
+        return {"success": False, "exit_code": 1, "error": "Orca requires a native executable on Windows.", "duration": 0}
     args = [orca_bin]
     if worktree:
         args.extend(["worktree", worktree])
@@ -440,6 +448,10 @@ def linear_writeback(claim: dict, issue: str) -> dict:
     payload = dict(claim["payload"])
     if payload.get("writeback") not in ("pending", "retryable"):
         return claim
+    orca = os.environ.get("ORCA_CLI_COMMAND") or ("orca" if IS_WINDOWS else "orca-ide")
+    orca = shutil.which(orca) or orca
+    if IS_WINDOWS and orca.lower().endswith((".cmd", ".bat")):
+        return claim
     previous = payload["writeback"]
     payload["writeback"] = "sending"
     rows = handoff_request("PATCH", f"?id=eq.{claim['id']}&state=eq.completed&payload->>writeback=eq.{previous}",
@@ -449,7 +461,6 @@ def linear_writeback(claim: dict, issue: str) -> dict:
     claim = rows[0]
     marker = f"[ziaflow-dispatch-result:{claim['id']}]"
     body = f"{marker}\nExecution completed.\n\n{payload.get('output') or ''}"
-    orca = os.environ.get("ORCA_CLI_COMMAND") or ("orca" if IS_WINDOWS else "orca-ide")
     args = [orca, "linear", "comment", "add", issue, "--body-file", "-", "--json"]
     if previous == "retryable":
         args.extend(["--write-id", payload["write_id"]])
@@ -514,7 +525,7 @@ def dispatch(
 
     # 2. Execute target runtime
     if target_agent == "hermes":
-        result = run_hermes_task(profile=profile_or_target, prompt=instruction, timeout=timeout)
+        result = run_hermes_task(profile=profile_or_target, prompt=instruction, timeout=timeout, job_id=claim["id"])
     elif target_agent == "orca":
         result = run_orca_task(command=instruction, worktree=profile_or_target, timeout=timeout)
     elif target_agent == "antigravity":

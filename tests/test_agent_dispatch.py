@@ -22,6 +22,27 @@ agent_dispatch = load_dispatcher()
 
 
 class AgentDispatchTests(unittest.TestCase):
+    def test_windows_wrappers_are_rejected_without_starting_a_process(self):
+        with mock.patch.object(agent_dispatch, "IS_WINDOWS", True), \
+             mock.patch.object(agent_dispatch, "HERMES_BIN", "hermes.cmd"), \
+             mock.patch.object(agent_dispatch.shutil, "which", return_value="orca.cmd"), \
+             mock.patch.object(agent_dispatch.subprocess, "run") as run:
+            self.assertFalse(agent_dispatch.run_hermes_task("triage", "synthetic")["success"])
+            self.assertFalse(agent_dispatch.run_orca_task("status")["success"])
+            claim = {"payload": {"writeback": "pending"}}
+            self.assertEqual(claim, agent_dispatch.linear_writeback(claim, "ZIA-12"))
+            run.assert_not_called()
+
+    def test_hermes_receives_claim_correlation_without_prompt_metadata(self):
+        completed = subprocess.CompletedProcess(["hermes"], 0, stdout="ok", stderr="")
+        with mock.patch.object(agent_dispatch, "IS_WINDOWS", False), \
+             mock.patch.object(agent_dispatch.subprocess, "run", return_value=completed) as run:
+            agent_dispatch.run_hermes_task("triage", "private instruction", job_id="claim-id")
+        self.assertFalse(run.call_args.kwargs["shell"])
+        env = run.call_args.kwargs["env"]
+        self.assertEqual(("claim-id", "triage", "hermes"), (env["HERMES_JOB_ID"], env["HERMES_PROFILE"], env["HERMES_RUNTIME"]))
+        self.assertNotIn("private instruction", str({key: env[key] for key in ("HERMES_JOB_ID", "HERMES_PROFILE", "HERMES_RUNTIME")}))
+
     def test_invalid_timeouts_have_no_side_effects(self):
         calls = (
             lambda timeout: agent_dispatch.run_hermes_task("triage", "prompt", timeout),
