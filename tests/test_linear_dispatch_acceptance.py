@@ -96,6 +96,17 @@ class DispatchAcceptance(unittest.TestCase):
         self.dispatch()
         self.assertEqual(self.execute.call_count, 1)
 
+    def test_ambiguous_queue_response_is_uncertain_and_not_retried(self):
+        uncertain = {"success": False, "accepted": None, "status": "uncertain", "exit_code": None}
+        with mock.patch.object(dispatcher, "run_antigravity_task", return_value=uncertain) as enqueue:
+            args = ("ZIA-12", "system", "antigravity", "code", "fixture", "synthetic")
+            first = dispatcher.dispatch(*args, authorized=True)
+            second = dispatcher.dispatch(*args, authorized=True)
+        self.assertEqual("uncertain", first["status"])
+        self.assertEqual("uncertain", second["status"])
+        self.assertEqual("uncertain", self.store.row()["state"])
+        enqueue.assert_called_once()
+
     def test_comment_event_does_not_dispatch(self):
         self.dispatch(event_type="comment")
         self.assertEqual(self.execute.call_count, 0)

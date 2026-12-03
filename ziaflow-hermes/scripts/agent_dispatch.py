@@ -317,9 +317,12 @@ def run_antigravity_task(
     }
 
     url, key = get_supabase_client_config()
-    if url and key:
-        endpoint = f"{url.rstrip('/')}/rest/v1/agent_tasks"
-        req = urllib.request.Request(
+    if url or key:
+        try:
+            if not url or not key:
+                raise ValueError("Incomplete remote configuration")
+            endpoint = f"{url.rstrip('/')}/rest/v1/agent_tasks"
+            req = urllib.request.Request(
             endpoint,
             data=json.dumps(envelope).encode("utf-8"),
             headers={
@@ -329,10 +332,11 @@ def run_antigravity_task(
                 "Prefer": "return=representation"
             },
             method="POST"
-        )
-        try:
+            )
             with urllib.request.urlopen(req, timeout=5) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
+                if not isinstance(data, list) or len(data) != 1 or not isinstance(data[0], dict) or data[0].get("task_id") != task_id:
+                    raise ValueError("Ambiguous remote response")
                 return {
                     "success": False,
                     "accepted": True,
@@ -341,11 +345,13 @@ def run_antigravity_task(
                     "verified": False,
                     "exit_code": None,
                     "output": f"Task {task_id} successfully enqueued into Supabase agent_tasks queue for Antigravity worker.",
-                    "task_envelope": data[0] if data else envelope,
+                    "task_envelope": data[0],
                     "duration": 0.1
                 }
-        except Exception as e:
-            sys.stderr.write(f"[WARN] Failed to enqueue to Supabase agent_tasks: {e}. Writing to local queue fallback.\n")
+        except Exception:
+            return {"success": False, "accepted": None, "status": "uncertain", "completed": False,
+                    "verified": False, "exit_code": None,
+                    "error": "Remote queue outcome uncertain; reconcile before retrying.", "duration": 0.1}
 
     # Fallback to local queue file
     os.makedirs(LOCAL_DB_DIR, exist_ok=True)
@@ -521,7 +527,7 @@ def dispatch(
         }
 
     # 3. Update audit log
-    state = "queued" if result.get("status") == "queued" else ("completed" if result.get("success") else ("uncertain" if result.get("exit_code") == -1 else "failed"))
+    state = "queued" if result.get("status") == "queued" else ("completed" if result.get("success") else ("uncertain" if result.get("status") == "uncertain" or result.get("exit_code") == -1 else "failed"))
     payload = dict(claim["payload"])
     payload.update(structured_result(result))
     try:

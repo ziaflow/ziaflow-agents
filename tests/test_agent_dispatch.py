@@ -111,6 +111,39 @@ class AgentDispatchTests(unittest.TestCase):
             )
         self.assertEqual("completed", audit.call_args.args[1])
 
+    def test_remote_queue_uncertainty_never_falls_back(self):
+        responses = (TimeoutError("sensitive"), b"not json", b"[]", b"{}", b"[{}]", b'[{"task_id":"other"}]')
+        for response in responses:
+            with self.subTest(response=type(response).__name__), \
+                 mock.patch.object(agent_dispatch, "get_supabase_client_config", return_value=("https://example.test", "key")), \
+                 mock.patch.object(agent_dispatch.urllib.request, "urlopen") as urlopen, \
+                 mock.patch.object(agent_dispatch.os, "makedirs") as makedirs, \
+                 mock.patch.object(builtins, "open", mock.mock_open()) as write:
+                if isinstance(response, Exception):
+                    urlopen.side_effect = response
+                else:
+                    urlopen.return_value.__enter__.return_value.read.return_value = response
+                result = agent_dispatch.run_antigravity_task("task-1", "synthetic")
+                self.assertEqual("uncertain", result["status"])
+                self.assertIsNone(result["accepted"])
+                self.assertNotIn("sensitive", str(result))
+                makedirs.assert_not_called()
+                write.assert_not_called()
+
+    def test_remote_queue_confirmed_and_partial_configuration(self):
+        with mock.patch.object(agent_dispatch, "get_supabase_client_config", return_value=("https://example.test", "key")), \
+             mock.patch.object(agent_dispatch.urllib.request, "urlopen") as urlopen:
+            urlopen.return_value.__enter__.return_value.read.return_value = b'[{"task_id":"task-1"}]'
+            result = agent_dispatch.run_antigravity_task("task-1", "synthetic")
+            self.assertEqual("queued", result["status"])
+            self.assertIn(b'"idempotency_key": "task-1:ag"', urlopen.call_args.args[0].data)
+        with mock.patch.object(agent_dispatch, "get_supabase_client_config", return_value=("https://example.test", None)), \
+             mock.patch.object(agent_dispatch.urllib.request, "urlopen") as urlopen, \
+             mock.patch.object(builtins, "open", mock.mock_open()) as write:
+            self.assertEqual("uncertain", agent_dispatch.run_antigravity_task("task-1", "synthetic")["status"])
+            urlopen.assert_not_called()
+            write.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()
