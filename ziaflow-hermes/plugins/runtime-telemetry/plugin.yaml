@@ -1,0 +1,13 @@
+name: runtime-telemetry
+version: 1.1.0
+description: Local metadata-only runtime telemetry with opt-in metadata export.
+author: Ziaflow
+kind: backend
+provides_hooks:
+  - pre_api_request
+  - post_api_request
+  - api_request_error
+  - pre_auxiliary_call
+  - post_auxiliary_call
+  - on_skill_lifecycle
+  - on_session_end
