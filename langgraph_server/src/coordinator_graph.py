@@ -52,7 +52,7 @@ def coordinator_node(state: FleetState) -> Dict[str, Any]:
     llm = get_llm()
     system_text = (
         FLEET_PERSONAS["coordinator"]["system_prompt"]
-        + "\nYour response MUST identify the assigned agent, summarize the action plan, and state verified evidence."
+        + "\nIdentify the assigned agent and summarize a proposed plan. Do not claim actions were executed or verified."
     )
 
     if llm:
@@ -62,31 +62,29 @@ def coordinator_node(state: FleetState) -> Dict[str, Any]:
                 HumanMessage(content=f"Request: {last_user_msg}\nClassify and coordinate this task for the Ziaflow fleet.")
             ])
             ai_text = response.content
-        except Exception as e:
+        except Exception:
             ai_text = (
                 f"[Coordinator - Fallback Analysis]\n"
                 f"Assigned Specialist: {target}\n"
                 f"Task: {last_user_msg}\n"
-                f"Status: Validated and staged for execution.\n"
-                f"Error detail: {e}"
+                f"Status: Classification only; execution not verified."
             )
     else:
         ai_text = (
             f"[Coordinator Analysis]\n"
             f"Assigned Specialist: {target}\n"
             f"Role: {FLEET_PERSONAS.get(target, {}).get('role', 'Specialist')}\n"
-            f"Plan: Task validated against ZiaFlow single-source-of-truth. Staged for specialist execution."
+            f"Plan: Classification only; no execution or staging was performed."
         )
 
     return {
         "messages": [AIMessage(content=ai_text)],
         "target_agent": target,
         "status": "classified",
-        "summary": f"Task routed to {target}",
+        "summary": f"Task classified for {target}; execution not verified",
         "evidence": {
             "assigned_agent": target,
-            "validation": "passed",
-            "exit_code": 0
+            "verified": False
         }
     }
 

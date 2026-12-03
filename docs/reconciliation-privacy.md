@@ -12,8 +12,9 @@ Base: `010f19e52f4ac55cb9a5b8cca2c2094c15e8d203`.
 - Local workspace snapshot `4559fd8042e66d55079bd05c31c43e64bf73151d`:
   runtime telemetry plugin, usage report, exporter tests and documentation.
   Exporters require explicit opt-in; tests use synthetic data and fake transport.
-  Completion-contract changes are not included: the local test environment
-  lacks `langchain_core` and the behavior has not yet been verified.
+  Completion-contract changes and graph tests are included. Queue acceptance
+  coverage belongs to the reconciled dispatcher in PR #5, because current main
+  does not implement its queue result contract.
 - Generated state, local configuration, security checkpoint copies and
   rehearsal files are excluded.
 
