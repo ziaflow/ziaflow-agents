@@ -1,6 +1,6 @@
 model:
   provider: custom
-  default: qwen3.5:4b
+  default: custom/qwen3.5:4b
   base_url: http://127.0.0.1:11434/v1
   aliases:
     fast: openai-codex/gpt-5.6-luna
@@ -10,10 +10,10 @@ model:
     local-coder: ollama/qwen3-coder:latest
     local-heavy: ollama/gemma4:26b
 fallback_providers:
-- provider: openai-codex
-  model: gpt-5.6-luna
-- provider: gemini
-  model: gemini-3.8-flash
+  - provider: openai-codex
+    model: gpt-5.6-luna
+  - provider: gemini
+    model: gemini-3.8-flash
 agent:
   api_max_retries: 2
 display:
@@ -24,7 +24,7 @@ safety:
   prohibit_direct_send: true
 skills:
   auto_load:
-  - circuit-breaker
+    - circuit-breaker
 tools:
   tool_search:
     enabled: auto
@@ -34,35 +34,35 @@ platform_toolsets:
   cli: []
 known_plugin_toolsets:
   cli:
-  - a2a
+    - a2a
 known_builtin_toolsets:
   cli:
-  - browser
-  - clarify
-  - code_execution
-  - computer_use
-  - connections
-  - context_engine
-  - cronjob
-  - delegation
-  - discord
-  - discord_admin
-  - file
-  - image_gen
-  - kanban
-  - memory
-  - session_search
-  - skills
-  - stt
-  - terminal
-  - todo
-  - tts
-  - video
-  - video_gen
-  - vision
-  - web
-  - x_search
-  - yuanbao
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - context_engine
+    - cronjob
+    - delegation
+    - discord
+    - discord_admin
+    - file
+    - image_gen
+    - kanban
+    - memory
+    - session_search
+    - skills
+    - stt
+    - terminal
+    - todo
+    - tts
+    - video
+    - video_gen
+    - vision
+    - web
+    - x_search
+    - yuanbao
 toolsets: []
 auxiliary:
   approval:
