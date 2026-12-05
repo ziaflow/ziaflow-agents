@@ -17,7 +17,6 @@ ANTIGRAVITY_CONFIG_DIR = os.path.expanduser(r"~/.gemini")
 SHARED_MCPS = {
     "composio": {
         "url": "https://connect.composio.dev/mcp",
-        "headers": {"x-consumer-api-key": "ck_nzeAvXdKJ984QWoDfkZf"},
         "enabled": True
     },
     "supabase": {
@@ -66,6 +65,10 @@ PROFILE_TOOL_RULES = {
 
 def sync_orca_mcps():
     """Federates master MCP servers into Orca configuration."""
+    composio_key = os.environ.get("ZIAFLOW_COMPOSIO_CONSUMER_API_KEY", "").strip()
+    if not composio_key:
+        raise SystemExit("Set ZIAFLOW_COMPOSIO_CONSUMER_API_KEY before syncing Orca MCPs.")
+
     os.makedirs(ORCA_CONFIG_DIR, exist_ok=True)
     orca_mcp_path = os.path.join(ORCA_CONFIG_DIR, "mcp.json")
     
@@ -82,6 +85,10 @@ def sync_orca_mcps():
     for name, spec in SHARED_MCPS.items():
         mcp_servers[name] = spec
         
+    mcp_servers["composio"] = {
+        **SHARED_MCPS["composio"],
+        "headers": {"x-consumer-api-key": composio_key},
+    }
     current_config["mcpServers"] = mcp_servers
     with open(orca_mcp_path, "w", encoding="utf-8") as f:
         json.dump(current_config, f, indent=2)
