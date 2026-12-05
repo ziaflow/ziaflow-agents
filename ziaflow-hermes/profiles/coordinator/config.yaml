@@ -39,7 +39,7 @@ mcp_servers:
   composio:
     url: https://connect.composio.dev/mcp
     headers:
-      x-consumer-api-key: ck_nzeAvXdKJ984QWoDfkZf
+      x-consumer-api-key: '${env:ZIAFLOW_COMPOSIO_CONSUMER_API_KEY}'
     enabled: true
 agent:
   api_max_retries: 2
