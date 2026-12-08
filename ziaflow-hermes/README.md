@@ -62,3 +62,18 @@ hermes -p web-engineer chat -q "Audit recent Supabase migrations and run Playwri
 ```bash
 hermes -p sales-leads chat -q "Show qualified leads from this week and sync with Customer.io"
 ```
+
+### Local credential configuration
+
+For Hermes v0.23.5, supply `ZIAFLOW_COMPOSIO_CONSUMER_API_KEY` in the
+coordinator process environment or its private Hermes profile `.env` before
+enabling its Composio MCP. The Orca sync script requires the same variable in
+its process environment and writes the header to Orca's local `mcp.json`.
+Keep that generated file private.
+
+For the copywriter and SEO bot dashboards, supply
+`HERMES_DASHBOARD_BASIC_AUTH_PASSWORD_HASH` and
+`HERMES_DASHBOARD_BASIC_AUTH_SECRET` in each profile's private environment.
+Provision both before launching the dashboard so the configured login and
+stable signing key are available. Keep per-profile values scoped to the
+corresponding profile process.

@@ -1,0 +1,34 @@
+name: Python regression
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install dispatcher logging test dependency
+        run: python -m pip install 'sentry-sdk>=2.74.0,<3.0.0'
+      - name: Run offline regression tests
+        env:
+          SENTRY_DSN_HERMES: ''
+        run: |
+          set -euo pipefail
+          python -B -c "import sys, types, unittest; sys.modules['sentry_sdk'] = types.ModuleType('sentry_sdk'); sys.exit(not unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('ziaflow-hermes/cloud', pattern='test_sentry_bootstrap.py')).wasSuccessful())"
+          for test in test_agent_dispatch.py test_agent_dispatch_status.py test_linear_dispatch_acceptance.py test_offline_observability.py test_runtime_telemetry.py test_runtime_telemetry_export.py; do
+            if [ -f "tests/$test" ]; then
+              python -B -m unittest discover -s tests -p "$test" -v
+            fi
+          done
+          if [ -f ziaflow-hermes/scripts/test_agent_dispatch_logs.py ]; then
+            python -B -m unittest discover -s ziaflow-hermes/scripts -p test_agent_dispatch_logs.py -v
+          fi

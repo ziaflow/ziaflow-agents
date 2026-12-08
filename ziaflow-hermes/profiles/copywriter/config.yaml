@@ -394,8 +394,6 @@ dashboard:
   public_url: https://hpwdzia.tail306b13.ts.net:9443
   basic_auth:
     username: admin
-    password_hash: scrypt$16384$8$1$Kk1golcOdWeCXLhmZ6bUnw==$RHE2jIQitPoW8vCn1g/JARjQkfSJIGFPqWI9NtlHni8=
-    secret: gGn26o5rKo0WWEprZIMVCN534hS0fkCgCHEUgKP0Mkk
 platform_hints:
   gui:
     append: 'You are chatting with the user through Hermex, a native iPhone app for
