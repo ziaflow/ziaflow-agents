@@ -21,3 +21,8 @@ Base: `010f19e52f4ac55cb9a5b8cca2c2094c15e8d203`.
 The filtering tests establish behavior for their synthetic fixtures, not a
 guarantee that every identifier supplied by a runtime is non-sensitive. Review
 actual correlation identifier sources and production configuration before use.
+
+Reconciled with the merged dispatcher: retain its restrictive event scrubber; runtime
+telemetry now carries only a canonical UUIDv5 `HERMES_JOB_ID` claim identifier,
+validated again by the exporter. Hook task IDs remain distinct from claim IDs.
+Live runtime inputs and export activation remain separate validation gates.

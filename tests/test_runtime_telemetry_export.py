@@ -8,6 +8,7 @@ import sys
 import tempfile
 import threading
 import unittest
+import uuid
 from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
@@ -34,6 +35,14 @@ class ExportTests(unittest.TestCase):
     def transport(self, url, headers, body, timeout):
         self.calls.append((url, headers, body, timeout))
         return 202
+
+    def test_dispatcher_claim_correlation_is_safe_for_export(self):
+        claim = str(uuid.uuid5(uuid.NAMESPACE_URL, "synthetic-claim"))
+        self.assertEqual(export.metadata(dict(self.record, job_id=claim))["job_id"], claim)
+        self.assertIsNone(export.metadata(dict(self.record, job_id="private@example.com"))["job_id"])
+        self.subject.send(dict(self.record, job_id=claim))
+        for _, _, body, _ in self.calls:
+            self.assertIn(claim.encode(), body)
 
     def test_default_disabled_and_no_backlog(self):
         self.config = {}

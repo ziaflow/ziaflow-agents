@@ -62,6 +62,16 @@ _MAIN_FAILURE_REASONS = frozenset(
 )
 
 
+def _dispatcher_job_id() -> str | None:
+    """Only the dispatcher's canonical UUIDv5 claim identifier is correlation metadata."""
+    value = os.environ.get("HERMES_JOB_ID", "")
+    try:
+        parsed = uuid.UUID(value)
+        return value if parsed.version == 5 and str(parsed) == value else None
+    except (ValueError, AttributeError):
+        return None
+
+
 def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
@@ -211,6 +221,7 @@ class RuntimeTelemetry:
             "record_type": record_type,
             "occurred_at": _utc_now(),
             "profile": profile,
+            "job_id": _dispatcher_job_id(),
         }
 
     def _attempt_key(

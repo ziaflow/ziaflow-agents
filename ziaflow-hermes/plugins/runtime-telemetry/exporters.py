@@ -24,6 +24,16 @@ def _label(value):
     return value if isinstance(value, str) and _LABEL.fullmatch(value) else None
 
 
+def _job_id(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = uuid.UUID(value)
+        return value if parsed.version == 5 and str(parsed) == value else None
+    except ValueError:
+        return None
+
+
 def _number(value):
     return value if type(value) is int and value >= 0 else None
 
@@ -36,6 +46,7 @@ def _seconds(value):
 def metadata(record):
     """Rebuild the entire outbound object; never forward even locally sanitized dicts."""
     result = {key: _label(record.get(key)) for key in LABELS}
+    result["job_id"] = _job_id(record.get("job_id"))
     for key, allowed in (("outcome", {"success", "failure"}), ("attempt_kind", {"main", "auxiliary"}), ("context_measurement", {"estimated"})):
         value = record.get(key)
         result[key] = value if isinstance(value, str) and value in allowed else None

@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
+import uuid
+from unittest.mock import patch
 import sys
 import tempfile
 import threading
@@ -66,6 +69,17 @@ class RuntimeTelemetryTests(unittest.TestCase):
         }
         base.update(extra)
         return base
+
+    def test_dispatcher_claim_correlation_is_validated(self):
+        claim = str(uuid.uuid5(uuid.NAMESPACE_URL, "synthetic-claim"))
+        for value, expected in ((claim, claim), ("private@example.com", None)):
+            with self.subTest(value=value), patch.dict(os.environ, {"HERMES_JOB_ID": value}):
+                request = self.request()
+                self.subject.pre_api_request(**request)
+                self.subject.post_api_request(**request)
+            started, completed = self.records()[-2:]
+            self.assertEqual(started["job_id"], expected)
+            self.assertEqual(completed["job_id"], expected)
 
     def test_normal_attempt_preserves_source_id_and_usage_semantics(self):
         request = self.request()
