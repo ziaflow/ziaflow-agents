@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Install dispatcher logging test dependency
+        run: python -m pip install 'sentry-sdk>=2.74.0,<3.0.0'
       - name: Run offline regression tests
         env:
           SENTRY_DSN_HERMES: ''
