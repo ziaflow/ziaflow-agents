@@ -16,15 +16,20 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Install dispatcher logging test dependency
-        run: python -m pip install 'sentry-sdk>=2.74.0,<3.0.0'
+      - name: Install offline regression test dependencies
+        run: python -m pip install 'sentry-sdk>=2.74.0,<3.0.0' 'langgraph==1.2.25'
       - name: Run offline regression tests
         env:
           SENTRY_DSN_HERMES: ''
+          SENTRY_DSN_AGENTS: ''
+          LANGSMITH_TRACING: 'false'
+          LANGCHAIN_TRACING_V2: 'false'
+          GEMINI_API_KEY: ''
+          GOOGLE_API_KEY: ''
         run: |
           set -euo pipefail
           python -B -c "import sys, types, unittest; sys.modules['sentry_sdk'] = types.ModuleType('sentry_sdk'); sys.exit(not unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover('ziaflow-hermes/cloud', pattern='test_sentry_bootstrap.py')).wasSuccessful())"
-          for test in test_agent_dispatch.py test_agent_dispatch_status.py test_linear_dispatch_acceptance.py test_offline_observability.py test_runtime_telemetry.py test_runtime_telemetry_export.py; do
+          for test in test_agent_dispatch.py test_agent_dispatch_status.py test_linear_dispatch_acceptance.py test_offline_observability.py test_runtime_telemetry.py test_runtime_telemetry_export.py test_completion_contract.py; do
             if [ -f "tests/$test" ]; then
               python -B -m unittest discover -s tests -p "$test" -v
             fi
@@ -32,3 +37,4 @@ jobs:
           if [ -f ziaflow-hermes/scripts/test_agent_dispatch_logs.py ]; then
             python -B -m unittest discover -s ziaflow-hermes/scripts -p test_agent_dispatch_logs.py -v
           fi
+          python -B -m unittest discover -s langgraph_server -p test_sentry_setup.py -v
