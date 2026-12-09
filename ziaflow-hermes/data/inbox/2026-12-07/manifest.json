@@ -1,0 +1,84 @@
+{
+  "ingestion_id": "2026-12-07-analytics-pastes",
+  "captured_at": "2026-12-07T03:32:01Z",
+  "ingested_at": "2026-12-07T03:39:45Z",
+  "operator": "coordinator profile (Hermes -p coordinator)",
+  "source_root": "AppData/Local/hermes/composer-pastes",
+  "raw_files": {
+    "clarity_dashboard": {
+      "paste_file": "clarity-dashboard-90d-paste-2026-12-07.txt",
+      "bytes": 3097,
+      "sha256": "90a574e1094fd71fe12a4ffa45dc3e035b853b348f91dfd51835f945097ea6e0"
+    },
+    "gsc_search_performance": {
+      "paste_file": "gsc-search-performance-90d-paste-2026-12-05.txt",
+      "bytes": 6989,
+      "sha256": "b9da3cd94e9493e62a30a6e5d021f514a278a4f20e9cabb72120d83012d3bba4"
+    },
+    "gsc_performance_3mo": {
+      "paste_file": "gsc-performance-3mo-paste-2026-12-04.txt",
+      "bytes": 6556,
+      "sha256": "aa06e15fc2e523098cb0d8d6bd83faa15c019eda651f274f751d43b3b2eea559"
+    },
+    "ga4_default_property": {
+      "paste_file": "ga4-90d-paste-2026-12-07.txt",
+      "bytes": 3011,
+      "sha256": "25ae619235014d2076d882d2ffa698c91e846ed5fed8b99c4559988d3f838728"
+    }
+  },
+  "normalized_files": {
+    "clarity-90d-2026-12-07.json": {
+      "path": "ziaflow-agents\\ziaflow-hermes\\data\\inbox\\2026-12-07\\normalized\\clarity-90d-2026-12-07.json",
+      "bytes": 4891,
+      "sha256": "e24e65ca91ab767607d648089b21a0ef13499e48153ef79c7866f3e0a0005302"
+    },
+    "ga4-90d-2026-12-07.json": {
+      "path": "ziaflow-agents\\ziaflow-hermes\\data\\inbox\\2026-12-07\\normalized\\ga4-90d-2026-12-07.json",
+      "bytes": 5205,
+      "sha256": "5cb9ae0ae6772b8f7261f8ed90536b15ffdb1b52c05ef89d1e0aa4067ef923ae"
+    },
+    "gsc-summary-2026-09-07_2026-12-05.json": {
+      "path": "ziaflow-agents\\ziaflow-hermes\\data\\inbox\\2026-12-07\\normalized\\gsc-summary-2026-09-07_2026-12-05.json",
+      "bytes": 1700,
+      "sha256": "32bc0761505ea2c9e584b26d33ccabf2cf467094a19d593006c03d7de648c12a"
+    },
+    "gsc-top-queries-2026-09-05_2026-12-04.json": {
+      "path": "ziaflow-agents\\ziaflow-hermes\\data\\inbox\\2026-12-07\\normalized\\gsc-top-queries-2026-09-05_2026-12-04.json",
+      "bytes": 968,
+      "sha256": "74102b6b076e85c36886a3429675b5b18e8032aa1cf71efc758de8538e9ac39c"
+    },
+    "gsc-top-queries-2026-09-07_2026-12-05.json": {
+      "path": "ziaflow-agents\\ziaflow-hermes\\data\\inbox\\2026-12-07\\normalized\\gsc-top-queries-2026-09-07_2026-12-05.json",
+      "bytes": 10476,
+      "sha256": "cf2a5bf28925d19261e20866c8b7d00626abfcf0b9ce4649d7788cfc26a0d86d"
+    },
+    "gsc-daily-2026-09-07_2026-12-05.csv": {
+      "path": "ziaflow-agents\\ziaflow-hermes\\data\\inbox\\2026-12-07\\normalized\\gsc-daily-2026-09-07_2026-12-05.csv",
+      "bytes": 2551,
+      "sha256": "c1199aa2ed24c2859e1b530fc49b7943ead44c5141734fa9608ebda74758adc3"
+    }
+  },
+  "key_discrepancies": [
+    "GSC 90-day page summary: 4 clicks / 126 impressions / 3.17% CTR. The separate 52-row query list sums to 80 impressions / 4 clicks, so the list accounts for all clicks but only 80 of 126 impressions; it is not a complete impression breakdown or covers a different sub-period.",
+    "The 3-month top-138 query list sums to 8 clicks / 1,180 impressions and is a different, much larger export than the 90-day 52-row list (4 clicks / 80 impressions). Treat the two as different properties/filters/date ranges until confirmed.",
+    "GA4 reports 78 generate_lead events and 73 ads_conversion_Contact_Us_1 events, while Clarity reports 14 submit_form sessions and 9 contact_us sessions. Event/session definitions and instrumentation differ; do not equate the numbers.",
+    "Clarity performance score is based on only 24 pageviews; LCP 19s is a small-sample result, not a stable CWV assessment.",
+    "GA4 includes localhost:4321 (13 sessions) and internal-qa / verification (3 active users); exclude from production performance claims.",
+    "The GA4 overview card has four unlabeled values (925, 151, 4.6K, 923) with percentages; the metric names were not captured."
+  ],
+  "handoff": {
+    "owner": "coordinator",
+    "analyzers": [
+      "seo-bot",
+      "analytics-monitor",
+      "web-engineer"
+    ],
+    "analysis_outputs": "data/inbox/2026-12-07/analysis/",
+    "next_actions": "Analyzer profiles to read this manifest, then write bounded findings to the analysis folder; coordinator to reconcile and hand off approved next actions."
+  },
+  "policy": {
+    "credentials_allowed": false,
+    "customer_records_allowed": false,
+    "raw_paste_preserved": true
+  }
+}

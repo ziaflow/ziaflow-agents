@@ -1,0 +1,125 @@
+Home
+925
+93.1%
+151
+93.6%
+4.6K
+91.2%
+923
+93.9%
+This card uses 100% of available data. Click to view more information.
+13Sep
+20
+27
+04Oct
+11
+18
+25
+01Nov
+08
+15
+22
+29
+0
+100
+200
+300
+400
+Last 90 days
+Previous period
+Active users in last 30 minutes
+0
+This card uses 100% of available data. Click to view more information.
+Active users per minute
+No data available
+Recently accessed
+6 days ago
+6 days ago
+6 days ago
+6 days ago
+6 days ago
+Suggested for you
+Active users	
+  by  
+Country ID	
+ 
+This card uses 100% of available data. Click to view more information.
+
+Country	Active users
+United States	621	140.7%
+Singapore	55	47.6%
+China	25	150.0%
+Germany	21	16.7%
+Canada	16	166.7%
+United Kingdom	14	16.7%
+Hong Kong	13	333.3%
+Views
+ by Page title and screen class
+This card uses 100% of available data. Click to view more information.
+Page title and screen class	Views
+Phoenix Web Development & Digital Marketing Agency | ZiaFlow	185	11.5%
+48-Hour Lead Capture & Follow-Up | Phoenix, AZ | ZiaFlow	172	-
+Phoenix Web Development & Business Automation | ZiaFlow	92	-
+Error 404 — ZiaFlow	62	376.9%
+Contact ZiaFlow - Digital Transformation Experts in Phoenix — ZiaFlow	29	25.6%
+About ZiaFlow - Digital Transformation Partners — ZiaFlow	31	13.9%
+How to Tackle Website Analysis Tasks: Pricing, Icons, and Colors — ZiaFlow	25	38.9%
+Event count
+ by Event name
+This card uses 100% of available data. Click to view more information.
+Event name	Event count
+page_view	1.4K	125.4%
+session_start	1K	100.8%
+first_visit	923	93.9%
+gtm.js	641	32.4%
+user_engagement	435	79.0%
+generate_lead	78	100.0%
+ads_conversion_Contact_Us_1	73	87.2%
+Average 120d value
+ by First user primary channel group (Default Channel Group)
+This card uses 100% of available data. Click to view more information.
+$0.00
+$0.20
+$0.40
+$0.60
+$0.80
+$1.00
+No data available
+Sessions	
+  by  
+Session primary channel group (Default Channel Group)	
+ 
+This card uses 100% of available data. Click to view more information.
+Session primary channel group (Default Channel Group)	Sessions
+Direct	909	134.9%
+Organic Search	54	45.5%
+Referral	38	245.5%
+Organic Social	5	0.0%
+Unassigned	7	600.0%
+AI Assistant	0	100.0%
+Organic Video	0	100.0%
+Sessions
+ by Session manual source
+This card uses 100% of available data. Click to view more information.
+Session manual source	Sessions
+google	43	53.8%
+localhost:4321	13	-
+app.partnerstack.com	7	-
+bing	3	25.0%
+search.google.com	7	-
+vercel.com	4	100.0%
+yelp-sales.lightning.force.com	4	-
+Active users
+ by First user source / medium
+This card uses 100% of available data. Click to view more information.
+First user source / medium	Active users
+(direct) / (none)	858	128.8%
+google / organic	38	55.3%
+bing / organic	3	0.0%
+app.partnerstack.com / referral	4	-
+facebook.com / referral	0	100.0%
+internal-qa / verification	3	-
+m.facebook.com / referral	2	-
+Insights & recommendations
+
+Your insights will appear here soon.

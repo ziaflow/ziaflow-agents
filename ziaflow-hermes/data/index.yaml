@@ -78,3 +78,63 @@ datasets:
     reporting_period: null
     last_refresh: null
     path: data/seo/clarity-telemetry-audit.md
+  - id: gsc-daily-2026-12-07
+    evidence_type: observed
+    status: verified_file
+    owner: seo-bot
+    writer: analytics-monitor
+    source: Google Search Console
+    property: null
+    filters: null
+    dimensions: [date]
+    reporting_period: {start: 2026-09-07, end: 2026-12-05}
+    last_refresh: 2026-12-07
+    path: data/inbox/2026-12-07/normalized/gsc-daily-2026-09-07_2026-12-05.csv
+  - id: gsc-top-queries-2026-12-07-90d
+    evidence_type: observed
+    status: verified_file
+    owner: seo-bot
+    writer: analytics-monitor
+    source: Google Search Console
+    property: null
+    filters: null
+    dimensions: [query]
+    reporting_period: {start: 2026-09-07, end: 2026-12-05}
+    last_refresh: 2026-12-07
+    path: data/inbox/2026-12-07/normalized/gsc-top-queries-2026-09-07_2026-12-05.json
+  - id: gsc-performance-2026-12-07-3mo
+    evidence_type: observed
+    status: verified_file
+    owner: seo-bot
+    writer: analytics-monitor
+    source: Google Search Console
+    property: ziaflow.com
+    filters: null
+    dimensions: [query]
+    reporting_period: {start: 2026-09-05, end: 2026-12-04}
+    last_refresh: 2026-12-07
+    path: data/inbox/2026-12-07/normalized/gsc-top-queries-2026-09-05_2026-12-04.json
+  - id: ga4-90d-2026-12-07
+    evidence_type: observed
+    status: verified_file
+    owner: analytics-monitor
+    writer: analytics-monitor
+    source: Google Analytics 4
+    property: default
+    filters: null
+    dimensions: [page_title, event_name, channel_group, source_medium, country]
+    reporting_period: {start: null, end: 2026-12-07}
+    last_refresh: 2026-12-07
+    path: data/inbox/2026-12-07/normalized/ga4-90d-2026-12-07.json
+  - id: clarity-90d-2026-12-07
+    evidence_type: mixed
+    status: verified_file
+    owner: analytics-monitor
+    writer: analytics-monitor
+    source: Microsoft Clarity
+    property: ZiaFlow
+    filters: {bot_sessions_excluded: 940}
+    dimensions: [session, user, page, referrer, browser]
+    reporting_period: {start: null, end: 2026-12-07}
+    last_refresh: 2026-12-07
+    path: data/inbox/2026-12-07/normalized/clarity-90d-2026-12-07.json

@@ -1,0 +1,71 @@
+{
+  "source": "Google Search Console / Search Performance paste",
+  "captured_at": "2026-12-07T03:31:54Z",
+  "date_range": {
+    "start": "2026-09-07",
+    "end": "2026-12-05",
+    "days": 90
+  },
+  "totals": {
+    "clicks": 4,
+    "impressions": 126,
+    "stated_ctr": "3.17%",
+    "weighted_ctr": 3.17
+  },
+  "days_with_clicks": 4,
+  "zero_click_days": 86,
+  "top_days_by_impressions": [
+    {
+      "date": "November 10, 2026",
+      "clicks": 0,
+      "impressions": 23
+    },
+    {
+      "date": "November 04, 2026",
+      "clicks": 0,
+      "impressions": 14
+    },
+    {
+      "date": "October 02, 2026",
+      "clicks": 0,
+      "impressions": 11
+    },
+    {
+      "date": "October 04, 2026",
+      "clicks": 0,
+      "impressions": 6
+    },
+    {
+      "date": "September 21, 2026",
+      "clicks": 0,
+      "impressions": 5
+    }
+  ],
+  "monthly": {
+    "2026-Dec": {
+      "days": 5,
+      "clicks": 0,
+      "impressions": 1
+    },
+    "2026-Nov": {
+      "days": 30,
+      "clicks": 0,
+      "impressions": 47
+    },
+    "2026-Oct": {
+      "days": 31,
+      "clicks": 1,
+      "impressions": 41
+    },
+    "2026-Sep": {
+      "days": 24,
+      "clicks": 3,
+      "impressions": 37
+    }
+  },
+  "data_quality": [
+    "Daily table contains clicks/impressions/CTR only; no position, query, device, or country dimension.",
+    "The paste contains a UI note that keywords/pages/device/country data are unavailable for non-Web verticals; property/account and vertical filters are not visible.",
+    "This export (52 query rows) is not reconcilable with the separate 3-month export (138 query rows); see manifest."
+  ]
+}

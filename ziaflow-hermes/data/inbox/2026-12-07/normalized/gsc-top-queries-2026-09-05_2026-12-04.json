@@ -1,0 +1,994 @@
+{
+  "source": "Google Search Console / Performance paste",
+  "captured_at": "2026-12-07T03:31:57Z",
+  "date_range": {
+    "start": "2026-09-05",
+    "end": "2026-12-04"
+  },
+  "column_order": [
+    "query",
+    "clicks",
+    "impressions",
+    "ctr",
+    "position"
+  ],
+  "row_count": 138,
+  "totals_in_list": {
+    "clicks": 8,
+    "impressions": 1180
+  },
+  "notes": [
+    "All 138 rows pasted (1-138 of 138).",
+    "This is a top-query list, not a complete property total; do not sum it as site-wide clicks/impressions without the property-level totals.",
+    "The list is dominated by Phoenix/Scottsdale/Tucson local-service PPC/SEO queries; \"ziaflow\" is the only row with meaningful clicks in the top 138 (7 clicks / 51 impressions).",
+    "This export is materially larger than the separate 90-day export (52 rows / 4 clicks / 80 impressions in the list); treat as a different property, filter, or date range until confirmed."
+  ],
+  "rows": [
+    {
+      "query": "ziaflow",
+      "clicks": 7,
+      "impressions": 51,
+      "ctr": "13.7%",
+      "position": 1.2
+    },
+    {
+      "query": "home services marketing phoenix",
+      "clicks": 1,
+      "impressions": 12,
+      "ctr": "8.3%",
+      "position": 14.3
+    },
+    {
+      "query": "ppc agency phoenix",
+      "clicks": 0,
+      "impressions": 81,
+      "ctr": "0%",
+      "position": 53.5
+    },
+    {
+      "query": "ppc management phoenix",
+      "clicks": 0,
+      "impressions": 78,
+      "ctr": "0%",
+      "position": 37.9
+    },
+    {
+      "query": "ppc management scottsdale",
+      "clicks": 0,
+      "impressions": 78,
+      "ctr": "0%",
+      "position": 57.2
+    },
+    {
+      "query": "phoenix ppc services",
+      "clicks": 0,
+      "impressions": 66,
+      "ctr": "0%",
+      "position": 37.9
+    },
+    {
+      "query": "scottsdale ppc management",
+      "clicks": 0,
+      "impressions": 59,
+      "ctr": "0%",
+      "position": 65.7
+    },
+    {
+      "query": "marketing automation agency phoenix",
+      "clicks": 0,
+      "impressions": 56,
+      "ctr": "0%",
+      "position": 33.5
+    },
+    {
+      "query": "phoenix ppc management",
+      "clicks": 0,
+      "impressions": 45,
+      "ctr": "0%",
+      "position": 37.5
+    },
+    {
+      "query": "ppc management services arizona",
+      "clicks": 0,
+      "impressions": 45,
+      "ctr": "0%",
+      "position": 51.2
+    },
+    {
+      "query": "marketing automation phoenix",
+      "clicks": 0,
+      "impressions": 39,
+      "ctr": "0%",
+      "position": 15.2
+    },
+    {
+      "query": "ppc phoenix",
+      "clicks": 0,
+      "impressions": 38,
+      "ctr": "0%",
+      "position": 31.6
+    },
+    {
+      "query": "zia flow",
+      "clicks": 0,
+      "impressions": 25,
+      "ctr": "0%",
+      "position": 2.7
+    },
+    {
+      "query": "webflow to astro migration",
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": "0%",
+      "position": 51.2
+    },
+    {
+      "query": "hvac seo agency phoenix",
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": "0%",
+      "position": 57.4
+    },
+    {
+      "query": "business automation for local service pros",
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": "0%",
+      "position": 61.8
+    },
+    {
+      "query": "marketing automation tucson",
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": "0%",
+      "position": 20.3
+    },
+    {
+      "query": "crm optimization phoenix",
+      "clicks": 0,
+      "impressions": 15,
+      "ctr": "0%",
+      "position": 36.5
+    },
+    {
+      "query": "az fire and life system integrator",
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": "0%",
+      "position": 58.1
+    },
+    {
+      "query": "seo projects black box az",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": "0%",
+      "position": 35.7
+    },
+    {
+      "query": "seo workflow tool",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": "0%",
+      "position": 1.0
+    },
+    {
+      "query": "small business startup courses online",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": "0%",
+      "position": 37.4
+    },
+    {
+      "query": "google ads management phoenix",
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": "0%",
+      "position": 54.9
+    },
+    {
+      "query": "phoenix conversion rate optimization agency",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": "0%",
+      "position": 12.5
+    },
+    {
+      "query": "phoenix conversion rate optimization services",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": "0%",
+      "position": 16.0
+    },
+    {
+      "query": "crm automation for small business arizona",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": "0%",
+      "position": 20.4
+    },
+    {
+      "query": "web projects in phoenix arizona",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": "0%",
+      "position": 46.6
+    },
+    {
+      "query": "ppc company phoenix",
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": "0%",
+      "position": 56.1
+    },
+    {
+      "query": "phoenix ppc agency",
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": "0%",
+      "position": 39.9
+    },
+    {
+      "query": "i run a small business in phoenix and need a website and internal tool built with ai. what local development companies in the phoenix area specialize in fast ai-native builds for small businesses?",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": "0%",
+      "position": 1.9
+    },
+    {
+      "query": "who helps small businesses in the phoenix area build client systems and automation?",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": "0%",
+      "position": 2.1
+    },
+    {
+      "query": "marketing automation for smbs arizona",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": "0%",
+      "position": 13.1
+    },
+    {
+      "query": "technical seo phoenix",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": "0%",
+      "position": 14.5
+    },
+    {
+      "query": "business automation services phoenix",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": "0%",
+      "position": 16.8
+    },
+    {
+      "query": "technical seo audit phoenix",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": "0%",
+      "position": 24.6
+    },
+    {
+      "query": "web development phoenix az",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": "0%",
+      "position": 54.8
+    },
+    {
+      "query": "web application development phoenix",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": "0%",
+      "position": 67.1
+    },
+    {
+      "query": "phoenix conversion rate optimization company",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": "0%",
+      "position": 21.9
+    },
+    {
+      "query": "ppc marketing for small businesses phoenix",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": "0%",
+      "position": 37.1
+    },
+    {
+      "query": "internet marketing audit arizona",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": "0%",
+      "position": 67.9
+    },
+    {
+      "query": "webflow website development for phoenix startups",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": "0%",
+      "position": 94.0
+    },
+    {
+      "query": "small business automation east valley",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": "0%",
+      "position": 45.0
+    },
+    {
+      "query": "hvac seo phoenix",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": "0%",
+      "position": 52.3
+    },
+    {
+      "query": "reduce bounce rates with better product recommendations",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": "0%",
+      "position": 75.5
+    },
+    {
+      "query": "ppc management agency phoenix",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": "0%",
+      "position": 76.7
+    },
+    {
+      "query": "phoenix az google business profile optimization",
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": "0%",
+      "position": 78.2
+    },
+    {
+      "query": "ways to reduce bounce rates with ai",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": "0%",
+      "position": 4.2
+    },
+    {
+      "query": "website analytics phoenix",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": "0%",
+      "position": 9.8
+    },
+    {
+      "query": "crm automation gilbert",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": "0%",
+      "position": 29.4
+    },
+    {
+      "query": "arizona web development",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": "0%",
+      "position": 39.2
+    },
+    {
+      "query": "how to get more hvac leads in phoenix",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": "0%",
+      "position": 49.6
+    },
+    {
+      "query": "service to audit our lead flow from website form to crm",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": "0%",
+      "position": 3.3
+    },
+    {
+      "query": "conversion rate optimization phoenix",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": "0%",
+      "position": 17.5
+    },
+    {
+      "query": "ppc marketing services phoenix",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": "0%",
+      "position": 46.0
+    },
+    {
+      "query": "pay per click phoenix",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": "0%",
+      "position": 59.3
+    },
+    {
+      "query": "free seo consultation phoenix az",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": "0%",
+      "position": 61.8
+    },
+    {
+      "query": "generate leads in arizona",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": "0%",
+      "position": 62.3
+    },
+    {
+      "query": "arizona ppc agency",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": "0%",
+      "position": 62.5
+    },
+    {
+      "query": "arizona backend development",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": "0%",
+      "position": 65.5
+    },
+    {
+      "query": "phoenix technical seo site audit",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": "0%",
+      "position": 4.0
+    },
+    {
+      "query": "startup company",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": "0%",
+      "position": 6.7
+    },
+    {
+      "query": "\"brightlocal\"",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": "0%",
+      "position": 20.3
+    },
+    {
+      "query": "website conversion checklist",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": "0%",
+      "position": 24.7
+    },
+    {
+      "query": "visibility.so",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": "0%",
+      "position": 43.3
+    },
+    {
+      "query": "ppc company in phoenix",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": "0%",
+      "position": 46.7
+    },
+    {
+      "query": "hvac seo scottsdale",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": "0%",
+      "position": 52.7
+    },
+    {
+      "query": "ziaplex",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": "0%",
+      "position": 56.7
+    },
+    {
+      "query": "scottsdale seo services for plumbing companies",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": "0%",
+      "position": 57.0
+    },
+    {
+      "query": "small businesses near me",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 8.5
+    },
+    {
+      "query": "\"brightlocal\" -\"casino\"",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 9.5
+    },
+    {
+      "query": "commercial automation phoenix",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 16.0
+    },
+    {
+      "query": "paid search phoenix",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 25.5
+    },
+    {
+      "query": "adwords management phoenix",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 30.5
+    },
+    {
+      "query": "google ads agency phoenix",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 31.5
+    },
+    {
+      "query": "web design analysis tool for images",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 33.5
+    },
+    {
+      "query": "black box az seo projects",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 39.5
+    },
+    {
+      "query": "web development phoenix arizona",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 41.0
+    },
+    {
+      "query": "technical website audit phoenix",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 42.0
+    },
+    {
+      "query": "pay per click advertising phoenix",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 43.0
+    },
+    {
+      "query": "hvac web design phoenix",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 47.5
+    },
+    {
+      "query": "ppc agnecy in phoenix",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 50.0
+    },
+    {
+      "query": "webflow to astro",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 50.0
+    },
+    {
+      "query": "phoenix az web developers",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 53.5
+    },
+    {
+      "query": "custom crm development snowflake az",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 63.0
+    },
+    {
+      "query": "phoenix google business profile optimization",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 67.0
+    },
+    {
+      "query": "local services ads news october 2025",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 69.0
+    },
+    {
+      "query": "web page flow analysis",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": "0%",
+      "position": 83.0
+    },
+    {
+      "query": "business address near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 1.0
+    },
+    {
+      "query": "businesses in my area",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 1.0
+    },
+    {
+      "query": "how to improve website conversion rates and lead generation (city: phoenix, state: arizona)",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 1.0
+    },
+    {
+      "query": "local businesses near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 1.0
+    },
+    {
+      "query": "website conversion tips",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 1.0
+    },
+    {
+      "query": "santa monica seo audit",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 2.0
+    },
+    {
+      "query": "startup",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 2.0
+    },
+    {
+      "query": "zillaflow",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 2.0
+    },
+    {
+      "query": "who started this",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 3.0
+    },
+    {
+      "query": "zeedflowhq",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 3.0
+    },
+    {
+      "query": "project build",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 4.0
+    },
+    {
+      "query": "astro webflow",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 5.0
+    },
+    {
+      "query": "what are the best ways to migrate a website from webflow to astro?",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 5.0
+    },
+    {
+      "query": "ziad moghrabi",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 5.0
+    },
+    {
+      "query": "zuflow",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 6.0
+    },
+    {
+      "query": "seo site audit phoenix",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 9.0
+    },
+    {
+      "query": "phoenix conversion",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 10.0
+    },
+    {
+      "query": "website performance optimization phoenix",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 10.0
+    },
+    {
+      "query": "small business near me",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 12.0
+    },
+    {
+      "query": "website audit phoenix",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 12.0
+    },
+    {
+      "query": "zin flow",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 13.0
+    },
+    {
+      "query": "google verified badge local services ads october 20 2025",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 24.0
+    },
+    {
+      "query": "arizona adwords management",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 27.0
+    },
+    {
+      "query": "black box web development phoenix",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 28.0
+    },
+    {
+      "query": "phoenix online lead generation",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 31.0
+    },
+    {
+      "query": "cro websites",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 33.0
+    },
+    {
+      "query": "ai automation services phoenix",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 35.0
+    },
+    {
+      "query": "pay per click management company az",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 35.0
+    },
+    {
+      "query": "phoenix ppc expert",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 40.0
+    },
+    {
+      "query": "seo prices",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 41.0
+    },
+    {
+      "query": "lead generation in arizona",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 42.0
+    },
+    {
+      "query": "ppc advertising phoenix",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 47.0
+    },
+    {
+      "query": "ppc agency queen creek",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 47.0
+    },
+    {
+      "query": "storeroom wms software arizona",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 51.0
+    },
+    {
+      "query": "hvac website design company phoenix",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 52.0
+    },
+    {
+      "query": "web development phoenix projects",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 52.0
+    },
+    {
+      "query": "ppc agency chandler",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 54.0
+    },
+    {
+      "query": "ppc marketing phoenix",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 54.0
+    },
+    {
+      "query": "phoenix az website organic growth",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 56.0
+    },
+    {
+      "query": "phoenix az ppc agency",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 57.0
+    },
+    {
+      "query": "conversion tracking phoenix",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 58.0
+    },
+    {
+      "query": "top phoenix cro agencies",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 61.0
+    },
+    {
+      "query": "google business profile optimization phoenix",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 62.0
+    },
+    {
+      "query": "website maintenance scottsdale",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 64.0
+    },
+    {
+      "query": "ppc affiliate zanox",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 77.0
+    },
+    {
+      "query": "web application development snowflake az",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 80.0
+    },
+    {
+      "query": "black box seo solutions for organic growth phoenix",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 82.0
+    },
+    {
+      "query": "affordable crm for startups arizona",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 83.0
+    },
+    {
+      "query": "pay per click northern arizona",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 90.0
+    },
+    {
+      "query": "webflow website design company phoenix az",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 94.0
+    },
+    {
+      "query": "scottsdale digital marketing services for roofing companies",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": "0%",
+      "position": 96.0
+    }
+  ]
+}

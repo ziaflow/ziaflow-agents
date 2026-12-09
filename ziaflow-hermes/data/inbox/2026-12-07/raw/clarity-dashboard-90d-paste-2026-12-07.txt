@@ -1,0 +1,346 @@
+Skip to content
+Microsoft Logo
+Clarity
+
+ZiaFlow
+
+
+dashboard
+
+recordings
+
+heatmaps
+
+settings
+
+
+Jeremy Sanchez
+
+Overview
+
+Google Analytics
+
+AI Visibility
+
+Filters
+
+Segments
+Last 90 days 
+
+
+Save as segment
+
+Sessions
+
+596
+940 bot sessions excluded
+
+Pages per session
+1.43
+average
+
+Scroll depth
+Finnick the fox peeking brlow
+27.50%
+average
+
+Active time spent
+
+42 sec
+out of 1.9 min total time
+
+
+Users overview
+All users
+User intent
+
+
+0
+Live users
+1.0 min ago
+
+502
+Unique users
+
+
+Sessions with new users
+86.07%
+513
+
+
+
+Sessions with returning users
+13.93%
+83
+
+
+Top user
+See all users
+24 sessions
+United States
+
+
+Insights
+
+
+Rage clicks
+
+
+0%
+0 sessions
+Dead clicks
+
+
+1.17%
+7 sessions
+
+Excessive scrolling
+
+
+0.17%
+1 sessions
+
+Quick backs
+
+
+1.68%
+10 sessions
+
+
+My watchlist
+
+Add
+100%
+
+Last 90 Days
+596 sessions
+
+
+
+
+Smart events
+
+
+Show percentage of sessions
+
+Off
+
+Submit form
+14 sessions
+
+
+
+Outbound click
+10 sessions
+
+
+
+Contact us
+9 sessions
+
+
+
+form_focus
+4 sessions
+
+
+
+Checkout
+1 sessions
+
+
+
+Funnels
+
+Set up funnels to find them here
+New funnel
+
+Referrer
+Channel
+Campaign
+Source
+
+
+ziaflow.com
+36
+
+
+www.google.com
+20
+
+
+yelp-sales.lightning.force.com
+4
+
+
+app.partnerstack.com
+3
+
+
+vercel.com
+3
+
+
+search.google.com
+2
+
+
+superhuman.com
+2
+
+
+www.bing.com
+2
+
+
+admin.partnerstack.com
+1
+
+
+bize.admin.yelp.com
+1
+
+
+com.google.android.gm
+1
+
+
+com.linkedin.android
+1
+
+
+
+Browsers
+Devices
+Operating systems
+Region
+
+
+
+Chrome
+90.10%
+537 sessions
+
+
+
+MobileSafari
+4.03%
+24 sessions
+
+
+
+Other 
+5.87%
+35 sessions
+
+Performance overview
+URL performance
+
+73/100
+Performance score
+from 24 pageviews
+
+
+50% good
+
+37.5% needs improvement
+
+12.5% poor
+Performance score breakdown
+19
+s
+LCP (Largest Contentful Paint)
+poor
+
+
+310
+ms
+INP (Interaction to Next Paint)
+needs improvement
+
+
+0.01
+CLS (Cumulative Layout Shift)
+good
+
+
+Learn how to improve your performance
+
+Top pages
+Top entry pages
+Top exit pages
+
+
+
+URL parameters
+On
+
+Sort by: Most popular
+https://ziaflow.com/
+274
+
+
+https://ziaflow.com/contact
+44
+
+
+https://ziaflow.com/about
+36
+
+
+https://ziaflow.com/blog
+27
+
+
+https://ziaflow.com/services/automation
+23
+
+
+https://ziaflow.com/google-local-service-ads-in-2025
+19
+
+
+https://ziaflow.com/services/web-development
+19
+
+
+https://ziaflow.com/website-analysis-tasks
+16
+
+
+https://ziaflow.com/marketing-automation-for-arizona-service-businesses-save-time-increase-bookings
+15
+
+
+https://ziaflow.com/website-conversion-checklist-for-phoenix-businesses
+15
+
+
+https://ziaflow.com/services/seo
+14
+
+
+https://ziaflow.com/services/software
+14
+
+
+
+JavaScript errors
+
+
+
+Only show click errors
+Off
+0.50%
+
+Recordings
+4 total JavaScript errors
+50%resizeobserver loop completed with undelivered notifications.
+
+50%script error.
+
+
+Bot traffic
+
+No data available
+Not enough traffic data, try extending the date range

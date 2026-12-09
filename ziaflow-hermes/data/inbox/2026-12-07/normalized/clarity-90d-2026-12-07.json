@@ -1,0 +1,214 @@
+{
+  "source": "Microsoft Clarity dashboard paste",
+  "captured_at": "2026-12-07T03:31:50Z",
+  "date_range": "Last 90 days",
+  "filters": {
+    "bot_sessions_excluded": 940
+  },
+  "summary": {
+    "sessions": 596,
+    "unique_users": 502,
+    "pages_per_session_avg": 1.43,
+    "scroll_depth_avg_pct": 27.5,
+    "active_time_spent_sec": 42,
+    "total_time_min": 1.9,
+    "live_users": 0,
+    "live_users_age_min": 1.0
+  },
+  "users": {
+    "new_users_sessions": 513,
+    "new_users_pct": 86.07,
+    "returning_users_sessions": 83,
+    "returning_users_pct": 13.93,
+    "top_user_sessions": 24,
+    "top_user_country": "United States"
+  },
+  "insights": {
+    "rage_clicks": {
+      "sessions": 0,
+      "pct": 0.0
+    },
+    "dead_clicks": {
+      "sessions": 7,
+      "pct": 1.17
+    },
+    "excessive_scrolling": {
+      "sessions": 1,
+      "pct": 0.17
+    },
+    "quick_backs": {
+      "sessions": 10,
+      "pct": 1.68
+    }
+  },
+  "watchlist": {
+    "sessions": 596,
+    "period": "Last 90 Days",
+    "add_state": "100%"
+  },
+  "smart_events": {
+    "submit_form": 14,
+    "outbound_click": 10,
+    "contact_us": 9,
+    "form_focus": 4,
+    "checkout": 1
+  },
+  "top_referrers": [
+    {
+      "referrer": "ziaflow.com",
+      "sessions": 36
+    },
+    {
+      "referrer": "www.google.com",
+      "sessions": 20
+    },
+    {
+      "referrer": "yelp-sales.lightning.force.com",
+      "sessions": 4
+    },
+    {
+      "referrer": "app.partnerstack.com",
+      "sessions": 3
+    },
+    {
+      "referrer": "vercel.com",
+      "sessions": 3
+    },
+    {
+      "referrer": "search.google.com",
+      "sessions": 2
+    },
+    {
+      "referrer": "superhuman.com",
+      "sessions": 2
+    },
+    {
+      "referrer": "www.bing.com",
+      "sessions": 2
+    },
+    {
+      "referrer": "admin.partnerstack.com",
+      "sessions": 1
+    },
+    {
+      "referrer": "bize.admin.yelp.com",
+      "sessions": 1
+    },
+    {
+      "referrer": "com.google.android.gm",
+      "sessions": 1
+    },
+    {
+      "referrer": "com.linkedin.android",
+      "sessions": 1
+    }
+  ],
+  "browsers": [
+    {
+      "browser": "Chrome",
+      "sessions": 537,
+      "pct": 90.1
+    },
+    {
+      "browser": "MobileSafari",
+      "sessions": 24,
+      "pct": 4.03
+    },
+    {
+      "browser": "Other",
+      "sessions": 35,
+      "pct": 5.87
+    }
+  ],
+  "performance": {
+    "score": 73,
+    "score_scale": 100,
+    "sample_pageviews": 24,
+    "distribution": {
+      "good_pct": 50.0,
+      "needs_improvement_pct": 37.5,
+      "poor_pct": 12.5
+    },
+    "lcp": {
+      "value": "19 s",
+      "rating": "poor"
+    },
+    "inp": {
+      "value": "310 ms",
+      "rating": "needs improvement"
+    },
+    "cls": {
+      "value": 0.01,
+      "rating": "good"
+    }
+  },
+  "top_pages": [
+    {
+      "url": "https://ziaflow.com/",
+      "pageviews": 274
+    },
+    {
+      "url": "https://ziaflow.com/contact",
+      "pageviews": 44
+    },
+    {
+      "url": "https://ziaflow.com/about",
+      "pageviews": 36
+    },
+    {
+      "url": "https://ziaflow.com/blog",
+      "pageviews": 27
+    },
+    {
+      "url": "https://ziaflow.com/services/automation",
+      "pageviews": 23
+    },
+    {
+      "url": "https://ziaflow.com/google-local-service-ads-in-2025",
+      "pageviews": 19
+    },
+    {
+      "url": "https://ziaflow.com/services/web-development",
+      "pageviews": 19
+    },
+    {
+      "url": "https://ziaflow.com/website-analysis-tasks",
+      "pageviews": 16
+    },
+    {
+      "url": "https://ziaflow.com/marketing-automation-for-arizona-service-businesses-save-time-increase-bookings",
+      "pageviews": 15
+    },
+    {
+      "url": "https://ziaflow.com/website-conversion-checklist-for-phoenix-businesses",
+      "pageviews": 15
+    },
+    {
+      "url": "https://ziaflow.com/services/seo",
+      "pageviews": 14
+    }
+  ],
+  "url_parameters": "On",
+  "javascript_errors": {
+    "total": 4,
+    "share_pct": 0.5,
+    "only_click_errors": false,
+    "breakdown": [
+      {
+        "error": "resizeobserver loop completed with undelivered notifications.",
+        "share": 50
+      },
+      {
+        "error": "script error.",
+        "share": 50
+      }
+    ]
+  },
+  "bot_traffic": "No data available",
+  "data_quality": [
+    "Dashboard labels for some cards were not captured; values are transcribed as shown.",
+    "Performance score is based on only 24 pageviews, so it is a very small sample and should not be treated as a stable Core Web Vitals assessment.",
+    "Clarity excludes 940 bot sessions, which makes its 596 sessions not directly comparable to GA4 session counts.",
+    "Smart event counts are sessions, not unique conversions, and no conversion values are shown."
+  ]
+}

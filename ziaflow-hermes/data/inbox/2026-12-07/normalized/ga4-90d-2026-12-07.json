@@ -1,0 +1,280 @@
+{
+  "source": "Google Analytics 4 (GA4) report paste",
+  "captured_at": "2026-12-07T03:32:01Z",
+  "date_range": "Last 90 days (snapshot 2026-12-07; exact start/end not printed in paste)",
+  "overview_card": {
+    "labels_captured": false,
+    "note": "The paste shows four value/change pairs without metric labels; do not infer metric names from position alone.",
+    "pairs": [
+      {
+        "position": 1,
+        "value_raw": "925",
+        "change_pct_raw": "93.1%"
+      },
+      {
+        "position": 2,
+        "value_raw": "151",
+        "change_pct_raw": "93.6%"
+      },
+      {
+        "position": 3,
+        "value_raw": "4.6K",
+        "change_pct_raw": "91.2%"
+      },
+      {
+        "position": 4,
+        "value_raw": "923",
+        "change_pct_raw": "93.9%"
+      }
+    ],
+    "values_parsed": [
+      925.0,
+      151.0,
+      4600.0,
+      923.0
+    ],
+    "change_pcts_raw": [
+      "93.1%",
+      "93.6%",
+      "91.2%",
+      "93.9%"
+    ]
+  },
+  "active_users_last_30_minutes": 0,
+  "active_users_per_minute": "No data available",
+  "recently_accessed": [
+    "6 days ago",
+    "6 days ago",
+    "6 days ago",
+    "6 days ago",
+    "6 days ago"
+  ],
+  "active_users_by_country": [
+    [
+      "United States",
+      "621",
+      "140.7%"
+    ],
+    [
+      "Singapore",
+      "55",
+      "47.6%"
+    ],
+    [
+      "China",
+      "25",
+      "150.0%"
+    ],
+    [
+      "Germany",
+      "21",
+      "16.7%"
+    ],
+    [
+      "Canada",
+      "16",
+      "166.7%"
+    ],
+    [
+      "United Kingdom",
+      "14",
+      "16.7%"
+    ],
+    [
+      "Hong Kong",
+      "13",
+      "333.3%"
+    ]
+  ],
+  "views_by_page_title": [
+    [
+      "Phoenix Web Development & Digital Marketing Agency | ZiaFlow",
+      "185",
+      "11.5%"
+    ],
+    [
+      "48-Hour Lead Capture & Follow-Up | Phoenix, AZ | ZiaFlow",
+      "172",
+      "-"
+    ],
+    [
+      "Phoenix Web Development & Business Automation | ZiaFlow",
+      "92",
+      "-"
+    ],
+    [
+      "Error 404 — ZiaFlow",
+      "62",
+      "376.9%"
+    ],
+    [
+      "Contact ZiaFlow - Digital Transformation Experts in Phoenix — ZiaFlow",
+      "29",
+      "25.6%"
+    ],
+    [
+      "About ZiaFlow - Digital Transformation Partners — ZiaFlow",
+      "31",
+      "13.9%"
+    ],
+    [
+      "How to Tackle Website Analysis Tasks: Pricing, Icons, and Colors — ZiaFlow",
+      "25",
+      "38.9%"
+    ]
+  ],
+  "event_count": [
+    [
+      "page_view",
+      "1.4K",
+      "125.4%"
+    ],
+    [
+      "session_start",
+      "1K",
+      "100.8%"
+    ],
+    [
+      "first_visit",
+      "923",
+      "93.9%"
+    ],
+    [
+      "gtm.js",
+      "641",
+      "32.4%"
+    ],
+    [
+      "user_engagement",
+      "435",
+      "79.0%"
+    ],
+    [
+      "generate_lead",
+      "78",
+      "100.0%"
+    ],
+    [
+      "ads_conversion_Contact_Us_1",
+      "73",
+      "87.2%"
+    ]
+  ],
+  "sessions_by_channel_group": [
+    [
+      "Direct",
+      "909",
+      "134.9%"
+    ],
+    [
+      "Organic Search",
+      "54",
+      "45.5%"
+    ],
+    [
+      "Referral",
+      "38",
+      "245.5%"
+    ],
+    [
+      "Organic Social",
+      "5",
+      "0.0%"
+    ],
+    [
+      "Unassigned",
+      "7",
+      "600.0%"
+    ],
+    [
+      "AI Assistant",
+      "0",
+      "100.0%"
+    ],
+    [
+      "Organic Video",
+      "0",
+      "100.0%"
+    ]
+  ],
+  "sessions_by_manual_source": [
+    [
+      "google",
+      "43",
+      "53.8%"
+    ],
+    [
+      "localhost:4321",
+      "13",
+      "-"
+    ],
+    [
+      "app.partnerstack.com",
+      "7",
+      "-"
+    ],
+    [
+      "bing",
+      "3",
+      "25.0%"
+    ],
+    [
+      "search.google.com",
+      "7",
+      "-"
+    ],
+    [
+      "vercel.com",
+      "4",
+      "100.0%"
+    ],
+    [
+      "yelp-sales.lightning.force.com",
+      "4",
+      "-"
+    ]
+  ],
+  "active_users_by_source_medium": [
+    [
+      "(direct) / (none)",
+      "858",
+      "128.8%"
+    ],
+    [
+      "google / organic",
+      "38",
+      "55.3%"
+    ],
+    [
+      "bing / organic",
+      "3",
+      "0.0%"
+    ],
+    [
+      "app.partnerstack.com / referral",
+      "4",
+      "-"
+    ],
+    [
+      "facebook.com / referral",
+      "0",
+      "100.0%"
+    ],
+    [
+      "internal-qa / verification",
+      "3",
+      "-"
+    ],
+    [
+      "m.facebook.com / referral",
+      "2",
+      "-"
+    ]
+  ],
+  "data_quality": [
+    "Several cards show percent changes but the paste does not label whether they are vs. previous period, share of total, or another comparator.",
+    "The overview card labels are missing; only the four values and percentages were captured.",
+    "GA4 includes localhost:4321 (13 sessions) and internal-qa / verification (3 active users); these are not production traffic and should be excluded before performance claims.",
+    "Event counts (page_view 1.4K, generate_lead 78, ads_conversion_Contact_Us_1 73) are not directly comparable to Clarity session counts without event/session definitions."
+  ]
+}
