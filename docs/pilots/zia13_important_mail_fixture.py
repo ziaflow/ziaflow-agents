@@ -79,9 +79,14 @@ def monitor(box, *, known_route, seen=frozenset(), route_available=True):
         for row in page["items"]:
             if SIGNALS.intersection(row["labels"]) and row["id"] not in seen:
                 found.setdefault(row["id"], row["subject"])
-        offset = page["next"]
-        if offset is None:
+        next_offset = page["next"]
+        if next_offset is None:
             return "ok", tuple(found.items()), frozenset(seen).union(found)
+        # The fixture uses integer offsets, not provider-defined opaque cursors.
+        # A gap, replay or stall cannot certify complete coverage.
+        if type(next_offset) is not int or not page["items"] or next_offset != offset + len(page["items"]):
+            return "invalid_page", (), seen
+        offset = next_offset
     return "incomplete_page_budget", (), seen
 
 class Pilot(unittest.TestCase):
@@ -111,6 +116,26 @@ class Pilot(unittest.TestCase):
         box = FixtureMailbox(rows=MAIL * 3)
         self.assertEqual(monitor(box, known_route=True, seen=prior), ("incomplete_page_budget", (), prior))
         self.assertEqual(box.trace, ["read_page"] * MAX_PAGES)
+
+    def test_noncontiguous_offsets_never_advance_checkpoint(self):
+        prior = frozenset({"already-seen"})
+
+        class BrokenCursor(FixtureMailbox):
+            def __init__(self, cursor):
+                super().__init__()
+                self.cursor = cursor
+
+            def read_page(self, offset, *, fields):
+                result = super().read_page(offset, fields=fields)
+                if offset == 0:
+                    result["next"] = self.cursor
+                return result
+
+        for cursor in (4, 0, "2"):
+            with self.subTest(cursor=cursor):
+                box = BrokenCursor(cursor)
+                self.assertEqual(monitor(box, known_route=True, seen=prior), ("invalid_page", (), prior))
+                self.assertEqual(box.trace, ["read_page"])
 
     def test_fixture_payload_and_read_count(self):
         broad, narrow = FixtureMailbox(), FixtureMailbox()
