@@ -1,6 +1,14 @@
+import importlib.util
+import os
+import sys
 import unittest
+import uuid
+from pathlib import Path
+from unittest import mock
 
 from sentry_bootstrap import scrub_event
+
+CLAIM_ID = str(uuid.uuid5(uuid.NAMESPACE_URL, "synthetic-claim"))
 
 
 class ScrubEventTest(unittest.TestCase):
@@ -25,7 +33,7 @@ class ScrubEventTest(unittest.TestCase):
                 },
             }],
             "tags": {
-                "job": "job-42",
+                "job": CLAIM_ID,
                 "profile": "triage",
                 "runtime": "hermes",
                 "release": "release-sha",
@@ -47,8 +55,32 @@ class ScrubEventTest(unittest.TestCase):
         )
         self.assertEqual(
             scrubbed["tags"],
-            {"job": "job-42", "profile": "triage", "runtime": "hermes", "release": "release-sha"},
+            {"job": CLAIM_ID, "profile": "triage", "runtime": "hermes", "release": "release-sha"},
         )
+
+    def test_only_canonical_dispatch_claims_survive_job_correlation(self):
+        for invalid in ("synthetic@example.invalid", "job-42", str(uuid.uuid4()),
+                        CLAIM_ID.upper(), {"job": CLAIM_ID}):
+            with self.subTest(invalid=type(invalid).__name__):
+                result = scrub_event({"tags": {"job": invalid, "job_id": invalid,
+                                                "profile": "triage"}}, None)
+                self.assertEqual(result, {"tags": {"profile": "triage"}})
+        self.assertEqual(scrub_event({"tags": {"job": CLAIM_ID, "job_id": CLAIM_ID}}, None),
+                         {"tags": {"job": CLAIM_ID, "job_id": CLAIM_ID}})
+
+    def test_initial_scope_does_not_add_noncanonical_job(self):
+        for job, expected in (("synthetic@example.invalid", {}), (CLAIM_ID, {"job": CLAIM_ID})):
+            sdk = mock.Mock()
+            with mock.patch.dict(sys.modules, {"sentry_sdk": sdk}), mock.patch.dict(
+                os.environ, {"SENTRY_DSN_HERMES": "fixture", "HERMES_JOB_ID": job}, clear=True
+            ):
+                spec = importlib.util.spec_from_file_location(
+                    "synthetic_bootstrap", Path(__file__).with_name("sentry_bootstrap.py")
+                )
+                spec.loader.exec_module(importlib.util.module_from_spec(spec))
+            sdk.init.assert_called_once()
+            tags = sdk.init.call_args.kwargs.get("initial_scope", {}).get("tags", {})
+            self.assertEqual(tags, expected)
 
 
 if __name__ == "__main__":
