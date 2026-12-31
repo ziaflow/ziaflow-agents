@@ -90,6 +90,29 @@ class DispatchAcceptance(unittest.TestCase):
         self.assertEqual(self.execute.call_count, 2)
         self.assertEqual(self.store.row()["retry_count"], 1)
 
+    def test_nonzero_child_exit_is_uncertain_and_never_reexecuted(self):
+        self.execution.stop()  # Exercise the actual runner, not its mocked result.
+        for target, execution in (("hermes", "hermes-fixture"), ("orca", "orca-fixture")):
+            with self.subTest(target=target), mock.patch.object(dispatcher, "IS_WINDOWS", False), \
+                 mock.patch.object(dispatcher.subprocess, "run", return_value=
+                                   subprocess.CompletedProcess([], 1, "", "late failure")) as child:
+                args = ("ZIA-12", "system", target, "read-only", "fixture", "synthetic")
+                first = dispatcher.dispatch(*args, authorized=True, execution=execution)
+                second = dispatcher.dispatch(*args, authorized=True, execution=execution)
+                child.assert_called_once()
+                self.assertEqual("uncertain", first["status"])
+                self.assertEqual("uncertain", second["status"])
+
+    def test_ambiguous_child_error_is_not_reexecuted(self):
+        self.execution.stop()
+        with mock.patch.object(dispatcher, "IS_WINDOWS", False), \
+             mock.patch.object(dispatcher.subprocess, "run", side_effect=UnicodeError("decode failure")) as child:
+            first = self.dispatch()
+            second = self.dispatch()
+        child.assert_called_once()
+        self.assertEqual("uncertain", first["status"])
+        self.assertEqual("uncertain", second["status"])
+
     def test_timeout_is_not_automatically_retried(self):
         self.execute.return_value = {"success": False, "exit_code": -1, "output": "", "duration": 0}
         self.dispatch()
