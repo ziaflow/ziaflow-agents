@@ -1,5 +1,6 @@
 import math
 import os
+import uuid
 
 try:
     import sentry_sdk
@@ -30,11 +31,25 @@ def _key(value):
     return str(value).lower().replace("-", "_").replace(".", "_")
 
 
+def _canonical_job_id(value):
+    if not isinstance(value, str):
+        return False
+    try:
+        parsed = uuid.UUID(value)
+        return parsed.version == 5 and str(parsed) == value
+    except ValueError:
+        return False
+
+
 def _scrub(value, parent_key=""):
     if isinstance(value, dict):
         clean = {}
         for raw_key, item in value.items():
             key = _key(raw_key)
+            if key in {"job", "job_id"}:
+                if _canonical_job_id(item):
+                    clean[raw_key] = item
+                continue
             is_token_usage = any(key == token or key.endswith(f"_{token}") for token in _TOKEN_USAGE_KEYS)
             if is_token_usage and isinstance(item, (int, float)) and not isinstance(item, bool):
                 if math.isfinite(item):
@@ -77,7 +92,7 @@ if sentry_sdk and (dsn := os.getenv("SENTRY_DSN_HERMES")):
     tags = {
         key: value for key, name in (
             ("job", "HERMES_JOB_ID"), ("profile", "HERMES_PROFILE"), ("runtime", "HERMES_RUNTIME")
-        ) if (value := os.getenv(name))
+        ) if (value := os.getenv(name)) and (key != "job" or _canonical_job_id(value))
     }
     if tags:
         options["initial_scope"] = {"tags": tags}
