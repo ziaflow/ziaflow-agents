@@ -227,6 +227,8 @@ def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SE
         duration = time.time() - start_time
         return {
             "success": proc.returncode == 0,
+            # A launched child may have performed external work before exiting nonzero.
+            "status": "completed" if proc.returncode == 0 else "uncertain",
             "exit_code": proc.returncode,
             "output": proc.stdout.strip(),
             "error": proc.stderr.strip() if proc.returncode != 0 else None,
@@ -243,6 +245,8 @@ def run_hermes_task(profile: str, prompt: str, timeout: int = DEFAULT_TIMEOUT_SE
     except Exception as e:
         return {
             "success": False,
+            # subprocess.run errors do not reliably prove that the child never ran.
+            "status": "uncertain",
             "exit_code": 1,
             "output": None,
             "error": str(e),
@@ -277,6 +281,8 @@ def run_orca_task(command: str, worktree: Optional[str] = None, timeout: int = D
         duration = time.time() - start_time
         return {
             "success": proc.returncode == 0,
+            # A launched child may have performed external work before exiting nonzero.
+            "status": "completed" if proc.returncode == 0 else "uncertain",
             "exit_code": proc.returncode,
             "output": proc.stdout.strip(),
             "error": proc.stderr.strip() if proc.returncode != 0 else None,
@@ -293,6 +299,8 @@ def run_orca_task(command: str, worktree: Optional[str] = None, timeout: int = D
     except Exception as e:
         return {
             "success": False,
+            # subprocess.run errors do not reliably prove that the child never ran.
+            "status": "uncertain",
             "exit_code": 1,
             "output": None,
             "error": str(e),
